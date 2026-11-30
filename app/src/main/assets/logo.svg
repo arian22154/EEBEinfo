@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 625">
+<defs>
+ <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20d9ed"/><stop offset="1" stop-color="#0788ed"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06143f"/><stop offset="1" stop-color="#092b68"/></linearGradient>
+</defs>
+<path d="M170 300 A205 205 0 0 1 472 68" fill="none" stroke="url(#c)" stroke-width="23" stroke-linecap="round"/>
+<g fill="url(#c)" stroke="url(#c)" stroke-width="22" stroke-linecap="round"><path d="M505 95l-20 45"/><path d="M562 133l-38 36"/><path d="M596 201l-48 8"/></g>
+<path d="M198 240L376 143Q393 133 411 143L579 237Q598 248 580 262L392 371Q379 379 366 370L196 263Q178 251 198 240Z" fill="url(#b)"/>
+<path d="M282 276Q375 214 479 276L479 350Q428 366 375 417Q329 374 282 350Z" fill="#06143f" stroke="#fff" stroke-width="7"/>
+<text x="381" y="338" fill="#fff" font-family="Arial,sans-serif" font-size="65" font-weight="800" text-anchor="middle">UPC</text>
+<path d="M277 371Q340 369 375 441Q409 370 485 371L521 430Q438 421 375 484Q313 420 237 430Z" fill="url(#c)"/>
+<path d="M240 458Q313 434 375 489Q439 433 519 458" fill="none" stroke="#087edb" stroke-width="17" stroke-linecap="round"/>
+<text x="380" y="590" text-anchor="middle" font-family="Arial,sans-serif" font-size="98" font-weight="900" letter-spacing="-5"><tspan fill="#06143f">EEBE</tspan><tspan fill="#078fe9">info</tspan></text>
+</svg>
