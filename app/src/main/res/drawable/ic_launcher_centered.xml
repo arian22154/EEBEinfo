@@ -1,36 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="512"
-    android:viewportHeight="512">
-    <path android:fillColor="#071943" android:pathData="M0,0h512v512h-512z"/>
-    <group
-        android:scaleX="1.1"
-        android:scaleY="1.1"
-        android:translateX="-165.3"
-        android:translateY="-50.35">
-        <path
-            android:fillColor="#00000000"
-            android:strokeColor="#20D9ED"
-            android:strokeWidth="23"
-            android:strokeLineCap="round"
-            android:pathData="M170,300 A205,205 0,0 1,472,68"/>
-        <path android:fillColor="#20D9ED" android:pathData="M505,95l-20,45 -0,0z"/>
-        <path android:fillColor="#20D9ED" android:pathData="M562,133l-38,36 0,0z"/>
-        <path android:fillColor="#20D9ED" android:pathData="M596,201l-48,8 0,0z"/>
-        <path android:fillColor="#092B68" android:pathData="M198,240L376,143Q393,133 411,143L579,237Q598,248 580,262L392,371Q379,379 366,370L196,263Q178,251 198,240Z"/>
-        <path
-            android:fillColor="#06143F"
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="7"
-            android:pathData="M282,276Q375,214 479,276L479,350Q428,366 375,417Q329,374 282,350Z"/>
-        <path android:fillColor="#20D9ED" android:pathData="M277,371Q340,369 375,441Q409,370 485,371L521,430Q438,421 375,484Q313,420 237,430Z"/>
-        <path
-            android:fillColor="#00000000"
-            android:strokeColor="#0788ED"
-            android:strokeWidth="17"
-            android:strokeLineCap="round"
-            android:pathData="M240,458Q313,434 375,489Q439,433 519,458"/>
-    </group>
-</vector>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="center">
+        <bitmap
+            android:src="@drawable/ic_launcher"
+            android:gravity="center"
+            android:filter="true" />
+    </item>
+</layer-list>
