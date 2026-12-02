@@ -2,7 +2,7 @@
     <application
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:label="EEBEinfo"
-        android:icon="@drawable/ic_launcher"
+        android:icon="@drawable/ic_launcher_centered"
         android:usesCleartextTraffic="false"
         android:hardwareAccelerated="true">
         <activity
