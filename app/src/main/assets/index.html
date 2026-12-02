@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EEBEinfo</title>
 <style>
 :root{color-scheme:light;--navy:#102b50;--blue:#1769aa;--cyan:#21a9d6;--pale:#eaf5fb;--ink:#203044;--muted:#63758a;--line:#dce6ef;--bg:#f5f8fc;--surface:#fff;--surface2:#f8fbfe;--navtext:#42566d;--navactive:#e8f5fc;--shadow:0 3px 14px #143b5b08}
-:root[data-theme="dark"]{color-scheme:dark;--navy:#d9eaff;--blue:#8bcaff;--cyan:#55c9e8;--pale:#193a55;--ink:#e7edf5;--muted:#b2c0cf;--line:#344b63;--bg:#0b1420;--surface:#121f2e;--surface2:#17283a;--navtext:#d0dceb;--navactive:#1d3d58;--shadow:0 3px 16px #0005}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--navy:#d9eaff;--blue:#8bcaff;--cyan:#55c9e8;--pale:#193a55;--ink:#e7edf5;--muted:#b2c0cf;--line:#344b63;--bg:#0b1420;--surface:#121f2e;--surface2:#17283a;--navtext:#d0dceb;--navactive:#1d3d58;--shadow:0 3px 16px #0005}}:root[data-theme="dark"]{color-scheme:dark;--navy:#d9eaff;--blue:#8bcaff;--cyan:#55c9e8;--pale:#193a55;--ink:#e7edf5;--muted:#b2c0cf;--line:#344b63;--bg:#0b1420;--surface:#121f2e;--surface2:#17283a;--navtext:#d0dceb;--navactive:#1d3d58;--shadow:0 3px 16px #0005}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial,sans-serif;transition:background .2s,color .2s}
 header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top)}.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:19px;font-weight:850;letter-spacing:-.4px}.logo img{width:46px;height:42px;object-fit:contain;display:block;flex:0 0 auto;background:transparent}.logo span{color:var(--blue)}nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav button,.filter{border:1px solid transparent;background:transparent;padding:9px 12px;border-radius:11px;color:var(--navtext);font-weight:700;transition:.18s}nav button.active,nav button:hover{background:var(--navactive);color:var(--blue);border-color:var(--line)}.filter{background:var(--pale);color:var(--blue);border-color:var(--line)}nav button:focus-visible,.link:focus-visible,.primary:focus-visible{outline:3px solid #60c7f1;outline-offset:2px}
@@ -100,8 +100,27 @@ function search(){const v=document.getElementById('q').value.trim();if(v)quick(v
 function quick(v){const found=data.filter(x=>x.join(' ').toLowerCase().includes(v.toLowerCase()));document.getElementById('queryLabel').textContent='Búsqueda: '+v;document.getElementById('results').innerHTML=found.length?found.map(x=>'<article class="card"><span class="tag">'+x[2]+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p><button class="link" onclick="showPage(\''+x[3]+'\')">Abrir sección</button></article>').join(''):'<div class="empty">No hay resultados. Prueba otra palabra.</div>';showPage('resultados')}
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
 const themeToggle=document.getElementById('themeToggle');
-function setTheme(t){document.documentElement.dataset.theme=t;themeToggle.textContent=t==='dark'?'☀ Claro':'☾ Oscuro';themeToggle.setAttribute('aria-label',t==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro');try{localStorage.setItem('eebe-theme',t)}catch(e){}}
-let saved='light';try{saved=localStorage.getItem('eebe-theme')||'light'}catch(e){}setTheme(saved);themeToggle.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
+let themeMode='system';
+try{themeMode=localStorage.getItem('eebe-theme-mode')||'system'}catch(e){}
+function applyTheme(){
+  const activeTheme=themeMode==='system'?(systemTheme.matches?'dark':'light'):themeMode;
+  document.documentElement.dataset.theme=activeTheme;
+  const labels={system:'◐ Sistema',dark:'☀ Claro',light:'☾ Oscuro'};
+  themeToggle.textContent=labels[themeMode];
+  themeToggle.setAttribute('aria-label',themeMode==='system'?'Tema automático según el teléfono':themeMode==='dark'?'Tema oscuro. Cambiar tema':'Tema claro. Cambiar tema');
+}
+function saveThemeMode(){
+  try{localStorage.setItem('eebe-theme-mode',themeMode)}catch(e){}
+  applyTheme();
+}
+applyTheme();
+if(systemTheme.addEventListener)systemTheme.addEventListener('change',()=>{if(themeMode==='system')applyTheme()});
+else if(systemTheme.addListener)systemTheme.addListener(()=>{if(themeMode==='system')applyTheme()});
+themeToggle.addEventListener('click',()=>{
+  themeMode=themeMode==='system'?'light':themeMode==='light'?'dark':'system';
+  saveThemeMode();
+});
 let posts=[];function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){document.getElementById('posts').innerHTML=posts.length?posts.map(p=>'<article class="card"><span class="tag">'+p.cat+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.body)+'</p></article>').join(''):'<div class="empty">Todavía no hay preguntas. Publica la primera.</div>'}
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();posts.unshift({title:document.getElementById('title').value,cat:document.getElementById('category').value,body:document.getElementById('body').value});e.target.reset();render()});render();
