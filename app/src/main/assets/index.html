@@ -165,6 +165,50 @@ let electrical=[
 ["Q7","OPTATIVA","el-opt-q7-2"],
 ["Q8","OPTATIVA","el-opt-q8-1"],
 ["Q8","TREBALL DE FI DE GRAU","820135",24,"Projecte"]];
+const degreeOffering={
+ biomedica:{
+  "BIOLOGIA":"T",
+  "FISIOLOGIA":"P",
+  "SISTEMES D'INFORMACIÓ I COMUNICACIONS EN LA SANITAT":"T",
+  "PROCESSAMENT DE SENYALS BIOMÈDICS":"T",
+  "SENSORS I CONDICIONADORS DE SENYALS":"T",
+  "BIOMECÀNICA":"T",
+  "BIOMATERIALS":"P",
+  "ENGINYERIA CLÍNICA":"P",
+  "PROCESSAMENT D'IMATGES BIOMÈDIQUES":"P",
+  "EQUIPS DE MONITORATGE, DIAGNÒSTIC I TERÀPIA":"P",
+  "SEGURETAT HOSPITALÀRIA":"P"
+ },
+ materials:{
+  "ESTRUCTURA I CARACTERITZACIÓ DE MATERIAL":"P",
+  "MATERIALS CERÀMICS":"T",
+  "MATERIALS METÀL·LICS":"T",
+  "PROPIETATS ELÈCTRIQUES I MAGNÈTIQUES DELS MATERIALS":"T",
+  "PLÀSTICS I COMPÒSITS":"T",
+  "PROPIETATS ÒPTIQUES, TÈRMIQUES I ACÚSTIQUES DELS MATERIALS":"P",
+  "RECICLATGE I MATÈRIES PRIMERES":"P",
+  "COMPORTAMENT MECÀNIC":"P",
+  "TECNOLOGIA DE MATERIALS":"P",
+  "DESGAST, CORROSIÓ I DEGRADACIÓ":"P",
+  "PROJECTES D'ENGINYERIA DE MATERIALS":"T",
+  "SELECCIÓ I ECODISSENY":"T",
+  "TECNOLOGIA DE SUPERFÍCIES":"T",
+  "MATERIALS NATURALS I BIOMATERIALS":"T"
+ },
+ electrica:{
+  "ANÀLISI DE SISTEMES ELÈCTRICS DE POTÈNCIA":"T",
+  "XARXES ELÈCTRIQUES INTEL·LIGENTS":"P"
+ },
+ quimica:{
+  "EXPERIMENTACIÓ QUÍMICA":"T",
+  "FISICOQUÍMICA":"T",
+  "FENÒMENS DEL TRANSPORT":"T"
+ }
+};
+function offeringLabel(degree,name){
+ const value=(degreeOffering[degree]||{})[name]||'T/P';
+ return value==='T'?'Tardor':value==='P'?'Primavera':'Tardor i primavera';
+}
 const degreeSubjects={
  electrica:electrical,
  biomedica:makeCourses("Q1|CÀLCUL;Q1|EXPRESSIÓ GRÀFICA;Q1|FÍSICA I: FONAMENTS DE MECÀNICA;Q1|INFORMÀTICA;Q1|QUÍMICA;Q2|ÀLGEBRA I CÀLCUL MULTIVARIABLE;Q2|CÀLCUL NUMÈRIC-EQUACIONS DIFERENCIALS;Q2|FÍSICA II: FONAMENTS D’ELECTROMAGNETISME;Q2|CIÈNCIA I TECNOLOGIA DE MATERIALS;Q2|TECNOLOGIES MEDIAMBIENTALS I SOSTENIBILITAT;Q3|ESTADÍSTICA;Q3|SISTEMES ELÈCTRICS;Q3|SISTEMES MECÀNICS;Q3|MECÀNICA DE FLUIDS;Q3|BIOLOGIA;Q4|EMPRESA;Q4|SISTEMES ELECTRÒNICS;Q4|CONTROL INDUSTRIAL I AUTOMATITZACIÓ;Q4|TERMODINÀMICA I TRANSFERÈNCIA DE CALOR;Q4|FISIOLOGIA;Q5|PROJECTES D’ENGINYERIA;Q5|SISTEMES D’INFORMACIÓ I COMUNICACIONS EN LA SANITAT;Q5|PROCESSAMENT DE SENYALS BIOMÈDICS;Q5|SENSORS I CONDICIONADORS DE SENYALS;Q5|BIOMECÀNICA;Q6|BIOMATERIALS;Q6|ENGINYERIA CLÍNICA;Q6|PROCESSAMENT D’IMATGES BIOMÈDIQUES;Q6|EQUIPS DE MONITORATGE, DIAGNÒSTIC I TERÀPIA;Q6|SEGURETAT HOSPITALÀRIA;Q7|ORGANITZACIÓ DE LA PRODUCCIÓ;Q7|PRÀCTIQUES EXTERNES|12;Q7|OPTATIVA;Q7|OPTATIVA;Q8|OPTATIVA;Q8|TREBALL DE FI DE GRAU|24","bio"),
@@ -276,7 +320,7 @@ const degreeGuideCodes={
 };
 function renderSubjects(){
  const visible=electrical.filter(x=>activeTerm==='Tots'||(activeTerm==='Favoritas'?savedSubjects.includes(x[2]):x[0]===activeTerm));
- document.getElementById('subjects').innerHTML=visible.length?visible.map(x=>{const code=(degreeGuideCodes[selectedDegree]||{})[x[1]]||commonGuideCodes[x[1]];const guide=code?'<a class="link" style="display:inline-block;margin-top:8px" href="https://www.upc.edu/estudispdf/guia_docent.php?codi='+code+'&lang=ca" target="_blank" rel="noopener">Guia docent ↗</a>':'';const kind=x[4]||'Obligatòria';return '<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+(x[3]||6)+' ECTS · '+kind+'.</p>'+guide+'<button class="filter" type="button" data-save-subject="'+x[2]+'" style="display:block;margin-top:10px">'+(savedSubjects.includes(x[2])?'★ Quitar de favoritas':'☆ Guardar asignatura')+'</button></article>'}).join(''):'<div class="empty">No hay asignaturas en este filtro. Guarda alguna como favorita para verla aquí.</div>';
+ document.getElementById('subjects').innerHTML=visible.length?visible.map(x=>{const code=(degreeGuideCodes[selectedDegree]||{})[x[1]]||commonGuideCodes[x[1]];const guide=code?'<a class="link" style="display:inline-block;margin-top:8px" href="https://www.upc.edu/estudispdf/guia_docent.php?codi='+code+'&lang=ca" target="_blank" rel="noopener">Guia docent ↗</a>':'';const kind=x[4]||'Obligatòria';const imparticio=offeringLabel(selectedDegree,x[1]);return '<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+(x[3]||6)+' ECTS · '+kind+' · Impartición: '+imparticio+'.</p>'+guide+'<button class="filter" type="button" data-save-subject="'+x[2]+'" style="display:block;margin-top:10px">'+(savedSubjects.includes(x[2])?'★ Quitar de favoritas':'☆ Guardar asignatura')+'</button></article>'}).join(''):'<div class="empty">No hay asignaturas en este filtro. Guarda alguna como favorita para verla aquí.</div>';
 }
 document.getElementById('termFilters').innerHTML=['Tots','Favoritas','Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8'].map(t=>'<button class="filter" data-term="'+t+'">'+t+'</button>').join('');
 document.querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',()=>{activeTerm=b.dataset.term;document.querySelectorAll('[data-term]').forEach(x=>x.classList.toggle('active',x===b));renderSubjects()}));
