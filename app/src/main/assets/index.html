@@ -484,6 +484,110 @@ const appLanguageKey='eebe-language';
 let appLanguage='es';
 try{appLanguage=localStorage.getItem(appLanguageKey)||'es'}catch(e){}
 if(!['es','ca','en'].includes(appLanguage))appLanguage='es';
+const originalTextNodes=new WeakMap();
+const originalAttributes=new WeakMap();
+const additionalTranslations=[
+["Materias, evaluación y recursos académicos.","Matèries, avaluació i recursos acadèmics.","Subjects, assessment and academic resources."],
+["Aulas, laboratorios, biblioteca y servicios.","Aules, laboratoris, biblioteca i serveis.","Classrooms, laboratories, library and services."],
+["Ubicación, asignaturas relacionadas y equipamiento oficial.","Ubicació, assignatures relacionades i equipament oficial.","Locations, related courses and official equipment."],
+["Cómo solicitar una revisión de calificación en la EEBE.","Com sol·licitar una revisió de qualificació a l'EEBE.","How to request a grade review at EEBE."],
+["Conecta tus dispositivos a eduroam con las instrucciones oficiales.","Connecta els teus dispositius a eduroam amb les instruccions oficials.","Connect your devices to eduroam using the official instructions."],
+["Activa y gestiona tus credenciales institucionales.","Activa i gestiona les teves credencials institucionals.","Activate and manage your institutional credentials."],
+["Matrícula, becas, certificados y gestiones.","Matrícula, beques, certificats i gestions.","Enrolment, scholarships, certificates and procedures."],
+["Departamentos, tutorías y contacto.","Departaments, tutories i contacte.","Departments, office hours and contact details."],
+["Atenea, e-Secretaria, Prisma y otras herramientas.","Atenea, e-Secretaria, Prisma i altres eines.","Atenea, e-Secretaria, Prisma and other tools."],
+["Avisos académicos y novedades oficiales.","Avisos acadèmics i novetats oficials.","Academic notices and official updates."],
+["Pregunta a estudiantes y comparte experiencias.","Pregunta a altres estudiants i comparteix experiències.","Ask students and share experiences."],
+["Conexión Wi-Fi UPC mediante eduroam.","Connexió Wi-Fi UPC mitjançant eduroam.","UPC Wi-Fi connection through eduroam."],
+["Activación y recuperación de credenciales institucionales.","Activació i recuperació de credencials institucionals.","Activation and recovery of institutional credentials."],
+["Prepara la matrícula y revisa plazos y documentación.","Prepara la matrícula i revisa els terminis i la documentació.","Prepare for enrolment and check deadlines and documents."],
+["Consulta convocatorias, requisitos y plazos oficiales.","Consulta convocatòries, requisits i terminis oficials.","Check official calls, requirements and deadlines."],
+["Información sobre solicitudes y documentación.","Informació sobre sol·licituds i documentació.","Information about applications and documentation."],
+["Entorno virtual para asignaturas, materiales y actividades.","Entorn virtual per a assignatures, materials i activitats.","Virtual environment for courses, materials and activities."],
+["Gestiones y datos del expediente académico.","Gestions i dades de l'expedient acadèmic.","Academic records and student administration."],
+["Préstamo de libros y portátiles, salas de trabajo en grupo, puestos individuales, ordenadores y recursos para el estudio y la investigación.","Préstec de llibres i portàtils, sales de treball en grup, punts individuals, ordinadors i recursos per a l'estudi i la recerca.","Book and laptop loans, group study rooms, individual desks, computers and study and research resources."],
+["El edificio A reúne laboratorios docentes y talleres. El acceso y las normas dependen de cada práctica y de las indicaciones del profesorado.","L'edifici A agrupa laboratoris docents i tallers. L'accés i les normes depenen de cada pràctica i de les indicacions del professorat.","Building A houses teaching laboratories and workshops. Access and rules depend on each practical session and teaching staff instructions."],
+["Revisa las guías docentes y criterios de evaluación.","Revisa les guies docents i els criteris d'avaluació.","Review course guides and assessment criteria."],
+["Consulta la coordinación de tu titulación y los canales de contacto del profesorado.","Consulta la coordinació de la teva titulació i els canals de contacte del professorat.","Check your degree coordinator and teaching staff contact channels."],
+["Hay nueve aulas informáticas: una en el sótano y ocho en la tercera planta del edificio A. Se usan para trabajos y prácticas universitarias.","Hi ha nou aules d'informàtica: una al soterrani i vuit a la tercera planta de l'edifici A. S'utilitzen per a treballs i pràctiques universitàries.","There are nine computer rooms: one in the basement and eight on the third floor of building A. They are used for university coursework and practical sessions."],
+["Gestió Acadèmica atiende trámites de expediente, matrícula, certificados, reconocimiento de créditos y títulos. Está en la planta 0 del edificio A.","Gestió Acadèmica atén tràmits d'expedient, matrícula, certificats, reconeixement de crèdits i títols. És a la planta 0 de l'edifici A.","Academic Services handles records, enrolment, certificates, credit recognition and degrees. It is on floor 0 of building A."],
+["¿Cómo funciona la matrícula?","Com funciona la matrícula?","How does enrolment work?"],
+["Consulta las instrucciones vigentes de la EEBE y revisa plazos, grupos y documentación.","Consulta les instruccions vigents de l'EEBE i revisa els terminis, grups i documentació.","Check EEBE's current instructions, deadlines, groups and required documents."],
+["¿Qué es Atenea?","Què és Atenea?","What is Atenea?"],
+["Atenea es el campus virtual de la UPC. Accede con tus credenciales universitarias.","Atenea és el campus virtual de la UPC. Accedeix-hi amb les teves credencials universitàries.","Atenea is UPC's virtual campus. Sign in with your university credentials."],
+["¿Dónde consulto mis notas?","On puc consultar les meves notes?","Where do I check my grades?"],
+["Revisa los canales académicos oficiales de la UPC.","Revisa els canals acadèmics oficials de la UPC.","Check UPC's official academic channels."],
+["Laboratorio docente de control industrial y automatización.","Laboratori docent de control industrial i automatització.","Teaching laboratory for industrial control and automation."],
+["Laboratorio dedicado a prácticas de control automático.","Laboratori dedicat a pràctiques de control automàtic.","Laboratory for automatic control practicals."],
+["Espacio docente para prácticas de informática aplicada a entornos industriales.","Espai docent per a pràctiques d'informàtica aplicada a entorns industrials.","Teaching space for computing practicals in industrial environments."],
+["Laboratorio docente de automatización y robótica industrial.","Laboratori docent d'automatització i robòtica industrial.","Teaching laboratory for industrial automation and robotics."],
+["Prácticas con componentes y sistemas electrónicos. La EEBE describe puestos e instrumentación de medida.","Pràctiques amb components i sistemes electrònics. L'EEBE descriu llocs de treball i instrumentació de mesura.","Practical work with electronic components and systems. EEBE lists workstations and measuring instruments."],
+["Laboratorio docente del área de electrónica.","Laboratori docent de l'àrea d'electrònica.","Teaching laboratory in the electronics area."],
+["Inventario específico no publicado en el directorio general.","L'inventari específic no està publicat al directori general.","A specific inventory is not published in the general directory."],
+["Matriculación","Matriculació","Enrolment"],
+["Consulta el calendario de matrícula, requisitos, potencial de matrícula, grupos y documentación para cada curso.","Consulta el calendari de matrícula, requisits, potencial de matrícula, grups i documentació de cada curs.","Check the enrolment calendar, requirements, enrolment capacity, groups and documents for each academic year."],
+["Becas y ayudas","Beques i ajuts","Scholarships and grants"],
+["La EEBE y la UPC publican ayudas al estudio, becas de aprendizaje, apoyo residencial y ayudas de iniciación a la investigación. Cada convocatoria fija sus requisitos y plazos.","L'EEBE i la UPC publiquen ajuts a l'estudi, beques d'aprenentatge, suport residencial i ajuts d'iniciació a la recerca. Cada convocatòria fixa els seus requisits i terminis.","EEBE and UPC publish study grants, learning scholarships, residential support and research starter grants. Each call sets its own requirements and deadlines."],
+["Ayudas de iniciación a la investigación","Ajuts d'iniciació a la recerca","Research starter grants"],
+["La EEBE convoca ayudas para participar en grupos de investigación y realizar TFG/TFM. Consulta la convocatoria vigente antes de solicitarla.","L'EEBE convoca ajuts per participar en grups de recerca i fer TFG/TFM. Consulta la convocatòria vigent abans de sol·licitar-los.","EEBE offers grants to join research groups and complete final degree or master's projects. Check the current call before applying."],
+["Certificados académicos","Certificats acadèmics","Academic certificates"],
+["El certificado académico personal se solicita desde e-Secretaria, en Certificats > Sol·licita certificat > Acadèmics. Debes indicar idioma y tipo de pago.","El certificat acadèmic personal se sol·licita des d'e-Secretaria, a Certificats > Sol·licita certificat > Acadèmics. Cal indicar l'idioma i el tipus de pagament.","Request a personal academic certificate through e-Secretaria under Certificates > Request certificate > Academic. Select the language and payment type."],
+["Calendario de trámites","Calendari de tràmits","Procedure calendar"],
+["Consulta fechas de cambios de grupo, modificaciones de matrícula, reconocimientos y otros procedimientos.","Consulta les dates de canvis de grup, modificacions de matrícula, reconeixements i altres procediments.","Check dates for group changes, enrolment changes, credit recognition and other procedures."],
+["Contacto de Gestión Académica","Contacte de Gestió Acadèmica","Academic Services contact"],
+["Para consultas de expediente y procedimientos, consulta los canales de atención y horarios publicados por la EEBE.","Per a consultes d'expedient i procediments, consulta els canals d'atenció i horaris publicats per l'EEBE.","For questions about records and procedures, check EEBE's published contact channels and opening hours."],
+["Campus virtual de la UPC per consultar les aules de les assignatures, materials, activitats i lliuraments.","Campus virtual de la UPC per consultar les aules de les assignatures, materials, activitats i lliuraments.","UPC virtual campus for course pages, materials, activities and submissions."],
+["Portal de gestió acadèmica per consultar expedient, matrícula, certificats i sol·licituds.","Portal de gestió acadèmica per consultar expedient, matrícula, certificats i sol·licituds.","Academic portal for records, enrolment, certificates and applications."],
+["Correu institucional i eines Google Workspace per a l’estudiantat.","Correu institucional i eines Google Workspace per a l'estudiantat.","Institutional email and Google Workspace tools for students."],
+["Catàleg, recursos electrònics, préstecs i serveis de les biblioteques UPC.","Catàleg, recursos electrònics, préstecs i serveis de les biblioteques UPC.","Catalogue, electronic resources, loans and UPC library services."],
+["Suport tècnic i informació de serveis digitals de l’EEBE.","Suport tècnic i informació dels serveis digitals de l'EEBE.","Technical support and information about EEBE digital services."],
+["Avisos de Gestión Académica","Avisos de Gestió Acadèmica","Academic Services notices"],
+["Consulta avisos, calendarios y cambios de atención de Gestión Académica.","Consulta avisos, calendaris i canvis d'atenció de Gestió Acadèmica.","Check notices, calendars and changes to Academic Services opening hours."],
+["Calendario de matrícula","Calendari de matrícula","Enrolment calendar"],
+["Revisa las fechas y procedimientos del periodo de matrícula vigente.","Revisa les dates i els procediments del període de matrícula vigent.","Check dates and procedures for the current enrolment period."],
+["Consulta nuevas convocatorias de apoyo al estudio y ayudas de investigación.","Consulta noves convocatòries de suport a l'estudi i ajuts de recerca.","Check new study support and research grant calls."],
+["Noticias y eventos EEBE","Notícies i esdeveniments EEBE","EEBE news and events"],
+["Consulta noticias, jornadas y actividades del Campus.","Consulta notícies, jornades i activitats del campus.","Check campus news, events and activities."],
+["Aula","Aula","Classroom"],
+["Planta","Planta","Floor"],
+["Edificio","Edifici","Building"],
+["Laboratorio de","Laboratori de","Laboratory of"],
+["laboratorio","laboratori","laboratory"],
+["asignatura","assignatura","course"],
+["asignaturas","assignatures","courses"],
+["Obligatòria","Obligatòria","Compulsory"],
+["Obligatoria","Obligatòria","Compulsory"],
+["Optativa específica recomendada","Optativa específica recomanada","Recommended degree elective"],
+["Optativa","Optativa","Elective"],
+["Projecte","Projecte","Project"],
+["Pràctiques curriculars","Pràctiques curriculars","Curricular internship"],
+["Planta 0","Planta 0","Floor 0"],
+["Planta S1","Planta S1","Floor S1"],
+["Vestíbulo, planta 0","Vestíbul, planta 0","Lobby, floor 0"],
+["Edificio A","Edifici A","Building A"],
+["Edificio C","Edifici C","Building C"],
+["Edificio I","Edifici I","Building I"],
+["Edificio H","Edifici H","Building H"],
+["El plano oficial no está disponible sin conexión.","El plànol oficial no està disponible sense connexió.","The official map is unavailable offline."],
+["No hay recursos guardados con este filtro.","No hi ha recursos desats amb aquest filtre.","No resources match this filter."],
+["Todavía no hay preguntas guardadas. Publica la primera.","Encara no hi ha preguntes desades. Publica la primera.","There are no saved questions yet. Post the first one."],
+["No hay publicaciones guardadas.","No hi ha publicacions desades.","There are no saved posts."],
+["Tema seleccionado: ","Tema seleccionat: ","Selected theme: "],
+["Automático según el dispositivo","Automàtic segons el dispositiu","Automatic (follow device)"],
+["Oscuro","Fosc","Dark"],
+["Claro","Clar","Light"],
+["Tema actual: automático","Tema actual: automàtic","Current theme: automatic"],
+["Busca matrícula, Atenea, laboratorios...","Cerca matrícula, Atenea, laboratoris...","Search enrolment, Atenea, laboratories..."],
+["Ej. biblioteca, secretaría, laboratorio","Ex. biblioteca, secretaria, laboratori","E.g. library, academic services, laboratory"],
+["Ej. Física II, máquinas eléctricas, química","Ex. Física II, màquines elèctriques, química","E.g. Physics II, electrical machines, chemistry"],
+["Título del recurso","Títol del recurs","Resource title"],
+["Enlace opcional (https://...)","Enllaç opcional (https://...)","Optional link (https://...)"],
+["Descripción, contenido o notas personales (máx. 5000 caracteres)","Descripció, contingut o notes personals (màx. 5000 caràcters)","Description, content or personal notes (max. 5,000 characters)"],
+["Filtrar por asignatura o título","Filtra per assignatura o títol","Filter by course or title"],
+["Título de la pregunta (máx. 90 caracteres)","Títol de la pregunta (màx. 90 caràcters)","Question title (max. 90 characters)"],
+["Explica tu duda (máx. 1200 caracteres)","Explica el teu dubte (màx. 1200 caràcters)","Describe your question (max. 1,200 characters)"]
+];
+for(const [source,ca,en] of additionalTranslations){languagePhrases.ca[source]=ca;languagePhrases.en[source]=en;}
 function translateText(value){
  const dict=languagePhrases[appLanguage];if(!dict||!value)return value;
  if(dict[value])return dict[value];
@@ -494,10 +598,11 @@ function translateText(value){
 }
 function translateNode(node){
  if(!node)return;
- if(node.nodeType===3){const parent=node.parentElement;if(parent&&/^(SCRIPT|STYLE|TEXTAREA)$/i.test(parent.tagName))return;const translated=translateText(node.nodeValue);if(translated!==node.nodeValue)node.nodeValue=translated;return;}
+ if(node.nodeType===3){const parent=node.parentElement;if(parent&&/^(SCRIPT|STYLE|TEXTAREA)$/i.test(parent.tagName))return;if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);const source=originalTextNodes.get(node);const translated=translateText(source);if(translated!==node.nodeValue)node.nodeValue=translated;return;}
  if(node.nodeType!==1)return;
- if(node.matches('input,textarea')){for(const attr of ['placeholder','aria-label','title'])if(node.hasAttribute(attr)){const v=node.getAttribute(attr),t=translateText(v);if(t!==v)node.setAttribute(attr,t);}}
- else {for(const attr of ['aria-label','title'])if(node.hasAttribute(attr)){const v=node.getAttribute(attr),t=translateText(v);if(t!==v)node.setAttribute(attr,t);}}
+ let attrStore=originalAttributes.get(node);if(!attrStore){attrStore={};originalAttributes.set(node,attrStore);}
+ const attrs=node.matches('input,textarea')?['placeholder','aria-label','title']:['aria-label','title'];
+ for(const attr of attrs)if(node.hasAttribute(attr)){if(!(attr in attrStore))attrStore[attr]=node.getAttribute(attr);const translated=translateText(attrStore[attr]);if(translated!==node.getAttribute(attr))node.setAttribute(attr,translated);}
  for(const child of node.childNodes)translateNode(child);
 }
 function applyLanguage(){
