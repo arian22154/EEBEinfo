@@ -59,6 +59,7 @@ public class MainActivity extends Activity {
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setBackgroundColor(systemBarColor);
         webView.addJavascriptInterface(new AndroidThemeBridge(), "AndroidTheme");
+        webView.addJavascriptInterface(new FirebaseBridge(this, webView), "AndroidFirebase");
         webView.getSettings().setJavaScriptEnabled(true);
         webView.getSettings().setDomStorageEnabled(true);
         webView.getSettings().setLoadWithOverviewMode(true);
