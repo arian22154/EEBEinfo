@@ -179,9 +179,93 @@ function updateDegree(){
 }
 degreeSelect.addEventListener('change',updateDegree);
 function toggleSubjectSaved(code){savedSubjects=savedSubjects.includes(code)?savedSubjects.filter(x=>x!==code):[...savedSubjects,code];try{localStorage.setItem('eebe-saved-subjects',JSON.stringify(savedSubjects))}catch(e){}renderSubjects()}
+
+const commonGuideCodes={
+ "CÀLCUL":"820007",
+ "EXPRESSIÓ GRÀFICA":"820003",
+ "FÍSICA I: FONAMENTS DE MECÀNICA":"820004",
+ "INFORMÀTICA":"820006",
+ "INFORMÁTICA":"820006",
+ "QUÍMICA":"820010",
+ "ÀLGEBRA I CÀLCUL MULTIVARIABLE":"820008",
+ "CÀLCUL NUMÈRIC-EQUACIONS DIFERENCIALS":"820009",
+ "FÍSICA II: FONAMENTS D’ELECTROMAGNETISME":"820005",
+ "FÍSICA II: FONAMENTS D'ELECTRO-MAGNETISME":"820005",
+ "FÍSICA II: FONAMENTS D’ELECTRO-MAGNETISME":"820005",
+ "CIÈNCIA I TECNOLOGIA DE MATERIALS":"820011",
+ "TECNOLOGIES MEDIAMBIENTALS I SOSTENIBILITAT":"820019",
+ "ESTADÍSTICA":"820002",
+ "SISTEMES ELÈCTRICS":"820016",
+ "SISTEMES MECÀNICS":"820018",
+ "MECÀNICA DE FLUIDS":"820013",
+ "CONTROL INDUSTRIAL I AUTOMATITZACIÓ":"820012",
+ "EMPRESA":"820001",
+ "SISTEMES ELECTRÒNICS":"820017",
+ "TERMODINÀMICA I TRANSFERÈNCIA DE CALOR":"820020",
+ "PROJECTES D’ENGINYERIA":"820015",
+ "PROJECTES D'ENGINYERIA":"820015",
+ "ORGANITZACIÓ DE LA PRODUCCIÓ":"820014"
+};
+const degreeGuideCodes={
+ electrica:{
+  "CIRCUITS I SENYALS":"820123","MÀQUINES ELÈCTRIQUES I":"820127","MÀQUINES ELÈCTRIQUES II":"820128",
+  "CENTRALS HIDRÀULIQUES I TÈRMIQUES":"820121","ELECTRÒNICA DE POTÈNCIA":"820124",
+  "INSTAL·LACIONS ELÈCTRIQUES DE BAIXA I ALTA TENSIÓ I":"820125","SISTEMES ELÈCTRICS DE POTÈNCIA":"820129",
+  "ACCIONAMENTS ELÈCTRICS":"820140","CENTRALS ELÈCTRIQUES I ENERGIES RENOVABLES":"820122",
+  "TÈCNIQUES DE CONTROL":"820130","INSTAL·LACIONS ELÈCTRIQUES DE BAIXA I ALTA TENSIÓ II":"820126",
+  "ANÀLISI DE SISTEMES ELÈCTRICS DE POTÈNCIA (optativa recomanada)":"820141",
+  "XARXES ELÈCTRIQUES INTEL·LIGENTS (optativa recomanada)":"820147",
+  "TREBALL DE FI DE GRAU (24 ECTS)":"820135"
+ },
+ biomedica:{
+  "BIOLOGIA":"820021","FISIOLOGIA":"820026","SISTEMES D’INFORMACIÓ I COMUNICACIONS EN LA SANITAT":"820031",
+  "PROCESSAMENT DE SENYALS BIOMÈDICS":"820027","SENSORS I CONDICIONADORS DE SENYALS":"820030","BIOMECÀNICA":"820023",
+  "BIOMATERIALS":"820022","ENGINYERIA CLÍNICA":"820024","PROCESSAMENT D’IMATGES BIOMÈDIQUES":"820028",
+  "EQUIPS DE MONITORATGE, DIAGNÒSTIC I TERÀPIA":"820025","SEGURETAT HOSPITALÀRIA":"820029",
+  "TREBALL DE FI DE GRAU":"820035"
+ },
+ energia:{
+  "RECURSOS ENERGÈTICS":"820329","GENERACIÓ D’ENERGIA ELÈCTRICA":"820323","REGULACIÓ DELS SECTORS ENERGÈTICS":"820328",
+  "EFICIÈNCIA I AUDITORIES ENERGÈTIQUES":"820324","TRANSPORT I DISTRIBUCIÓ DE FLUIDS ENERGÈTICS":"820330",
+  "GENERACIÓ TERMOFLUÍDODINÀMICA":"820325","EMMAGATZEMATGE D’ENERGIA":"820322","CONTROL DE SISTEMES ENERGÈTICS":"820321",
+  "ENERGIES RENOVABLES":"295302","TRANSPORT I DISTRIBUCIÓ D’ENERGIA ELÈCTRICA":"820331","TECNOLOGIA DE CENTRALS":"820326",
+  "INTEGRACIÓ I GESTIÓ DE SISTEMES ENERGÈTICS":"295301","CONVERTIDORS ESTÀTICS D’ENERGIA":"820327",
+  "TREBALL DE FI DE GRAU":"820335"
+ },
+ materials:{
+  "TERMODINÀMICA":"295024","ESTRUCTURA I CARACTERITZACIÓ DE MATERIALS":"295023","FONAMENTS DE POLÍMERS":"295022",
+  "METAL·LÚRGIA FÍSICA":"295707","PROPIETATS MECÀNIQUES DELS MATERIALS":"295710","MÈTODES NUMÈRICS":"295021",
+  "MATERIALS CERÀMICS":"295703","MATERIALS METÀL·LICS":"295701","PROPIETATS ELÈCTRIQUES I MAGNÈTIQUES DELS MATERIALS":"295708",
+  "PLÀSTICS I COMPÒSITS":"295702","PROPIETATS ÒPTIQUES, TÈRMIQUES I ACÚSTIQUES DELS MATERIALS":"295709",
+  "RECICLATGE I MATÈRIES PRIMERES":"295705","COMPORTAMENT MECÀNIC":"295711","TECNOLOGIA DE MATERIALS":"295704",
+  "DESGAST, CORROSIÓ I DEGRADACIÓ":"295712","PROJECTES D’ENGINYERIA DE MATERIALS":"295026","SELECCIÓ I ECODISSENY":"295025",
+  "TECNOLOGIA DE SUPERFÍCIES":"295713","MATERIALS NATURALS I BIOMATERIALS":"295706","TREBALL DE FI DE GRAU":"295700"
+ },
+ electronica:{
+  "TEORIA DE CIRCUITS I MÀQUINES ELÈCTRIQUES":"820225","SISTEMES D’INFORMACIÓ I COMUNICACIÓ INDUSTRIAL":"820229",
+  "ELECTRÒNICA DIGITAL":"820224","TECNOLOGIA ELECTRÒNICA":"820231","ROBÒTICA INDUSTRIAL I VISIÓ PER COMPUTADOR":"820221",
+  "REGULACIÓ AUTOMÀTICA":"820228","ELECTRÒNICA ANALÒGICA":"820222","INFORMÀTICA INDUSTRIAL":"820226",
+  "INSTRUMENTACIÓ ELECTRÒNICA":"820227","ELECTRÒNICA DE POTÈNCIA":"820223","TÈCNIQUES DE CONTROL":"820230",
+  "INTEGRACIÓ DE SISTEMES AUTOMÀTICS":"295202","EQUIPS ELECTRÒNICS":"295201","TREBALL DE FI DE GRAU":"820235"
+ },
+ mecanica:{
+  "DINÀMICA":"295401","ELASTICITAT":"820423","MÈTODES NUMÈRICS":"295402","CIÈNCIA I ENGINYERIA DE MATERIALS":"820422",
+  "AMPLIACIÓ D’EXPRESSIÓ GRÀFICA. DISSENY MECÀNIC":"820421","CINEMÀTICA I DINÀMICA DE MÀQUINES":"820429",
+  "RESISTÈNCIA DE MATERIALS":"820424","ENGINYERIA DE FLUIDS":"820425","FABRICACIÓ":"820426","DISSENY DE MÀQUINES":"820430",
+  "ESTRUCTURES I CONSTRUCCIONS INDUSTRIALS":"820428","ENGINYERIA TÈRMICA":"820427","ELEMENTS DE MÀQUINES":"820458",
+  "TREBALL DE FI DE GRAU":"820435"
+ },
+ quimica:{
+  "QUÍMICA EN DISSOLUCIÓ AQUOSA":"295501","TERMODINÀMICA":"295024","QUÍMICA ANALÍTICA":"820530","QUÍMICA ORGÀNICA":"820531",
+  "EXPERIMENTACIÓ QUÍMICA":"295503","FISICOQUÍMICA":"820527","FENÒMENS DEL TRANSPORT":"295504","OPERACIONS BÀSIQUES I":"820529",
+  "ENGINYERIA DE LA REACCIÓ QUÍMICA":"820522","OPERACIONS BÀSIQUES II":"820528","EXPERIMENTACIÓ EN ENGINYERIA QUÍMICA I":"820525",
+  "SIMULACIÓ I OPTIMITZACIÓ DE PROCESSOS QUÍMICS":"820532","ENGINYERIA DE PROCESSOS QUÍMICS":"820523",
+  "EXPERIMENTACIÓ EN ENGINYERIA QUÍMICA II":"820526","TECNOLOGIES QUÍMIQUES AVANÇADES":"295502","TREBALL DE FI DE GRAU":"820535"
+ }
+};
 function renderSubjects(){
  const visible=electrical.filter(x=>activeTerm==='Tots'||(activeTerm==='Favoritas'?savedSubjects.includes(x[2]):x[0]===activeTerm));
- document.getElementById('subjects').innerHTML=visible.length?visible.map(x=>'<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+(x[3]||6)+' ECTS · Assignatura del pla oficial de la titulació.</p><button class="filter" type="button" data-save-subject="'+x[2]+'" style="display:block;margin-top:10px">'+(savedSubjects.includes(x[2])?'★ Quitar de favoritas':'☆ Guardar asignatura')+'</button></article>').join(''):'<div class="empty">No hay asignaturas en este filtro. Guarda alguna como favorita para verla aquí.</div>';
+ document.getElementById('subjects').innerHTML=visible.length?visible.map(x=>{const code=(degreeGuideCodes[selectedDegree]||{})[x[1]]||commonGuideCodes[x[1]];const guide=code?'<a class="link" style="display:inline-block;margin-top:8px" href="https://www.upc.edu/estudispdf/guia_docent.php?codi='+code+'&lang=ca" target="_blank" rel="noopener">Guia docent ↗</a>':'';return '<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+(x[3]||6)+' ECTS · Assignatura del pla oficial de la titulació.</p>'+guide+'<button class="filter" type="button" data-save-subject="'+x[2]+'" style="display:block;margin-top:10px">'+(savedSubjects.includes(x[2])?'★ Quitar de favoritas':'☆ Guardar asignatura')+'</button></article>'}).join(''):'<div class="empty">No hay asignaturas en este filtro. Guarda alguna como favorita para verla aquí.</div>';
 }
 document.getElementById('termFilters').innerHTML=['Tots','Favoritas','Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8'].map(t=>'<button class="filter" data-term="'+t+'">'+t+'</button>').join('');
 document.querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',()=>{activeTerm=b.dataset.term;document.querySelectorAll('[data-term]').forEach(x=>x.classList.toggle('active',x===b));renderSubjects()}));
