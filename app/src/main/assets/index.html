@@ -58,16 +58,42 @@ const degrees=[
 ['Enginyeria Química','quimica','Procesos químicos, operaciones, materiales y diseño de procesos.']];
 document.getElementById('degrees').innerHTML=degrees.map(d=>'<article class="card"><span class="tag">Grau EEBE</span><h3>'+d[0]+'</h3><p>'+d[2]+'</p><a class="link" href="https://eebe.upc.edu/ca/estudis/pla-destudis/grau/'+d[1]+'">Pla d’estudis i guies docents ↗</a></article>').join('');
 const electrical=[
-['Q1','CÀLCUL'],['Q1','EXPRESSIÓ GRÀFICA'],['Q1','FÍSICA I: FONAMENTS DE MECÀNICA'],['Q1','INFORMÀTICA'],['Q1','QUÍMICA'],
-['Q2','ÀLGEBRA I CÀLCUL MULTIVARIABLE'],['Q2','CÀLCUL NUMÈRIC-EQUACIONS DIFERENCIALS'],['Q2','FÍSICA II: FONAMENTS D’ELECTRO-MAGNETISME'],['Q2','CIÈNCIA I TECNOLOGIA DE MATERIALS'],['Q2','TECNOLOGIES MEDIAMBIENTALS I SOSTENIBILITAT'],
-['Q3','ESTADÍSTICA'],['Q3','SISTEMES ELÈCTRICS'],['Q3','SISTEMES MECÀNICS'],['Q3','MECÀNICA DE FLUIDS'],['Q3','CONTROL INDUSTRIAL I AUTOMATITZACIÓ'],
-['Q4','EMPRESA'],['Q4','SISTEMES ELECTRÒNICS'],['Q4','TERMODINÀMICA I TRANSFERÈNCIA DE CALOR'],['Q4','CIRCUITS I SENYALS'],['Q4','MÀQUINES ELÈCTRIQUES I'],
-['Q5','PROJECTES D’ENGINYERIA'],['Q5','MÀQUINES ELÈCTRIQUES II'],['Q5','CENTRALS HIDRÀULIQUES I TÈRMIQUES'],['Q5','ELECTRÒNICA DE POTÈNCIA'],['Q5','INSTAL·LACIONS ELÈCTRIQUES DE BAIXA I ALTA TENSIÓ I'],
-['Q6','SISTEMES ELÈCTRICS DE POTÈNCIA'],['Q6','ACCIONAMENTS ELÈCTRICS'],['Q6','CENTRALS ELÈCTRIQUES I ENERGIES RENOVABLES'],['Q6','TÈCNIQUES DE CONTROL'],['Q6','INSTAL·LACIONS ELÈCTRIQUES DE BAIXA I ALTA TENSIÓ II'],
-['Q7','ORGANITZACIÓ DE LA PRODUCCIÓ'],['Q7','ANÀLISI DE SISTEMES ELÈCTRICS DE POTÈNCIA (optativa recomanada)'],['Q7','XARXES ELÈCTRIQUES INTEL·LIGENTS (optativa recomanada)'],
-['Q8','TREBALL DE FI DE GRAU (24 ECTS)']];
+["Q1","CÀLCUL","820007"],
+["Q1","EXPRESSIÓ GRÀFICA","820003"],
+["Q1","FÍSICA I: FONAMENTS DE MECÀNICA","820004"],
+["Q1","INFORMÀTICA","820006"],
+["Q1","QUÍMICA","820010"],
+["Q2","ÀLGEBRA I CÀLCUL MULTIVARIABLE","820008"],
+["Q2","CÀLCUL NUMÈRIC-EQUACIONS DIFERENCIALS","820009"],
+["Q2","FÍSICA II: FONAMENTS D’ELECTRO-MAGNETISME","820005"],
+["Q2","CIÈNCIA I TECNOLOGIA DE MATERIALS","820011"],
+["Q2","TECNOLOGIES MEDIAMBIENTALS I SOSTENIBILITAT","820019"],
+["Q3","ESTADÍSTICA","820002"],
+["Q3","SISTEMES ELÈCTRICS","820016"],
+["Q3","SISTEMES MECÀNICS","820018"],
+["Q3","MECÀNICA DE FLUIDS","820013"],
+["Q3","CONTROL INDUSTRIAL I AUTOMATITZACIÓ","820012"],
+["Q4","EMPRESA","820001"],
+["Q4","SISTEMES ELECTRÒNICS","820017"],
+["Q4","TERMODINÀMICA I TRANSFERÈNCIA DE CALOR","820020"],
+["Q4","CIRCUITS I SENYALS","820123"],
+["Q4","MÀQUINES ELÈCTRIQUES I","820127"],
+["Q5","PROJECTES D’ENGINYERIA","820015"],
+["Q5","MÀQUINES ELÈCTRIQUES II","820128"],
+["Q5","CENTRALS HIDRÀULIQUES I TÈRMIQUES","820121"],
+["Q5","ELECTRÒNICA DE POTÈNCIA","820124"],
+["Q5","INSTAL·LACIONS ELÈCTRIQUES DE BAIXA I ALTA TENSIÓ I","820125"],
+["Q6","SISTEMES ELÈCTRICS DE POTÈNCIA","820129"],
+["Q6","ACCIONAMENTS ELÈCTRICS","820140"],
+["Q6","CENTRALS ELÈCTRIQUES I ENERGIES RENOVABLES","820122"],
+["Q6","TÈCNIQUES DE CONTROL","820130"],
+["Q6","INSTAL·LACIONS ELÈCTRIQUES DE BAIXA I ALTA TENSIÓ II","820126"],
+["Q7","ORGANITZACIÓ DE LA PRODUCCIÓ","820014"],
+["Q7","ANÀLISI DE SISTEMES ELÈCTRICS DE POTÈNCIA (optativa recomanada)","820141"],
+["Q7","XARXES ELÈCTRIQUES INTEL·LIGENTS (optativa recomanada)","820147"],
+["Q8","TREBALL DE FI DE GRAU (24 ECTS)","820135",24]];
 let activeTerm='Tots';
-function renderSubjects(){document.getElementById('subjects').innerHTML=electrical.filter(x=>activeTerm==='Tots'||x[0]===activeTerm).map(x=>'<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p>6 ECTS · Consulta la guia docent oficial per a continguts, competències i avaluació.</p></article>').join('')}
+function renderSubjects(){document.getElementById('subjects').innerHTML=electrical.filter(x=>activeTerm==='Tots'||x[0]===activeTerm).map(x=>'<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+(x[3]||6)+' ECTS · Consulta la guia docent oficial per a continguts, competències i avaluació.</p><a class="link" href="https://www.upc.edu/estudispdf/guia_docent.php?codi='+x[2]+'&lang=es">Guía docente oficial ↗</a></article>').join('')}
 document.getElementById('termFilters').innerHTML=['Tots','Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8'].map(t=>'<button class="filter" data-term="'+t+'">'+t+'</button>').join('');
 document.querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',()=>{activeTerm=b.dataset.term;document.querySelectorAll('[data-term]').forEach(x=>x.classList.toggle('active',x===b));renderSubjects()}));renderSubjects();
 const campusItems=[
