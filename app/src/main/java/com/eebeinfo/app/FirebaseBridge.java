@@ -125,7 +125,10 @@ public class FirebaseBridge {
                     profile.put("email", user.getEmail());
                     profile.put("createdAt", System.currentTimeMillis());
                 } catch (JSONException ignored) { }
-                db.collection("users").document(user.getUid()).set(jsonToMap(profile))
+                Map<String, Object> profileMap;
+                try { profileMap = jsonToMap(profile); }
+                catch (JSONException e) { fail(requestId, e); return; }
+                db.collection("users").document(user.getUid()).set(profileMap)
                     .addOnSuccessListener(v -> {
                         try {
                             JSONObject data = new JSONObject();
