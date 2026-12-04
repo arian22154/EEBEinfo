@@ -99,7 +99,7 @@ public class FirebaseBridge {
                     profile.put("email", user.getEmail());
                     profile.put("createdAt", System.currentTimeMillis());
                 } catch (JSONException ignored) { }
-                db.collection("users").document(user.getUid()).set(profile)
+                db.collection("users").document(user.getUid()).set(profile.toMap())
                     .addOnSuccessListener(v -> {
                         try {
                             JSONObject data = new JSONObject();
@@ -150,7 +150,7 @@ public class FirebaseBridge {
         try {
             JSONObject data = new JSONObject(json == null ? "{}" : json);
             db.collection("users").document(user.getUid())
-                .collection(collection).document(documentId).set(data)
+                .collection(collection).document(documentId).set(data.toMap())
                 .addOnSuccessListener(v -> resolve(requestId, true, new JSONObject()))
                 .addOnFailureListener(e -> fail(requestId, e));
         } catch (JSONException e) { fail(requestId, e); }
