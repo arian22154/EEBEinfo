@@ -676,6 +676,65 @@ const extendedTranslations=[
 ];
 for(const [source,ca,en] of extendedTranslations){languagePhrases.ca[source]=ca;languagePhrases.en[source]=en;}
 
+const finalTranslations=[
+["No hay espacio disponible para guardar más recursos.","No hi ha espai disponible per desar més recursos.","There is not enough space to save more resources."],
+["Introduce un enlace http o https válido.","Introdueix un enllaç http o https vàlid.","Enter a valid http or https link."],
+["No hay recursos guardados con este filtro.","No hi ha recursos desats amb aquest filtre.","No resources match this filter."],
+["Todavía no hay preguntas guardadas. Publica la primera.","Encara no hi ha preguntes desades. Publica la primera.","There are no saved questions yet. Post the first one."],
+["No hay publicaciones guardadas.","No hi ha publicacions desades.","There are no saved posts."],
+["La ficha general de la EEBE publica la ubicación, pero no un inventario detallado para esta sala.","La fitxa general de l'EEBE publica la ubicació, però no un inventari detallat d'aquesta sala.","EEBE's general listing provides the location but no detailed inventory for this room."],
+["El edificio A dispone de salas de estudio. Consulta disponibilidad y normas de uso en los canales de la EEBE.","L'edifici A disposa de sales d'estudi. Consulta la disponibilitat i les normes d'ús als canals de l'EEBE.","Building A has study rooms. Check availability and usage rules through EEBE channels."],
+["El informe de seguimiento EEBE 2023-2024 contabiliza 3 salas de estudio y 18 salas de trabajo en grupo. Son espacios diferentes. La web pública no identifica los códigos individuales de las tres salas de estudio. Consulta disponibilidad y condiciones con Espais EEBE.","L'informe de seguiment EEBE 2023-2024 comptabilitza 3 sales d'estudi i 18 sales de treball en grup. Són espais diferents. El web públic no identifica els codis individuals de les tres sales d'estudi. Consulta la disponibilitat i les condicions amb Espais EEBE.","The EEBE 2023-2024 monitoring report lists 3 study rooms and 18 group work rooms. These are different spaces. The public website does not identify the individual codes of the three study rooms. Check availability and conditions with Espais EEBE."],
+["Punto de atención del edificio A. La guía de acogida indica que Conserjería gestiona la apertura de aulas docentes.","Punt d'atenció de l'edifici A. La guia d'acollida indica que Consergeria gestiona l'obertura de les aules docents.","Information point in building A. The welcome guide states that reception manages access to teaching rooms."],
+["El edificio A reúne instalaciones para docencia, aulas y laboratorios. Consulta el aula concreta en el horario y las indicaciones de la asignatura.","L'edifici A reuneix instal·lacions per a docència, aules i laboratoris. Consulta l'aula concreta a l'horari i a les indicacions de l'assignatura.","Building A contains teaching facilities, classrooms and laboratories. Check your timetable and course instructions for the specific room."],
+["Servicio de talleres y laboratorios de la EEBE. El acceso a espacios específicos está sujeto a autorización y normas de cada práctica.","Servei de tallers i laboratoris de l'EEBE. L'accés als espais específics està subjecte a autorització i a les normes de cada pràctica.","EEBE's workshop and laboratory service. Access to specific spaces requires authorisation and compliance with each practical session's rules."],
+["El edificio C acoge grupos de investigación de Energía, Materiales y Nanotecnología.","L'edifici C acull grups de recerca d'Energia, Materials i Nanotecnologia.","Building C houses research groups in Energy, Materials and Nanotechnology."],
+["La EEBE identifica en el edificio C el Laboratorio de Hidrógeno y una planta piloto de producción de hidrógeno verde. No es un espacio de libre acceso.","L'EEBE identifica a l'edifici C el Laboratori d'Hidrogen i una planta pilot de producció d'hidrogen verd. No és un espai d'accés lliure.","EEBE identifies the Hydrogen Laboratory and a green hydrogen pilot plant in building C. These are not open-access spaces."],
+["El edificio I alberga grupos de investigación de Ingeniería de Materiales e Ingeniería Química.","L'edifici I acull grups de recerca d'Enginyeria de Materials i Enginyeria Química.","Building I houses research groups in Materials Engineering and Chemical Engineering."],
+["El acceso y las normas dependen de cada práctica y de las indicaciones del profesorado.","L'accés i les normes depenen de cada pràctica i de les indicacions del professorat.","Access and rules depend on each practical session and teaching staff instructions."],
+["La información pública no siempre detalla el material ni las entregas previas de cada grupo.","La informació pública no sempre detalla el material ni els lliuraments previs de cada grup.","Public information does not always specify equipment or prior submissions for each group."],
+["Consulta siempre los plazos, formularios y requisitos vigentes en los canales oficiales de la UPC.","Consulta sempre els terminis, formularis i requisits vigents als canals oficials de la UPC.","Always check current deadlines, forms and requirements through official UPC channels."],
+["La comunidad no está sincronizada entre móviles.","La comunitat no se sincronitza entre mòbils.","The community is not synced between devices."],
+["Elige si EEBEinfo sigue el tema del dispositivo o mantiene un tema fijo.","Tria si EEBEinfo segueix el tema del dispositiu o manté un tema fix.","Choose whether EEBEinfo follows your device theme or uses a fixed theme."],
+["Tema seleccionado: ","Tema seleccionat: ","Selected theme: "],
+["Automático según el dispositivo","Automàtic segons el dispositiu","Automatic (follow device)"],
+["Oscuro","Fosc","Dark"],
+["Claro","Clar","Light"],
+["Buscar por asignatura o título","Cerca per assignatura o títol","Search by course or title"],
+["Añadir un recurso","Afegeix un recurs","Add a resource"],
+["Guardar en este dispositivo","Desa en aquest dispositiu","Save on this device"],
+["Guardar pregunta","Desa la pregunta","Save question"],
+["Título del recurso","Títol del recurs","Resource title"],
+["Asignatura","Assignatura","Course"],
+["Enlace opcional (https://...)","Enllaç opcional (https://...)","Optional link (https://...)"],
+["Descripción, contenido o notas personales (máx. 5000 caracteres)","Descripció, contingut o notes personals (màx. 5000 caràcters)","Description, content or personal notes (max. 5,000 characters)"],
+["Filtrar por asignatura o título","Filtra per assignatura o títol","Filter by course or title"],
+["Título de la pregunta (máx. 90 caracteres)","Títol de la pregunta (màx. 90 caràcters)","Question title (max. 90 characters)"],
+["Explica tu duda (máx. 1200 caracteres)","Explica el teu dubte (màx. 1200 caràcters)","Describe your question (max. 1,200 characters)"],
+["Buscar por asignatura o laboratorio","Cerca per assignatura o laboratori","Search by course or laboratory"],
+["Laboratorios docentes","Laboratoris docents","Teaching laboratories"],
+["Laboratorio docente","Laboratori docent","Teaching laboratory"],
+["Laboratorio de","Laboratori de","Laboratory of"],
+["Piso","Planta","Floor"],
+["Sala de estudio","Sala d'estudi","Study room"],
+["Edificio A","Edifici A","Building A"],
+["Edificio C","Edifici C","Building C"],
+["Edificio I","Edifici I","Building I"],
+["Edificio H","Edifici H","Building H"],
+["No hay asignaturas en este filtro. Guarda alguna como favorita para verla aquí.","No hi ha assignatures en aquest filtre. Desa'n alguna com a preferida per veure-la aquí.","There are no courses in this filter. Save a course as a favourite to see it here."],
+["No hay resultados para esta búsqueda.","No hi ha resultats per a aquesta cerca.","No results for this search."],
+["Obligatòria","Obligatòria","Compulsory"],
+["Optativa específica recomanada","Optativa específica recomanada","Recommended degree elective"],
+["Pràctiques curriculars","Pràctiques curriculars","Curricular internship"],
+["Projecte","Projecte","Project"],
+["Obligatoria","Obligatòria","Compulsory"],
+["Optativa","Optativa","Elective"],
+["Campus","Campus","Campus"],
+["Laboratorio","Laboratori","Laboratory"]
+];
+for(const [source,ca,en] of finalTranslations){languagePhrases.ca[source]=ca;languagePhrases.en[source]=en;}
+
+
 function translateText(value){
  const dict=languagePhrases[appLanguage];if(!dict||!value)return value;
  if(dict[value])return dict[value];
