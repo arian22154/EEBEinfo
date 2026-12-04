@@ -5,7 +5,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--navy:#d9eaff;--blue:#8bcaff;--cyan:#55c9e8;--pale:#193a55;--ink:#e7edf5;--muted:#b2c0cf;--line:#344b63;--bg:#0b1420;--surface:#121f2e;--surface2:#17283a;--navtext:#d0dceb;--navactive:#1d3d58;--shadow:0 3px 16px #0005}}:root[data-theme="dark"]{color-scheme:dark;--navy:#d9eaff;--blue:#8bcaff;--cyan:#55c9e8;--pale:#193a55;--ink:#e7edf5;--muted:#b2c0cf;--line:#344b63;--bg:#0b1420;--surface:#121f2e;--surface2:#17283a;--navtext:#d0dceb;--navactive:#1d3d58;--shadow:0 3px 16px #0005}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial,sans-serif;transition:background .2s,color .2s}
 header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top)}.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:19px;font-weight:850;letter-spacing:-.4px}.logo img{width:46px;height:42px;object-fit:contain;display:block;flex:0 0 auto;background:transparent}.logo span{color:var(--blue)}nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav button,.filter{border:1px solid transparent;background:transparent;padding:9px 12px;border-radius:11px;color:var(--navtext);font-weight:700;transition:.18s}nav button.active,nav button:hover{background:var(--navactive);color:var(--blue);border-color:var(--line)}.filter{background:var(--pale);color:var(--blue);border-color:var(--line)}nav button:focus-visible,.link:focus-visible,.primary:focus-visible{outline:3px solid #60c7f1;outline-offset:2px}
+.app-header{background:#1559a8;border:0;box-shadow:0 3px 12px #0002}.topbar{max-width:1120px;margin:auto;min-height:76px;padding:10px 20px;display:flex;align-items:center;gap:20px;color:#fff}.topbar h1{font-size:26px;margin:0;font-weight:750;flex:1}.topbar-brand{font-size:14px;font-weight:800;opacity:.9}.nav-toggle{width:48px;height:48px;display:grid;place-items:center;border:0;background:transparent;color:#fff;border-radius:8px;font-size:30px;cursor:pointer}.nav-toggle .menu-icon{font-size:30px;line-height:1}.drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:19;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}.drawer-backdrop.open{opacity:1;visibility:visible}.side-drawer{position:fixed;z-index:20;inset:0 auto 0 0;width:min(86vw,360px);height:100dvh;background:var(--surface);box-shadow:8px 0 30px #0003;transform:translateX(-105%);transition:transform .24s ease;overflow-y:auto;padding-bottom:24px}.side-drawer.open{transform:translateX(0)}.drawer-brand{min-height:150px;padding:28px 22px;background:#1559a8;color:#fff;display:flex;align-items:center;gap:16px}.drawer-brand img{width:66px;height:66px;object-fit:contain;background:#fff;border-radius:50%;padding:7px}.drawer-brand strong,.drawer-brand span{display:block}.drawer-brand strong{font-size:21px}.drawer-brand span{font-size:13px;opacity:.88}.drawer-brand .drawer-user-email{margin-top:7px;font-size:12px;font-weight:700;opacity:1;overflow-wrap:anywhere;max-width:230px}.side-drawer nav{display:block;padding:0;border:0}.drawer-group{padding:10px 0;border-bottom:1px solid var(--line)}.drawer-group-title{padding:9px 22px 5px;color:var(--muted);font-size:11px;font-weight:850;letter-spacing:1px;text-transform:uppercase}.side-drawer nav button{width:100%;display:flex;align-items:center;gap:16px;text-align:left;border:0;border-radius:0;padding:13px 22px;background:transparent;color:var(--ink);font-size:15px;font-weight:650}.side-drawer nav button span{width:26px;text-align:center;font-size:21px;color:var(--blue)}.side-drawer nav button.active,.side-drawer nav button:hover{background:var(--navactive);color:var(--blue)}.side-drawer nav button:focus-visible,.nav-toggle:focus-visible,.link:focus-visible,.primary:focus-visible{outline:3px solid #60c7f1;outline-offset:-3px}.filter{border:1px solid var(--line);background:var(--pale);color:var(--blue);padding:9px 12px;border-radius:11px;font-weight:700}
 main{max-width:1120px;margin:26px auto;padding:0 20px}.hero{background:linear-gradient(120deg,#071943 0%,#123c76 62%,#087fc5 100%);color:white;padding:36px;border-radius:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;box-shadow:0 14px 36px #0b31501a}.hero-mark{width:190px;height:170px;object-fit:contain;filter:drop-shadow(0 8px 18px #00112a44)}.card{box-shadow:0 3px 14px #143b5b08;transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px #143b5b12}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.section-head h2{font-size:23px;letter-spacing:-.5px}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:8px 0}.hero p{color:#dbeaf8}.eyebrow{color:#a8e7ff;font-size:12px;font-weight:800;letter-spacing:1px}
 .theme-toggle{border:1px solid var(--line)!important;background:var(--surface2)!important;color:var(--ink)!important}.search{display:flex;gap:8px;margin-top:20px;background:var(--surface);padding:7px;border:1px solid var(--line);border-radius:10px;max-width:600px}.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);padding:10px;font-size:15px;outline:none}.search button,.primary{background:var(--cyan);color:#062d48;border:0;padding:11px 16px;border-radius:8px;font-weight:800}
@@ -17,27 +17,34 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:8px 0}.hero p{color:#db
 .formbox{display:grid;gap:10px;margin-top:12px}.formbox input,.formbox textarea,.formbox select{padding:12px;border:1px solid var(--line);border-radius:9px;width:100%;font:inherit}.formbox textarea{min-height:90px}
 .list{display:grid;gap:12px}.empty{padding:22px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px}
 footer{margin-top:40px;background:var(--surface);border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:13px}
-@media(max-width:760px){header{position:sticky;top:0}.nav{padding:10px 14px;gap:8px}.nav nav{width:100%;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 5px;scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}nav button{white-space:nowrap;font-size:13px;padding:8px 10px}.theme-toggle{margin-left:auto}.hero{grid-template-columns:1fr;padding:25px}.hero-mark{display:none}.grid{grid-template-columns:1fr 1fr}main{margin:18px auto;padding:0 14px}}@media(max-width:480px){.grid{grid-template-columns:1fr}.search{flex-direction:column}.logo img{width:38px;height:35px}.hero{border-radius:16px}.hero h1{font-size:31px}.section-head h2{font-size:20px}}
+@media(max-width:760px){.app-header{position:sticky;top:0;z-index:5}.topbar{padding:8px 14px;min-height:64px}.topbar h1{font-size:23px}.topbar-brand{display:none}.hero{grid-template-columns:1fr;padding:25px}.hero-mark{display:none}.grid{grid-template-columns:1fr 1fr}main{margin:18px auto;padding:0 14px}}@media(max-width:480px){.grid{grid-template-columns:1fr}.search{flex-direction:column}.logo img{width:38px;height:35px}.hero{border-radius:16px}.hero h1{font-size:31px}.section-head h2{font-size:20px}}
  
-.auth-gate{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#071943,#123c76 65%,#087fc5);display:grid;place-items:center;padding:22px;overflow:auto}.auth-box{width:min(100%,420px);background:#fff;color:#203044;border-radius:20px;padding:28px;box-shadow:0 20px 70px #00112a66}.auth-box .auth-logo{width:76px;height:70px;object-fit:contain;display:block;margin:0 auto 12px}.auth-box h1{font-size:25px;text-align:center;color:#102b50;margin:8px 0}.auth-box .auth-sub{text-align:center;color:#63758a;margin:0 0 18px}.auth-demo{background:#fff4d8;border:1px solid #f0d48b;color:#674c12;border-radius:10px;padding:11px 12px;font-size:12px;line-height:1.45;margin:14px 0}.auth-box label{display:block;font-size:13px;font-weight:750;color:#203044;margin:12px 0 5px}.auth-box input{width:100%;padding:13px;border:1px solid #cbd8e5;border-radius:9px;font:inherit;color:#203044;background:#fff}.auth-box .auth-submit{width:100%;margin-top:18px;background:#087fc5;color:white;border:0;padding:13px;border-radius:9px;font-weight:800;font-size:15px}.auth-box .auth-foot{text-align:center;color:#63758a;font-size:11px;margin:15px 0 0}.account-name{font-size:12px;color:var(--muted);font-weight:700}.logout-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:8px 11px;border-radius:9px}
 .campus-map-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:14px;align-items:start}.campus-plan img{width:100%;height:auto;max-height:560px;object-fit:contain;display:block;background:#fff;border-radius:10px}.campus-plan-caption{font-size:12px;color:var(--muted);margin:9px 0 0}.campus-explorer h3{margin-top:0}.campus-building-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.campus-building{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;text-align:left;font-weight:800}.campus-building.active{background:var(--navactive);border-color:var(--blue);color:var(--blue)}.campus-building small{display:block;font-weight:500;color:var(--muted);margin-top:3px}.campus-search-label{display:block;font-size:13px;font-weight:750;margin:12px 0 6px}.campus-place-search{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit}.campus-place-list{display:grid;gap:6px;margin-top:10px;max-height:230px;overflow:auto}.campus-place-option{border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);padding:10px;text-align:left}.campus-place-option.active{border-color:var(--cyan);background:var(--navactive)}.campus-place-option small{display:block;color:var(--muted);margin-top:2px}.campus-place-detail{margin-top:13px;padding:14px;border-radius:10px;background:var(--surface2);border:1px solid var(--line)}.campus-place-detail h3{margin:8px 0 5px}.campus-place-detail p{color:var(--muted)}.campus-map-notice{margin:14px 0;padding:13px 15px;border-left:3px solid var(--cyan);background:var(--surface2);color:var(--muted);font-size:13px}@media(max-width:760px){.campus-map-layout{grid-template-columns:1fr}.campus-plan img{max-height:430px}}</style></head><body>
-<div class="auth-gate" id="authGate"><div class="auth-box"><img class="auth-logo" src="logo.png" alt="EEBEinfo"><h1>Acceso a EEBEinfo</h1><p class="auth-sub">Identifícate para entrar en la guía del estudiante</p><div class="auth-demo"><strong>Modo de demostración.</strong> Este formulario no está conectado a LOGIN UPC. Usa un nombre y una contraseña inventados. No introduzcas tu contraseña real de la UPC.</div><form id="mockLoginForm"><label for="mockUser">Usuario de prueba</label><input id="mockUser" autocomplete="username" placeholder="Ej. estudiante.demo" required><label for="mockPass">Contraseña de prueba</label><input id="mockPass" type="password" autocomplete="off" placeholder="Escribe cualquier contraseña de prueba" required><button class="auth-submit" type="submit">Entrar en EEBEinfo</button></form><p class="auth-foot">Acceso simulado localmente. No se envían ni se guardan contraseñas.</p></div></div>
-<header><div class="nav"><div class="logo"><img src="logo.png" alt="Logotipo EEBEinfo"><span>Guía del estudiante</span></div><nav id="nav">
-<button class="active" data-page="inicio">Inicio</button><button data-page="asignaturas">Asignaturas</button><button data-page="campus">Campus</button><button data-page="laboratorios">Laboratorios</button><button data-page="revisiones">Revisión de exámenes</button><button data-page="wifi">Wi-Fi UPC</button><button data-page="cuenta-upc">Cuenta UPC</button><button data-page="tramites">Trámites</button><button data-page="profesores">Profesores</button><button data-page="plataformas">Plataformas</button><button data-page="notificaciones">Notificaciones</button><button data-page="comunidad">Comunidad</button><span class="account-name" id="accountName"></span><button data-page="ajustes">Ajustes</button><button class="logout-btn" id="logoutButton" type="button">Cerrar sesión</button><button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema">◐ Sistema</button></nav></div></header>
+<header class="app-header"><div class="topbar"><button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sideDrawer"><span class="menu-icon" aria-hidden="true">☰</span></button><h1 id="currentPageTitle">Inicio</h1><span class="topbar-brand">EEBEinfo</span></div></header>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+<div class="drawer-brand"><img src="logo.png" alt="EEBEinfo"><div><strong>EEBEinfo</strong><span>Guía del estudiante</span><span id="drawerUserEmail" class="drawer-user-email" hidden></span></div></div>
+<nav id="nav" aria-label="Navegación principal">
+<div class="drawer-group"><div class="drawer-group-title">El teu espai</div><button class="active" data-page="inicio"><span>⌂</span>Inicio</button><button data-page="asignaturas"><span>▤</span>Asignaturas y planes</button><button data-page="apuntes"><span>▧</span>Mis apuntes</button><button data-page="comunidad"><span>♧</span>Comunidad</button><button data-page="cuenta"><span>♙</span>Mi cuenta</button></div>
+<div class="drawer-group"><div class="drawer-group-title">Campus y servicios</div><button data-page="campus"><span>⌖</span>Campus</button><button data-page="laboratorios"><span>▦</span>Laboratorios</button><button data-page="wifi"><span>◉</span>Wi-Fi UPC</button><button data-page="cuenta-upc"><span>▣</span>Cuenta UPC</button></div>
+<div class="drawer-group"><div class="drawer-group-title">Soporte al estudiante</div><button data-page="revisiones"><span>✎</span>Revisión de exámenes</button><button data-page="tramites"><span>☷</span>Trámites</button><button data-page="profesores"><span>♙</span>Profesores</button><button data-page="plataformas"><span>▥</span>Plataformas</button><button data-page="notificaciones"><span>ⓘ</span>Notificaciones</button></div>
+<div class="drawer-group"><div class="drawer-group-title">Personalización</div><button data-page="ajustes"><span>⚙</span>Ajustes</button></div>
+</nav></aside>
 <main>
 <section id="inicio" class="panel active"><div class="hero"><div><div class="eyebrow">EEBE · UNIVERSITAT POLITÈCNICA DE CATALUNYA</div><h1>Tu guía del campus, en un mismo lugar</h1><p>Matrícula, asignaturas, laboratorios, trámites, plataformas y espacios del campus explicados sin rodeos.</p><div class="search"><input id="q" placeholder="Busca matrícula, Atenea, laboratorios..."><button onclick="search()">Buscar</button></div></div><img class="hero-mark" src="logo.png" alt="EEBEinfo"></div><div class="section-head"><h2>Notificaciones</h2><button class="filter" onclick="showPage('notificaciones')">Ver todas</button></div><div class="grid" id="homeNotifications"></div>
 <div class="filters"><button class="filter" onclick="quick('matrícula')">Matrícula</button><button class="filter" onclick="quick('horarios')">Horarios</button><button class="filter" onclick="quick('campus')">Campus</button><button class="filter" onclick="quick('Atenea')">Atenea</button></div>
 <div class="section-head"><h2>Explora por sección</h2></div><div class="grid" id="home"></div><div class="section-head"><h2>Preguntas frecuentes</h2></div><div class="card faq" id="faqs"></div></section>
-<section id="asignaturas" class="panel"><div class="section-head"><h2>Asignaturas y planes de estudio</h2></div><p>Planes publicados por la EEBE. Selecciona tu grado para consultar asignaturas, créditos, tipo y guías docentes oficiales.</p><div class="grid" id="degrees"></div><div class="section-head"><h2>Grau en Enginyeria Elèctrica</h2><span class="tag">Pla oficial EEBE</span></div><div class="filters" id="termFilters"></div><div class="grid" id="subjects"></div><p class="muted">La impartición por semestre y los idiomas pueden variar. Comprueba la guía docente y los horarios oficiales.</p></section>
+<section id="asignaturas" class="panel"><div class="section-head"><h2>Asignaturas y planes de estudio</h2></div><p>Escoge tu titulación para ver las asignaturas de su plan de estudios oficial.</p><div class="card formbox"><label for="degreeSelect">Mi carrera</label><select id="degreeSelect"></select><a class="link" id="degreePlanLink" href="https://eebe.upc.edu/ca/estudis/pla-destudis/grau/electrica" target="_blank" rel="noopener">Pla d’estudis oficial ↗</a></div><div class="section-head"><h2 id="degreeTitle">Enginyeria Elèctrica</h2><span class="tag">Pla oficial EEBE</span></div><div class="filters" id="termFilters"></div><div class="grid" id="subjects"></div><p class="muted">Las asignaturas y su distribución por cuadrimestre siguen el plan publicado por la EEBE. Consulta el enlace oficial para ver el detalle actualizado.</p></section>
 <section id="campus" class="panel">
 <div class="section-head"><h2>Mapa interactivo del Campus Diagonal-Besòs</h2><span class="tag">EEBE · UPC</span></div>
 <p>Selecciona un edificio para consultar los servicios y espacios que la EEBE identifica en sus guías oficiales. El plano general procede de la web oficial del centro.</p>
 <div class="campus-map-layout">
  <article class="card campus-plan">
   <a href="https://eebe.upc.edu/es/shared/lescola/imatges/planol-campus-diagonal-besos/@@download/image/planol-campus-diagonal-besos.png" target="_blank" rel="noopener">
-   <img src="https://eebe.upc.edu/es/shared/lescola/imatges/planol-campus-diagonal-besos/@@download/image/planol-campus-diagonal-besos.png" alt="Plano oficial del Campus Diagonal-Besòs publicado por la EEBE">
+   <img src="https://eebe.upc.edu/es/shared/lescola/imatges/planol-campus-diagonal-besos/@@download/image/planol-campus-diagonal-besos.png" alt="Plano oficial del Campus Diagonal-Besòs publicado por la EEBE" onerror="this.parentElement.style.display='none';document.getElementById('campusMapOffline').hidden=false">
   </a>
-  <p class="campus-plan-caption">Plano general oficial. Pulsa para abrirlo a tamaño completo.</p>
+  <div id="campusMapOffline" class="empty" hidden>El plano oficial no está disponible sin conexión. Puedes seguir usando el buscador local de edificios y espacios.</div>
+  <p class="campus-plan-caption">Plano general oficial. Necesita conexión para cargar la imagen. El buscador de edificios y espacios funciona con los datos incluidos en la app.</p>
   <a class="link" href="https://eebe.upc.edu/es/shared/lescola/serveis/content-serveis/acollida-visitants-i-altres/guia-acogida-est-visitante">Guía de acogida y servicios del campus ↗</a>
  </article>
  <article class="card campus-explorer">
@@ -58,7 +65,7 @@ footer{margin-top:40px;background:var(--surface);border-top:1px solid var(--line
 </div>
 <div class="campus-map-notice">El plano sirve para orientarte entre edificios. La EEBE no publica aquí un plano interior completo de cada planta, por lo que las ubicaciones interiores se muestran únicamente cuando aparecen en documentación oficial.</div>
 <div class="section-head"><h2>Servicios y espacios del campus</h2></div><div class="grid" id="campusCards"></div></section>
-<section id="wifi" class="panel"><div class="section-head"><h2>Conexión a Wi-Fi UPC (eduroam)</h2><span class="tag">Instrucciones oficiales UPC</span></div><p>La red eduroam permite conectarte en los espacios UPC. Configura el perfil siguiendo el procedimiento oficial correspondiente a tu dispositivo.</p><div class="grid"><article class="card"><div class="icon">▣</div><h3>Android 11 o superior</h3><p>Instala geteduroam. Cuando estés físicamente en la UPC, abre la aplicación, selecciona Universitat Politècnica de Catalunya e introduce tu identificador UPC y contraseña dentro de la aplicación oficial.</p><p style="margin-top:9px">Mantén geteduroam instalada para conservar el perfil de conexión.</p><a class="link" href="https://serveistic.upc.edu/ca/wifiupc/documentacio/manual-conexion-eduroam-es">Guía oficial de eduroam ↗</a></article><article class="card"><div class="icon">▯</div><h3>iPhone y iPad</h3><p>Abre cat.eduroam.org desde Safari, selecciona Universitat Politècnica de Catalunya e instala el perfil de configuración. También puedes seguir el procedimiento oficial con geteduroam.</p><a class="link" href="https://serveistic.upc.edu/ca/wifiupc/documentacio/manual-conexion-eduroam-es">Guía oficial para iOS ↗</a></article><article class="card"><div class="icon">▤</div><h3>Windows, macOS y Linux</h3><p>Entra en cat.eduroam.org, selecciona Universitat Politècnica de Catalunya y descarga el instalador para tu sistema operativo. Ejecuta el instalador y sigue sus indicaciones.</p><a class="link" href="https://serveistic.upc.edu/ca/wifiupc/documentacio/manual-conexion-eduroam-es">Guía oficial para ordenadores ↗</a></article><article class="card"><div class="icon">ⓘ</div><h3>Si la conexión falla</h3><p>La UPC dispone de una guía para configurar Android manualmente y de una página de preguntas frecuentes. No cambies los parámetros de seguridad al azar.</p><a class="link" href="https://serveistic.upc.edu/ca/wifiupc/documentacio/eduroam-android">Configuración manual Android ↗</a><br><a class="link" href="https://serveistic.upc.edu/ca/wifiupc/faq/eduroam-equips-antics-sense-wpa3">Problemas de conexión ↗</a></article></div><div class="card" style="margin-top:14px"><h3>Importante sobre tus credenciales</h3><p>Usa tu identificador y contraseña UPC únicamente en el instalador o la aplicación oficial de eduroam. EEBEinfo nunca te pedirá la contraseña UPC ni la almacenará.</p></div></section><section id="cuenta-upc" class="panel"><div class="section-head"><h2>Crear y activar tu cuenta UPC</h2><span class="tag">Información oficial UPC</span></div><p>La cuenta UPC permite acceder a e-Secretaria, Atenea, correo institucional y otros servicios de la universidad.</p><div class="list"><article class="card"><h3>1. Espera la comunicación de la UPC</h3><p>Si acabas de obtener una plaza, inicia la activación cuando recibas el mensaje de la universidad por correo electrónico o SMS. La UPC indica que el proceso no se inicia antes de recibir esa comunicación.</p></article><article class="card"><h3>2. Activa tus credenciales</h3><p>En el portal oficial, introduce el documento de identidad o el correo personal registrado durante la preinscripción. Sigue el proceso que recibas por correo para obtener tu nombre de usuario y contraseña.</p><a class="link" href="https://identitatdigital.upc.edu/gcredencials/recupera-contrasenya?lang=es">Activar cuenta o recuperar contraseña ↗</a></article><article class="card"><h3>3. Activa el doble factor</h3><p>La UPC recomienda activar la autenticación de doble factor. Es necesaria para acceder a determinados servicios, como e-Secretaria y la cuenta institucional.</p><a class="link" href="https://www.upc.edu/es/grados/matricula">Guía de matrícula y activación UPC ↗</a></article><article class="card"><h3>4. Accede al correo institucional</h3><p>La cuenta UPC incluye una dirección de correo con el dominio @estudiantat.upc.edu. Accede con la dirección institucional y la contraseña de tu cuenta UPC.</p><a class="link" href="https://serveistic.upc.edu/ca/g-suite-for-education">Información oficial del correo y servicios ↗</a></article><article class="card"><h3>5. Si olvidas la contraseña</h3><p>Usa el portal de Identitat Digital para recuperar o cambiar la contraseña. Comprueba que tienes actualizado tu correo personal de recuperación.</p><a class="link" href="https://identitatdigital.upc.edu/gcredencials?lang=es">Portal de Identitat Digital UPC ↗</a></article></div><div class="card" style="margin-top:14px"><h3>Seguridad de la cuenta</h3><p>No compartas tu contraseña ni códigos de doble factor. EEBEinfo es un proyecto independiente y no gestiona credenciales UPC.</p></div></section><section id="laboratorios" class="panel"><div class="section-head"><h2>Laboratorios docentes</h2><span class="tag">Información oficial EEBE</span></div><p>Consulta dónde se realizan algunas prácticas, qué asignaturas utilizan cada laboratorio y qué equipamiento describe la EEBE. El equipamiento listado pertenece al laboratorio y no significa que debas llevarlo tú.</p><div class="card" style="margin-bottom:14px"><h3>¿Qué material tengo que llevar?</h3><p>La web pública de la EEBE describe el equipamiento de los laboratorios, pero no establece una lista general de material personal para cada sesión. Sigue siempre el guion de prácticas y las instrucciones del profesorado. No compres ni lleves material por tu cuenta si la asignatura no lo solicita.</p></div><label class="campus-search-label" for="labSearch">Buscar por asignatura o laboratorio</label><input id="labSearch" class="campus-place-search" type="search" placeholder="Ej. Física II, máquinas eléctricas, química"><div class="grid" id="labDirectory" style="margin-top:14px"></div><p style="margin-top:14px"><a class="link" href="https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris">Consultar el directorio oficial completo de laboratorios ↗</a></p></section>
+<section id="wifi" class="panel"><div class="section-head"><h2>Conexión a Wi-Fi UPC (eduroam)</h2><span class="tag">Instrucciones oficiales UPC</span></div><p>La red eduroam permite conectarte en los espacios UPC. Configura el perfil siguiendo el procedimiento oficial correspondiente a tu dispositivo.</p><div class="grid"><article class="card"><div class="icon">▣</div><h3>Android 11 o superior</h3><p>Instala geteduroam. Cuando estés físicamente en la UPC, abre la aplicación, selecciona Universitat Politècnica de Catalunya e introduce tu identificador UPC y contraseña dentro de la aplicación oficial.</p><p style="margin-top:9px">Mantén geteduroam instalada para conservar el perfil de conexión.</p><a class="link" href="https://serveistic.upc.edu/ca/wifiupc/documentacio/manual-conexion-eduroam-es">Guía oficial de eduroam ↗</a></article><article class="card"><div class="icon">▯</div><h3>iPhone y iPad</h3><p>Abre cat.eduroam.org desde Safari, selecciona Universitat Politècnica de Catalunya e instala el perfil de configuración. También puedes seguir el procedimiento oficial con geteduroam.</p><a class="link" href="https://serveistic.upc.edu/ca/wifiupc/documentacio/manual-conexion-eduroam-es">Guía oficial para iOS ↗</a></article><article class="card"><div class="icon">▤</div><h3>Windows, macOS y Linux</h3><p>Entra en cat.eduroam.org, selecciona Universitat Politècnica de Catalunya y descarga el instalador para tu sistema operativo. Ejecuta el instalador y sigue sus indicaciones.</p><a class="link" href="https://serveistic.upc.edu/ca/wifiupc/documentacio/manual-conexion-eduroam-es">Guía oficial para ordenadores ↗</a></article><article class="card"><div class="icon">ⓘ</div><h3>Si la conexión falla</h3><p>La UPC dispone de una guía para configurar Android manualmente y de una página de preguntas frecuentes. No cambies los parámetros de seguridad al azar.</p><a class="link" href="https://serveistic.upc.edu/ca/wifiupc/documentacio/eduroam-android">Configuración manual Android ↗</a><br><a class="link" href="https://serveistic.upc.edu/ca/wifiupc/faq/eduroam-equips-antics-sense-wpa3">Problemas de conexión ↗</a></article></div><div class="card" style="margin-top:14px"><h3>Importante sobre tus credenciales</h3><p>Usa tu identificador y contraseña UPC únicamente en el instalador o la aplicación oficial de eduroam. EEBEinfo nunca te pedirá la contraseña UPC ni la almacenará.</p></div></section><section id="cuenta-upc" class="panel"><div class="section-head"><h2>Crear y activar tu cuenta UPC</h2><span class="tag">Información oficial UPC</span></div><p>La cuenta UPC permite acceder a e-Secretaria, Atenea, correo institucional y otros servicios de la universidad.</p><div class="list"><article class="card"><h3>1. Espera la comunicación de la UPC</h3><p>Si acabas de obtener una plaza, inicia la activación cuando recibas el mensaje de la universidad por correo electrónico o SMS. La UPC indica que el proceso no se inicia antes de recibir esa comunicación.</p></article><article class="card"><h3>2. Activa tus credenciales</h3><p>En el portal oficial, introduce el documento de identidad o el correo personal registrado durante la preinscripción. Sigue el proceso que recibas por correo para obtener tu nombre de usuario y contraseña.</p><a class="link" href="https://identitatdigital.upc.edu/gcredencials/recupera-contrasenya?lang=es">Activar cuenta o recuperar contraseña ↗</a></article><article class="card"><h3>3. Activa el doble factor</h3><p>La UPC recomienda activar la autenticación de doble factor. Es necesaria para acceder a determinados servicios, como e-Secretaria y la cuenta institucional.</p><a class="link" href="https://www.upc.edu/es/grados/matricula">Guía de matrícula y activación UPC ↗</a></article><article class="card"><h3>4. Accede al correo institucional</h3><p>La cuenta UPC incluye una dirección de correo con el dominio @estudiantat.upc.edu. Accede con la dirección institucional y la contraseña de tu cuenta UPC.</p><a class="link" href="https://serveistic.upc.edu/ca/g-suite-for-education">Información oficial del correo y servicios ↗</a></article><article class="card"><h3>5. Si olvidas la contraseña</h3><p>Usa el portal de Identitat Digital para recuperar o cambiar la contraseña. Comprueba que tienes actualizado tu correo personal de recuperación.</p><a class="link" href="https://identitatdigital.upc.edu/gcredencials?lang=es">Portal de Identitat Digital UPC ↗</a></article></div><div class="card" style="margin-top:14px"><h3>Seguridad de la cuenta</h3><p>No compartas tu contraseña ni códigos de doble factor. EEBEinfo es un proyecto independiente y no gestiona credenciales UPC.</p></div></section><section id="laboratorios" class="panel"><div class="section-head"><h2>Laboratorios docentes</h2><span class="tag">Información oficial EEBE</span></div><p>Resumen práctico de material personal y trabajo previo. Solo se marcan como obligatorios los requisitos confirmados en normas de seguridad o guías docentes oficiales. Revisa también las instrucciones de cada sesión en ATENEA.</p><div class="card" style="margin-bottom:14px"><h3>Antes de ir al laboratorio</h3><p>En los laboratorios docentes del Departamento de Ingeniería Química es obligatorio llevar bata, guantes y gafas de protección. Para las demás prácticas, lleva únicamente lo que indique el guion o el profesorado. La información pública no siempre detalla el material ni las entregas previas de cada grupo.</p><a class="link" href="https://eq.upc.edu/es/laboratorios/laboratorios">Normas de seguridad de laboratorios docentes ↗</a></div><label class="campus-search-label" for="labSearch">Buscar por asignatura o laboratorio</label><input id="labSearch" class="campus-place-search" type="search" placeholder="Ej. Física II, máquinas eléctricas, química"><div class="grid" id="labDirectory" style="margin-top:14px"></div><p style="margin-top:14px"><a class="link" href="https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris">Consultar el directorio oficial completo de laboratorios ↗</a></p></section>
 <section id="revisiones" class="panel"><div class="section-head"><h2>Revisión de exámenes y calificaciones</h2><span class="tag">Normativa EEBE 2026</span></div><p>La EEBE reconoce el derecho del estudiantado a conocer los criterios de corrección y solicitar la revisión de los actos de evaluación. Sigue este procedimiento.</p><div class="list">
 <article class="card"><span class="tag">1 · Antes de salir del examen</span><h3>Comprueba el procedimiento</h3><p>El profesorado debe informar antes de finalizar la prueba de la fecha de publicación de las notas y del procedimiento de revisión. Anota las fechas, el canal y las indicaciones que se comuniquen.</p></article>
 <article class="card"><span class="tag">2 · Cuando se publiquen las notas</span><h3>Solicita la revisión al profesorado</h3><p>La revisión en primera instancia se solicita al profesor o profesora responsable de la asignatura, siguiendo el horario, lugar o mecanismo anunciado. La revisión debe permitir consultar los criterios de corrección y, cuando corresponda, las soluciones.</p></article>
@@ -72,9 +79,45 @@ footer{margin-top:40px;background:var(--surface);border-top:1px solid var(--line
 <div class="card"><div class="icon">✉</div><h3>Suport acadèmic a la docència</h3><p>Planificación docente, evaluación, horarios, guías docentes, TFE y prácticas externas. Consulta los contactos específicos publicados por la EEBE.</p><a class="link" href="https://eebe.upc.edu/ca/lescola/serveis">Contactes de suport docent ↗</a></div>
 <div class="card"><div class="icon">✓</div><h3>Estructura de l'EEBE</h3><p>Consulta departamentos, órganos de gobierno, coordinaciones y unidades de gestión del Campus.</p><a class="link" href="https://eebe.upc.edu/ca/lescola/estructura-i-organitzacio">Veure estructura del centre ↗</a></div></div></section>
 <section id="plataformas" class="panel"><div class="section-head"><h2>Plataformas digitales</h2></div><div class="grid" id="platforms"></div><div class="section-head"><h2>Para qué sirve cada plataforma</h2></div><div class="card faq"><details><summary>Atenea</summary><p>Materiales docentes, actividades, entregas y comunicación de asignaturas.</p></details><details><summary>e-Secretaria</summary><p>Consulta de expediente, matrícula y gestiones académicas disponibles.</p></details><details><summary>PRISMA</summary><p>Información académica y gestión de estudios según los servicios habilitados.</p></details><details><summary>Correo UPC</summary><p>Canal institucional para comunicaciones del centro y del profesorado.</p></details></div></section>
-<section id="notificaciones" class="panel"><div class="section-head"><h2>Notificaciones</h2><button class="filter" id="markAllRead">Marcar todas como leídas</button></div><p>Información académica y avisos publicados por los canales oficiales de la EEBE. Los avisos se actualizan desde las páginas oficiales.</p><div class="list" id="notificationList"></div></section>
-<section id="comunidad" class="panel"><div class="section-head"><h2>Comunidad de estudiantes</h2><p class="muted">Publicaciones guardadas durante la sesión.</p></div><div class="card"><h3>Publica una pregunta</h3><form class="formbox" id="form"><input id="title" placeholder="Título de la pregunta" required><select id="category"><option>Asignaturas</option><option>Campus</option><option>Trámites</option><option>Plataformas</option><option>Otros</option></select><textarea id="body" placeholder="Explica tu duda..." required></textarea><button class="primary">Publicar pregunta</button></form></div><div class="section-head"><h2>Preguntas recientes</h2></div><div class="list" id="posts"></div></section>
-<section id="ajustes" class="panel"><div class="section-head"><h2>Ajustes</h2><span class="tag">Preferencias de la aplicación</span></div><div class="grid"><article class="card"><div class="icon">◐</div><h3>Apariencia</h3><p>Elige si EEBEinfo sigue el tema del dispositivo o mantiene un tema fijo.</p><p id="themeDescription" style="margin-top:10px;font-weight:700;color:var(--navy)">Tema actual: automático</p><button class="primary" id="themeSettingsButton" type="button" style="margin-top:12px">Cambiar tema</button></article><article class="card"><div class="icon">♙</div><h3>Sesión</h3><p>Consulta la cuenta de demostración activa o cierra la sesión en este dispositivo.</p><button class="filter" type="button" onclick="showPage('cuenta')" style="margin-top:12px">Ver cuenta</button><button class="logout-btn" type="button" onclick="logoutDemo()" style="margin:12px 0 0 8px">Cerrar sesión</button></article></div></section><section id="cuenta" class="panel"><div class="section-head"><h2>Cuenta de demostración</h2><span class="tag">Sesión local</span></div><article class="card"><h3 id="accountPanelName">Usuario de prueba</h3><p>La sesión es una simulación local. No confirma que la persona pertenezca a la UPC ni permite entrar en Atenea o e-Secretaria.</p><button class="primary" type="button" onclick="logoutDemo()" style="margin-top:14px">Cerrar sesión</button></article></section><section id="resultados" class="panel"><div class="section-head"><h2>Resultados de búsqueda</h2><p id="queryLabel"></p></div><div class="grid" id="results"></div></section>
+<section id="notificaciones" class="panel"><div class="section-head"><h2>Notificaciones</h2><button class="filter" id="markAllRead">Marcar todas como leídas</button></div><p>Accesos rápidos a páginas oficiales. Esta lista es estática y no recibe avisos en tiempo real.</p><div class="list" id="notificationList"></div></section>
+<section id="apuntes" class="panel">
+<div class="section-head"><h2>Mis apuntes y recursos</h2><span class="tag">Almacenamiento local</span></div>
+<p>Organiza tus apuntes, enlaces y material de prácticas por asignatura. Los datos se guardan en este dispositivo y no se publican ni se sincronizan con otros estudiantes.</p>
+<div class="card"><h3>Añadir un recurso</h3>
+<form class="formbox" id="resourceForm">
+<input id="resourceTitle" maxlength="100" placeholder="Título del recurso" required>
+<input id="resourceSubject" maxlength="80" placeholder="Asignatura" required>
+<select id="resourceType"><option value="Apuntes">Apuntes</option><option value="Ejercicios">Ejercicios</option><option value="Prácticas">Material de prácticas</option><option value="Exámenes">Exámenes de otros cursos</option><option value="Enlace">Enlace útil</option><option value="Otros">Otros</option></select>
+<input id="resourceUrl" type="url" maxlength="500" placeholder="Enlace opcional (https://...)">
+<textarea id="resourceNotes" maxlength="5000" placeholder="Descripción, contenido o notas personales (máx. 5000 caracteres)"></textarea>
+<button class="primary" type="submit">Guardar en este dispositivo</button>
+</form></div>
+<div class="section-head"><h2>Biblioteca personal</h2><input id="resourceSearch" class="campus-place-search" type="search" placeholder="Filtrar por asignatura o título" style="max-width:320px"></div>
+<div class="list" id="resourceList"></div>
+</section>
+<section id="comunidad" class="panel"><div class="section-head"><h2>Comunidad de estudiantes</h2><p class="muted">Las publicaciones se guardan únicamente en este dispositivo. No se comparten con otros estudiantes.</p></div><div class="card"><h3>Publica una pregunta</h3><form class="formbox" id="form"><input id="title" maxlength="90" placeholder="Título de la pregunta (máx. 90 caracteres)" required><select id="category"><option>Asignaturas</option><option>Campus</option><option>Trámites</option><option>Plataformas</option><option>Otros</option></select><textarea id="body" maxlength="1200" placeholder="Explica tu duda (máx. 1200 caracteres)" required></textarea><button class="primary">Guardar pregunta</button></form></div><div class="section-head"><h2>Preguntas guardadas</h2></div><div class="list" id="posts"></div></section>
+<section id="cuenta" class="panel">
+<div class="section-head"><h2>Mi cuenta EEBEinfo</h2><span class="tag">Firebase</span></div>
+<p>Regístrate o inicia sesión para sincronizar tus apuntes y asignaturas favoritas entre dispositivos.</p>
+<div class="card" id="accountStatus" aria-live="polite"><strong>Comprobando sesión...</strong></div>
+<div class="grid" id="authForms">
+<article class="card"><h3>Iniciar sesión</h3><form class="formbox" id="loginForm">
+<input id="loginEmail" type="email" autocomplete="email" placeholder="Correo electrónico" required>
+<input id="loginPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Contraseña" required>
+<button class="primary" type="submit">Entrar</button>
+<button class="link" id="resetPasswordButton" type="button">He olvidado mi contraseña</button>
+</form></article>
+<article class="card"><h3>Crear cuenta</h3><form class="formbox" id="registerForm">
+<input id="registerEmail" type="email" autocomplete="email" placeholder="Correo electrónico" required>
+<input id="registerPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Contraseña (mínimo 6 caracteres)" required>
+<input id="registerPasswordConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="Repite la contraseña" required>
+<button class="primary" type="submit">Crear cuenta</button>
+</form></article>
+</div>
+<div class="card" id="signedInPanel" hidden><p id="signedInEmail"></p><button class="filter" id="signOutButton" type="button">Cerrar sesión</button></div>
+<p class="muted">Tus apuntes y favoritos se guardan en tu cuenta. Las publicaciones de comunidad seguirán separadas hasta que configuremos su espacio compartido.</p>
+</section>
+<section id="ajustes" class="panel"><div class="section-head"><h2>Ajustes</h2><span class="tag">Preferencias locales</span></div><div class="grid"><article class="card"><div class="icon">◐</div><h3>Apariencia</h3><p>Elige si EEBEinfo sigue el tema del dispositivo o mantiene un tema fijo.</p><p id="themeDescription" style="margin-top:10px;font-weight:700;color:var(--navy)">Tema actual: automático</p><button class="primary" id="themeSettingsButton" type="button" style="margin-top:12px">Cambiar tema</button></article><article class="card"><div class="icon">文</div><h3>Idioma</h3><p>Elige el idioma de la interfaz. La preferencia se guarda en este dispositivo.</p><label for="languageSelect">Idioma de la aplicación</label><select id="languageSelect" class="formbox"><option value="es">Castellano</option><option value="ca">Català</option><option value="en">English</option></select></article><article class="card"><div class="icon">▣</div><h3>Datos guardados</h3><p>Las preguntas de comunidad, asignaturas favoritas y avisos leídos se guardan solo en este dispositivo. No se envían a ningún servidor.</p><p style="margin-top:8px;color:var(--muted)">La comunidad no está sincronizada entre móviles.</p></article></div></section><section id="resultados" class="panel"><div class="section-head"><h2>Resultados de búsqueda</h2><p id="queryLabel"></p></div><div class="grid" id="results"></div></section>
 </main><footer>EEBEinfo · Proyecto informativo independiente para estudiantes de la EEBE, UPC.<br>No es un canal oficial de la UPC. Verifica los trámites en los canales oficiales del centro.</footer>
 <script>
 const sections=[['asignaturas','Asignaturas','Materias, evaluación y recursos académicos.','▤'],['campus','Campus EEBE','Aulas, laboratorios, biblioteca y servicios.','⌂'],['laboratorios','Laboratorios','Ubicación, asignaturas relacionadas y equipamiento oficial.','⚗'],['revisiones','Revisión de exámenes','Cómo solicitar una revisión de calificación en la EEBE.','✓'],['wifi','Wi-Fi UPC','Conecta tus dispositivos a eduroam con las instrucciones oficiales.','⌁'],['cuenta-upc','Cuenta UPC','Activa y gestiona tus credenciales institucionales.','♙'],['tramites','Trámites','Matrícula, becas, certificados y gestiones.','▣'],['profesores','Profesores','Departamentos, tutorías y contacto.','♙'],['plataformas','Plataformas digitales','Atenea, e-Secretaria, Prisma y otras herramientas.','▦'],['notificaciones','Notificaciones','Avisos académicos y novedades oficiales.','♢'],['comunidad','Comunidad','Pregunta a estudiantes y comparte experiencias.','☷']];
@@ -83,16 +126,29 @@ const faqs=[['¿Cómo funciona la matrícula?','Consulta las instrucciones vigen
 function card(t,d,i='•'){return '<article class="card"><div class="icon">'+i+'</div><h3>'+t+'</h3><p>'+d+'</p></article>'}
 document.getElementById('home').innerHTML=sections.map(s=>'<article class="card"><div class="icon">'+s[3]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><button class="link" onclick="showPage(\''+s[0]+'\')">Ver sección →</button></article>').join('');
 document.getElementById('faqs').innerHTML=faqs.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
+
 const degrees=[
-['Enginyeria Biomèdica','pla_biomedica','Biología, fisiología, biomecánica, biomateriales y tecnología sanitaria.'],
-['Enginyeria de l’Energia','energia','Sistemas energéticos, generación, conversión y sostenibilidad.'],
-['Enginyeria de Materials','materials','Estructura, propiedades, procesado y comportamiento de materiales.'],
-['Enginyeria Elèctrica','electrica','Sistemas eléctricos, máquinas, potencia, instalaciones y energías renovables.'],
-['Enginyeria Electrònica Industrial i Automàtica','electronica-industrial-i-automatica','Electrónica, automatización, robótica, control e informática industrial.'],
-['Enginyeria Mecànica','mecanica','Mecánica, diseño, fabricación, estructuras y termotecnia.'],
-['Enginyeria Química','quimica','Procesos químicos, operaciones, materiales y diseño de procesos.']];
-document.getElementById('degrees').innerHTML=degrees.map(d=>'<article class="card"><span class="tag">Grau EEBE</span><h3>'+d[0]+'</h3><p>'+d[2]+'</p><a class="link" href="https://eebe.upc.edu/ca/estudis/pla-destudis/grau/'+d[1]+'">Pla d’estudis i guies docents ↗</a></article>').join('');
-const electrical=[
+['biomedica','Enginyeria Biomèdica','pla_biomedica','Biomedicina, electromedicina, senyals biològics i dispositius mèdics.'],
+['energia',"Enginyeria de l’Energia",'energia','Generació, transformació, gestió i emmagatzematge d’energia.'],
+['materials','Enginyeria de Materials','materials','Estructura, propietats, processament i degradació dels materials.'],
+['electrica','Enginyeria Elèctrica','electrica','Sistemes elèctrics, màquines, potència i instal·lacions.'],
+['electronica','Enginyeria Electrònica Industrial i Automàtica','electronica-industrial-i-automatica','Electrònica, automatització, control, robòtica i informàtica industrial.'],
+['mecanica','Enginyeria Mecànica','mecanica','Disseny mecànic, fabricació, estructures, fluids i termotècnia.'],
+['quimica','Enginyeria Química','quimica','Química, operacions, processos i experimentació industrial.']
+];
+const degreeSelect=document.getElementById('degreeSelect');
+degreeSelect.innerHTML=degrees.map(d=>'<option value="'+d[0]+'">'+d[1]+'</option>').join('');
+degreeSelect.value='electrica';
+const degreePlanLink=document.getElementById('degreePlanLink');
+const degreeTitle=document.getElementById('degreeTitle');
+const degreeDescriptions=Object.fromEntries(degrees.map(d=>[d[0],d]));
+function makeCourses(rows,prefix){
+ return rows.split(';').filter(Boolean).map((row,i)=>{
+  const parts=row.split('|');
+  const ects=Number(parts[2]||6);const type=parts[3]||(parts[1]==='OPTATIVA'?'Optativa':parts[1]==='PRÀCTIQUES EXTERNES'?'Pràctiques curriculars':parts[1].startsWith('TREBALL DE FI DE GRAU')?'Projecte':'Obligatòria');return [parts[0],parts[1],prefix+'-'+i,ects,type];
+ });
+}
+let electrical=[
 ["Q1","CÀLCUL","820007"],
 ["Q1","EXPRESSIÓ GRÀFICA","820003"],
 ["Q1","FÍSICA I: FONAMENTS DE MECÀNICA","820004"],
@@ -124,13 +180,174 @@ const electrical=[
 ["Q6","TÈCNIQUES DE CONTROL","820130"],
 ["Q6","INSTAL·LACIONS ELÈCTRIQUES DE BAIXA I ALTA TENSIÓ II","820126"],
 ["Q7","ORGANITZACIÓ DE LA PRODUCCIÓ","820014"],
-["Q7","ANÀLISI DE SISTEMES ELÈCTRICS DE POTÈNCIA (optativa recomanada)","820141"],
-["Q7","XARXES ELÈCTRIQUES INTEL·LIGENTS (optativa recomanada)","820147"],
-["Q8","TREBALL DE FI DE GRAU (24 ECTS)","820135",24]];
+["Q7","ANÀLISI DE SISTEMES ELÈCTRICS DE POTÈNCIA","820141",6,"Optativa específica recomanada"],
+["Q7","XARXES ELÈCTRIQUES INTEL·LIGENTS","820147",6,"Optativa específica recomanada"],
+["Q7","OPTATIVA","el-opt-q7-1"],
+["Q7","OPTATIVA","el-opt-q7-2"],
+["Q8","OPTATIVA","el-opt-q8-1"],
+["Q8","TREBALL DE FI DE GRAU","820135",24,"Projecte"]];
+const degreeOffering={
+ biomedica:{
+  "BIOLOGIA":"T",
+  "FISIOLOGIA":"P",
+  "SISTEMES D’INFORMACIÓ I COMUNICACIONS EN LA SANITAT":"T",
+  "PROCESSAMENT DE SENYALS BIOMÈDICS":"T",
+  "SENSORS I CONDICIONADORS DE SENYALS":"T",
+  "BIOMECÀNICA":"T",
+  "BIOMATERIALS":"P",
+  "ENGINYERIA CLÍNICA":"P",
+  "PROCESSAMENT D'IMATGES BIOMÈDIQUES":"P",
+  "EQUIPS DE MONITORATGE, DIAGNÒSTIC I TERÀPIA":"P",
+  "SEGURETAT HOSPITALÀRIA":"P"
+ },
+ materials:{
+  "ESTRUCTURA I CARACTERIZACIÓ DE MATERIAL":"P",
+  "MATERIALS CERÀMICS":"T",
+  "MATERIALS METÀL·LICS":"T",
+  "PROPIETATS ELÈCTRIQUES I MAGNÈTIQUES DELS MATERIALS":"T",
+  "PLÀSTICS I COMPÒSITS":"T",
+  "PROPIETATS ÒPTIQUES, TÈRMIQUES I ACÚSTIQUES DELS MATERIALS":"P",
+  "RECICLATGE I MATÈRIES PRIMERES":"P",
+  "COMPORTAMENT MECÀNIC":"P",
+  "TECNOLOGIA DE MATERIALS":"P",
+  "DESGAST, CORROSIÓ I DEGRADACIÓ":"P",
+  "PROJECTES D’ENGINYERIA DE MATERIALS":"T",
+  "SELECCIÓ I ECODISSENY":"T",
+  "TECNOLOGIA DE SUPERFÍCIES":"T",
+  "MATERIALS NATURALS I BIOMATERIALS":"T"
+ },
+ electrica:{
+  "ANÀLISI DE SISTEMES ELÈCTRICS DE POTÈNCIA":"T",
+  "XARXES ELÈCTRIQUES INTEL·LIGENTS":"P"
+ },
+ quimica:{
+  "EXPERIMENTACIÓ QUÍMICA":"T",
+  "FISICOQUÍMICA":"T",
+  "FENÒMENS DEL TRANSPORT":"T"
+ }
+};
+function offeringLabel(degree,name){
+ const value=(degreeOffering[degree]||{})[name]||'T/P';
+ return value==='T'?'Otoño':value==='P'?'Primavera':'Otoño y primavera';
+}
+const degreeSubjects={
+ electrica:electrical,
+ biomedica:makeCourses("Q1|CÀLCUL;Q1|EXPRESSIÓ GRÀFICA;Q1|FÍSICA I: FONAMENTS DE MECÀNICA;Q1|INFORMÀTICA;Q1|QUÍMICA;Q2|ÀLGEBRA I CÀLCUL MULTIVARIABLE;Q2|CÀLCUL NUMÈRIC-EQUACIONS DIFERENCIALS;Q2|FÍSICA II: FONAMENTS D’ELECTROMAGNETISME;Q2|CIÈNCIA I TECNOLOGIA DE MATERIALS;Q2|TECNOLOGIES MEDIAMBIENTALS I SOSTENIBILITAT;Q3|ESTADÍSTICA;Q3|SISTEMES ELÈCTRICS;Q3|SISTEMES MECÀNICS;Q3|MECÀNICA DE FLUIDS;Q3|BIOLOGIA;Q4|EMPRESA;Q4|SISTEMES ELECTRÒNICS;Q4|CONTROL INDUSTRIAL I AUTOMATITZACIÓ;Q4|TERMODINÀMICA I TRANSFERÈNCIA DE CALOR;Q4|FISIOLOGIA;Q5|PROJECTES D’ENGINYERIA;Q5|SISTEMES D’INFORMACIÓ I COMUNICACIONS EN LA SANITAT;Q5|PROCESSAMENT DE SENYALS BIOMÈDICS;Q5|SENSORS I CONDICIONADORS DE SENYALS;Q5|BIOMECÀNICA;Q6|BIOMATERIALS;Q6|ENGINYERIA CLÍNICA;Q6|PROCESSAMENT D’IMATGES BIOMÈDIQUES;Q6|EQUIPS DE MONITORATGE, DIAGNÒSTIC I TERÀPIA;Q6|SEGURETAT HOSPITALÀRIA;Q7|ORGANITZACIÓ DE LA PRODUCCIÓ;Q7|PRÀCTIQUES EXTERNES|12;Q7|OPTATIVA;Q7|OPTATIVA;Q8|OPTATIVA;Q8|TREBALL DE FI DE GRAU|24","bio"),
+ energia:makeCourses("Q1|CÀLCUL;Q1|EXPRESSIÓ GRÀFICA;Q1|FÍSICA I: FONAMENTS DE MECÀNICA;Q1|INFORMÀTICA;Q1|QUÍMICA;Q2|ÀLGEBRA I CÀLCUL MULTIVARIABLE;Q2|CÀLCUL NUMÈRIC-EQUACIONS DIFERENCIALS;Q2|FÍSICA II: FONAMENTS D’ELECTROMAGNETISME;Q2|CIÈNCIA I TECNOLOGIA DE MATERIALS;Q2|TECNOLOGIES MEDIAMBIENTALS I SOSTENIBILITAT;Q3|ESTADÍSTICA;Q3|SISTEMES ELÈCTRICS;Q3|SISTEMES MECÀNICS;Q3|MECÀNICA DE FLUIDS;Q3|CONTROL INDUSTRIAL I AUTOMATITZACIÓ;Q4|EMPRESA;Q4|SISTEMES ELECTRÒNICS;Q4|RECURSOS ENERGÈTICS;Q4|TERMODINÀMICA I TRANSFERÈNCIA DE CALOR;Q4|GENERACIÓ D’ENERGIA ELÈCTRICA;Q5|PROJECTES D’ENGINYERIA;Q5|REGULACIÓ DELS SECTORS ENERGÈTICS;Q5|EFICIÈNCIA I AUDITORIES ENERGÈTIQUES;Q5|TRANSPORT I DISTRIBUCIÓ DE FLUIDS ENERGÈTICS;Q5|GENERACIÓ TERMOFLUÍDODINÀMICA;Q6|EMMAGATZEMATGE D’ENERGIA;Q6|CONTROL DE SISTEMES ENERGÈTICS;Q6|ENERGIES RENOVABLES;Q6|TRANSPORT I DISTRIBUCIÓ D’ENERGIA ELÈCTRICA;Q6|TECNOLOGIA DE CENTRALS;Q7|ORGANITZACIÓ DE LA PRODUCCIÓ;Q7|INTEGRACIÓ I GESTIÓ DE SISTEMES ENERGÈTICS;Q7|CONVERTIDORS ESTÀTICS D’ENERGIA;Q7|OPTATIVA;Q7|OPTATIVA;Q8|OPTATIVA;Q8|TREBALL DE FI DE GRAU|24","energy"),
+ materials:makeCourses("Q1|CÀLCUL;Q1|EXPRESSIÓ GRÀFICA;Q1|FÍSICA I: FONAMENTS DE MECÀNICA;Q1|INFORMÀTICA;Q1|QUÍMICA;Q2|ÀLGEBRA I CÀLCUL MULTIVARIABLE;Q2|CÀLCUL NUMÈRIC-EQUACIONS DIFERENCIALS;Q2|FÍSICA II: FONAMENTS D’ELECTROMAGNETISME;Q2|TERMODINÀMICA;Q2|ESTRUCTURA I CARACTERIZACIÓ DE MATERIAL;Q3|ESTADÍSTICA;Q3|SISTEMES ELÈCTRICS;Q3|SISTEMES MECÀNICS;Q3|FONAMENTS DE POLÍMERS;Q3|METAL·LÚRGICA FÍSICA;Q4|EMPRESA;Q4|SISTEMES ELECTRÒNICS;Q4|CONTROL INDUSTRIAL I AUTOMATITZACIÓ;Q4|MECÀNICA DE FLUIDS;Q4|PROPIETATS MECÀNIQUES DELS MATERIALS;Q5|MÈTODES NUMÈRICS;Q5|MATERIALS CERÀMICS;Q5|MATERIALS METÀL·LICS;Q5|PROPIETATS ELÈCTRIQUES I MAGNÈTIQUES DELS MATERIALS;Q5|PLÀSTICS I COMPÒSITS;Q6|PROPIETATS ÒPTIQUES, TÈRMIQUES I ACÚSTIQUES DELS MATERIALS;Q6|RECICLATGE I MATÈRIES PRIMERES;Q6|COMPORTAMENT MECÀNIC;Q6|TECNOLOGIA DE MATERIALS;Q6|DESGAST, CORROSIÓ I DEGRADACIÓ;Q7|ORGANITZACIÓ DE LA PRODUCCIÓ;Q7|PROJECTES D’ENGINYERIA DE MATERIALS;Q7|SELECCIÓ I ECODISSENY;Q7|TECNOLOGIA DE SUPERFÍCIES;Q7|MATERIALS NATURALS I BIOMATERIALS;Q8|OPTATIVA;Q8|OPTATIVA;Q8|OPTATIVA;Q8|TREBALL DE FI DE GRAU|12","materials"),
+ electronica:makeCourses("Q1|CÀLCUL;Q1|EXPRESSIÓ GRÀFICA;Q1|FÍSICA I: FONAMENTS DE MECÀNICA;Q1|INFORMÀTICA;Q1|QUÍMICA;Q2|ÀLGEBRA I CÀLCUL MULTIVARIABLE;Q2|CÀLCUL NUMÈRIC-EQUACIONS DIFERENCIALS;Q2|FÍSICA II: FONAMENTS D’ELECTROMAGNETISME;Q2|CIÈNCIA I TECNOLOGIA DE MATERIALS;Q2|TECNOLOGIES MEDIAMBIENTALS I SOSTENIBILITAT;Q3|ESTADÍSTICA;Q3|SISTEMES ELÈCTRICS;Q3|SISTEMES MECÀNICS;Q3|MECÀNICA DE FLUIDS;Q3|CONTROL INDUSTRIAL I AUTOMATITZACIÓ;Q4|EMPRESA;Q4|SISTEMES ELECTRÒNICS;Q4|TERMODINÀMICA I TRANSFERÈNCIA DE CALOR;Q4|TEORIA DE CIRCUITS I MÀQUINES ELÈCTRIQUES;Q4|SISTEMES D’INFORMACIÓ I COMUNICACIÓ INDUSTRIAL;Q5|PROJECTES D’ENGINYERIA;Q5|ELECTRÒNICA DIGITAL;Q5|TECNOLOGIA ELECTRÒNICA;Q5|ROBÒTICA INDUSTRIAL I VISIÓ PER COMPUTADOR;Q5|REGULACIÓ AUTOMÀTICA;Q6|ELECTRÒNICA ANALÒGICA;Q6|INFORMÀTICA INDUSTRIAL;Q6|INSTRUMENTACIÓ ELECTRÒNICA;Q6|ELECTRÒNICA DE POTÈNCIA;Q6|TÈCNIQUES DE CONTROL;Q7|ORGANITZACIÓ DE LA PRODUCCIÓ;Q7|INTEGRACIÓ DE SISTEMES AUTOMÀTICS|6|Optativa específica recomanada;Q7|EQUIPS ELECTRÒNICS|6|Optativa específica recomanada;Q7|OPTATIVA;Q7|OPTATIVA;Q8|OPTATIVA;Q8|TREBALL DE FI DE GRAU|24","elec"),
+ mecanica:makeCourses("Q1|CÀLCUL;Q1|EXPRESSIÓ GRÀFICA;Q1|FÍSICA I: FONAMENTS DE MECÀNICA;Q1|INFORMÀTICA;Q1|QUÍMICA;Q2|ÀLGEBRA I CÀLCUL MULTIVARIABLE;Q2|CÀLCUL NUMÈRIC-EQUACIONS DIFERENCIALS;Q2|FÍSICA II: FONAMENTS D’ELECTROMAGNETISME;Q2|CIÈNCIA I TECNOLOGIA DE MATERIALS;Q2|TECNOLOGIES MEDIAMBIENTALS I SOSTENIBILITAT;Q3|ESTADÍSTICA;Q3|SISTEMES ELÈCTRICS;Q3|CONTROL INDUSTRIAL I AUTOMATITZACIÓ;Q3|MECÀNICA DE FLUIDS;Q3|SISTEMES MECÀNICS;Q4|EMPRESA;Q4|SISTEMES ELECTRÒNICS;Q4|TERMODINÀMICA I TRANSFERÈNCIA DE CALOR;Q4|DINÀMICA;Q4|ELASTICITAT;Q5|MÈTODES NUMÈRICS A L'ENGINYERIA MECÀNICA|6|Optativa específica recomanada;Q5|CIÈNCIA I ENGINYERIA DE MATERIALS;Q5|AMPLIACIÓ D’EXPRESSIÓ GRÀFICA. DISSENY MECÀNIC;Q5|CINEMÀTICA I DINÀMICA DE MÀQUINES;Q5|RESISTÈNCIA DE MATERIALS;Q6|PROJECTES D’ENGINYERIA;Q6|ENGINYERIA DE FLUIDS;Q6|FABRICACIÓ;Q6|DISSENY DE MÀQUINES;Q6|ESTRUCTURES I CONSTRUCCIONS INDUSTRIALS;Q7|ORGANITZACIÓ DE LA PRODUCCIÓ;Q7|ENGINYERIA TÈRMICA;Q7|ELEMENTS DE MÀQUINES|6|Optativa específica recomanada;Q7|OPTATIVA;Q7|OPTATIVA;Q8|OPTATIVA;Q8|TREBALL DE FI DE GRAU|24","mech"),
+ quimica:makeCourses("Q1|CÀLCUL;Q1|EXPRESSIÓ GRÀFICA;Q1|FÍSICA I: FONAMENTS DE MECÀNICA;Q1|INFORMÀTICA;Q1|QUÍMICA;Q2|ÀLGEBRA I CÀLCUL MULTIVARIABLE;Q2|CÀLCUL NUMÈRIC-EQUACIONS DIFERENCIALS;Q2|FÍSICA II: FONAMENTS D’ELECTROMAGNETISME;Q2|CIÈNCIA I TECNOLOGIA DE MATERIALS;Q2|QUÍMICA EN DISSOLUCIÓ AQUOSA;Q3|ESTADÍSTICA;Q3|SISTEMES ELÈCTRICS;Q3|TERMODINÀMICA;Q3|QUÍMICA ANALÍTICA;Q3|SISTEMES MECÀNICS;Q4|EMPRESA;Q4|QUÍMICA ORGÀNICA;Q4|SISTEMES ELECTRÒNICS;Q4|CONTROL INDUSTRIAL I AUTOMATITZACIÓ;Q4|MECÀNICA DE FLUIDS;Q5|TECNOLOGIES MEDIAMBIENTALS I SOSTENIBILITAT;Q5|EXPERIMENTACIÓ QUÍMICA|6|Optativa específica recomanada;Q5|FISICOQUÍMICA|6|Optativa específica recomanada;Q5|FENÒMENS DEL TRANSPORT|6|Optativa específica recomanada;Q5|OPERACIONS BÀSIQUES I;Q6|PROJECTES D’ENGINYERIA;Q6|ENGINYERIA DE LA REACCIÓ QUÍMICA;Q6|OPERACIONS BÀSIQUES II;Q6|EXPERIMENTACIÓ EN ENGINYERIA QUÍMICA I;Q6|SIMULACIÓ I OPTIMITZACIÓ DE PROCESSOS QUÍMICS;Q7|ORGANITZACIÓ DE LA PRODUCCIÓ;Q7|ENGINYERIA DE PROCESSOS QUÍMICS;Q7|EXPERIMENTACIÓ EN ENGINYERIA QUÍMICA II;Q7|TECNOLOGIES QUÍMIQUES AVANÇADES;Q7|OPTATIVA;Q8|OPTATIVA;Q8|TREBALL DE FI DE GRAU|24","chem")
+};
+let selectedDegree='electrica';
 let activeTerm='Tots';
-function renderSubjects(){document.getElementById('subjects').innerHTML=electrical.filter(x=>activeTerm==='Tots'||x[0]===activeTerm).map(x=>'<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+(x[3]||6)+' ECTS · Consulta la guia docent oficial per a continguts, competències i avaluació.</p><a class="link" href="https://www.upc.edu/estudispdf/guia_docent.php?codi='+x[2]+'&lang=es">Guía docente oficial ↗</a></article>').join('')}
-document.getElementById('termFilters').innerHTML=['Tots','Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8'].map(t=>'<button class="filter" data-term="'+t+'">'+t+'</button>').join('');
-document.querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',()=>{activeTerm=b.dataset.term;document.querySelectorAll('[data-term]').forEach(x=>x.classList.toggle('active',x===b));renderSubjects()}));renderSubjects();
+let savedSubjects=[];try{savedSubjects=JSON.parse(localStorage.getItem('eebe-saved-subjects')||'[]')}catch(e){}
+function updateDegree(){
+ selectedDegree=degreeSelect.value;
+ electrical=degreeSubjects[selectedDegree]||[];
+ const d=degreeDescriptions[selectedDegree];
+ degreeTitle.textContent=d[1];
+ degreePlanLink.href='https://eebe.upc.edu/ca/estudis/pla-destudis/grau/'+d[2];
+ degreePlanLink.textContent='Pla d’estudis oficial ↗';
+ activeTerm='Tots';
+ document.querySelectorAll('[data-term]').forEach(x=>x.classList.toggle('active',x.dataset.term==='Tots'));
+ renderSubjects();
+}
+degreeSelect.addEventListener('change',updateDegree);
+function toggleSubjectSaved(code){savedSubjects=savedSubjects.includes(code)?savedSubjects.filter(x=>x!==code):[...savedSubjects,code];try{localStorage.setItem('eebe-saved-subjects',JSON.stringify(savedSubjects));if(firebaseUser){if(savedSubjects.includes(code))cloudSave('favorites',code,{code});else EEBEFirebase.call('deleteDocument','favorites',code).catch(()=>{})}}catch(e){}renderSubjects()}
+
+const commonGuideCodes={
+ "CÀLCUL":"820007",
+ "EXPRESSIÓ GRÀFICA":"820003",
+ "FÍSICA I: FONAMENTS DE MECÀNICA":"820004",
+ "INFORMÀTICA":"820006",
+ "INFORMÁTICA":"820006",
+ "QUÍMICA":"820010",
+ "ÀLGEBRA I CÀLCUL MULTIVARIABLE":"820008",
+ "CÀLCUL NUMÈRIC-EQUACIONS DIFERENCIALS":"820009",
+ "FÍSICA II: FONAMENTS D’ELECTROMAGNETISME":"820005",
+ "FÍSICA II: FONAMENTS D'ELECTRO-MAGNETISME":"820005",
+ "FÍSICA II: FONAMENTS D’ELECTRO-MAGNETISME":"820005",
+ "CIÈNCIA I TECNOLOGIA DE MATERIALS":"820011",
+ "TECNOLOGIES MEDIAMBIENTALS I SOSTENIBILITAT":"820019",
+ "ESTADÍSTICA":"820002",
+ "SISTEMES ELÈCTRICS":"820016",
+ "SISTEMES MECÀNICS":"820018",
+ "MECÀNICA DE FLUIDS":"820013",
+ "CONTROL INDUSTRIAL I AUTOMATITZACIÓ":"820012",
+ "EMPRESA":"820001",
+ "SISTEMES ELECTRÒNICS":"820017",
+ "TERMODINÀMICA I TRANSFERÈNCIA DE CALOR":"820020",
+ "PROJECTES D’ENGINYERIA":"820015",
+ "PROJECTES D'ENGINYERIA":"820015",
+ "ORGANITZACIÓ DE LA PRODUCCIÓ":"820014"
+};
+const degreeGuideCodes={
+ electrica:{
+  "CIRCUITS I SENYALS":"820123","MÀQUINES ELÈCTRIQUES I":"820127","MÀQUINES ELÈCTRIQUES II":"820128",
+  "CENTRALS HIDRÀULIQUES I TÈRMIQUES":"820121","ELECTRÒNICA DE POTÈNCIA":"820124",
+  "INSTAL·LACIONS ELÈCTRIQUES DE BAIXA I ALTA TENSIÓ I":"820125","SISTEMES ELÈCTRICS DE POTÈNCIA":"820129",
+  "ACCIONAMENTS ELÈCTRICS":"820140","CENTRALS ELÈCTRIQUES I ENERGIES RENOVABLES":"820122",
+  "TÈCNIQUES DE CONTROL":"820130","INSTAL·LACIONS ELÈCTRIQUES DE BAIXA I ALTA TENSIÓ II":"820126",
+  "ANÀLISI DE SISTEMES ELÈCTRICS DE POTÈNCIA":"820141",
+  "XARXES ELÈCTRIQUES INTEL·LIGENTS":"820147",
+  "TREBALL DE FI DE GRAU (24 ECTS)":"820135"
+ },
+ biomedica:{
+  "BIOLOGIA":"820021","FISIOLOGIA":"820026","SISTEMES D’INFORMACIÓ I COMUNICACIONS EN LA SANITAT":"820031",
+  "PROCESSAMENT DE SENYALS BIOMÈDICS":"820027","SENSORS I CONDICIONADORS DE SENYALS":"820030","BIOMECÀNICA":"820023",
+  "BIOMATERIALS":"820022","ENGINYERIA CLÍNICA":"820024","PROCESSAMENT D’IMATGES BIOMÈDIQUES":"820028",
+  "EQUIPS DE MONITORATGE, DIAGNÒSTIC I TERÀPIA":"820025","SEGURETAT HOSPITALÀRIA":"820029",
+  "TREBALL DE FI DE GRAU":"820035"
+ },
+ energia:{
+  "RECURSOS ENERGÈTICS":"820329","GENERACIÓ D’ENERGIA ELÈCTRICA":"820323","REGULACIÓ DELS SECTORS ENERGÈTICS":"820328",
+  "EFICIÈNCIA I AUDITORIES ENERGÈTIQUES":"820324","TRANSPORT I DISTRIBUCIÓ DE FLUIDS ENERGÈTICS":"820330",
+  "GENERACIÓ TERMOFLUÍDODINÀMICA":"820325","EMMAGATZEMATGE D’ENERGIA":"820322","CONTROL DE SISTEMES ENERGÈTICS":"820321",
+  "ENERGIES RENOVABLES":"295302","TRANSPORT I DISTRIBUCIÓ D’ENERGIA ELÈCTRICA":"820331","TECNOLOGIA DE CENTRALS":"820326",
+  "INTEGRACIÓ I GESTIÓ DE SISTEMES ENERGÈTICS":"295301","CONVERTIDORS ESTÀTICS D’ENERGIA":"820327",
+  "TREBALL DE FI DE GRAU":"820335"
+ },
+ materials:{
+  "TERMODINÀMICA":"295024","ESTRUCTURA I CARACTERIZACIÓ DE MATERIAL":"295023","FONAMENTS DE POLÍMERS":"295022",
+  "METAL·LÚRGICA FÍSICA":"295707","PROPIETATS MECÀNIQUES DELS MATERIALS":"295710","MÈTODES NUMÈRICS":"295021",
+  "MATERIALS CERÀMICS":"295703","MATERIALS METÀL·LICS":"295701","PROPIETATS ELÈCTRIQUES I MAGNÈTIQUES DELS MATERIALS":"295708",
+  "PLÀSTICS I COMPÒSITS":"295702","PROPIETATS ÒPTIQUES, TÈRMIQUES I ACÚSTIQUES DELS MATERIALS":"295709",
+  "RECICLATGE I MATÈRIES PRIMERES":"295705","COMPORTAMENT MECÀNIC":"295711","TECNOLOGIA DE MATERIALS":"295704",
+  "DESGAST, CORROSIÓ I DEGRADACIÓ":"295712","PROJECTES D’ENGINYERIA DE MATERIALS":"295026","SELECCIÓ I ECODISSENY":"295025",
+  "TECNOLOGIA DE SUPERFÍCIES":"295713","MATERIALS NATURALS I BIOMATERIALS":"295706","TREBALL DE FI DE GRAU":"295700"
+ },
+ electronica:{
+  "TEORIA DE CIRCUITS I MÀQUINES ELÈCTRIQUES":"820225","SISTEMES D’INFORMACIÓ I COMUNICACIÓ INDUSTRIAL":"820229",
+  "ELECTRÒNICA DIGITAL":"820224","TECNOLOGIA ELECTRÒNICA":"820231","ROBÒTICA INDUSTRIAL I VISIÓ PER COMPUTADOR":"820221",
+  "REGULACIÓ AUTOMÀTICA":"820228","ELECTRÒNICA ANALÒGICA":"820222","INFORMÀTICA INDUSTRIAL":"820226",
+  "INSTRUMENTACIÓ ELECTRÒNICA":"820227","ELECTRÒNICA DE POTÈNCIA":"820223","TÈCNIQUES DE CONTROL":"820230",
+  "INTEGRACIÓ DE SISTEMES AUTOMÀTICS":"295202","EQUIPS ELECTRÒNICS":"295201","TREBALL DE FI DE GRAU":"820235"
+ },
+ mecanica:{
+  "DINÀMICA":"295401","ELASTICITAT":"820423","MÈTODES NUMÈRICS A L'ENGINYERIA MECÀNICA":"295402","CIÈNCIA I ENGINYERIA DE MATERIALS":"820422",
+  "AMPLIACIÓ D’EXPRESSIÓ GRÀFICA. DISSENY MECÀNIC":"820421","CINEMÀTICA I DINÀMICA DE MÀQUINES":"820429",
+  "RESISTÈNCIA DE MATERIALS":"820424","ENGINYERIA DE FLUIDS":"820425","FABRICACIÓ":"820426","DISSENY DE MÀQUINES":"820430",
+  "ESTRUCTURES I CONSTRUCCIONS INDUSTRIALS":"820428","ENGINYERIA TÈRMICA":"820427","ELEMENTS DE MÀQUINES":"820458",
+  "TREBALL DE FI DE GRAU":"820435"
+ },
+ quimica:{
+  "QUÍMICA EN DISSOLUCIÓ AQUOSA":"295501","TERMODINÀMICA":"295024","QUÍMICA ANALÍTICA":"820530","QUÍMICA ORGÀNICA":"820531",
+  "EXPERIMENTACIÓ QUÍMICA":"295503","FISICOQUÍMICA":"820527","FENÒMENS DEL TRANSPORT":"295504","OPERACIONS BÀSIQUES I":"820529",
+  "ENGINYERIA DE LA REACCIÓ QUÍMICA":"820522","OPERACIONS BÀSIQUES II":"820528","EXPERIMENTACIÓ EN ENGINYERIA QUÍMICA I":"820525",
+  "SIMULACIÓ I OPTIMITZACIÓ DE PROCESSOS QUÍMICS":"820532","ENGINYERIA DE PROCESSOS QUÍMICS":"820523",
+  "EXPERIMENTACIÓ EN ENGINYERIA QUÍMICA II":"820526","TECNOLOGIES QUÍMIQUES AVANÇADES":"295502","TREBALL DE FI DE GRAU":"820535"
+ }
+};
+function renderSubjects(){
+ const visible=electrical.filter(x=>activeTerm==='Tots'||(activeTerm==='Favoritas'?savedSubjects.includes(x[2]):activeTerm==='Otoño'?offeringLabel(selectedDegree,x[1])!=='Primavera':activeTerm==='Primavera'?offeringLabel(selectedDegree,x[1])!=='Otoño':x[0]===activeTerm));
+ document.getElementById('subjects').innerHTML=visible.length?visible.map(x=>{const code=(degreeGuideCodes[selectedDegree]||{})[x[1]]||commonGuideCodes[x[1]];const guide=code?'<a class="link" style="display:inline-block;margin-top:8px" href="https://www.upc.edu/estudispdf/guia_docent.php?codi='+code+'&lang=ca" target="_blank" rel="noopener">Guia docent ↗</a>':'';const kind=x[4]||'Obligatòria';const imparticio=offeringLabel(selectedDegree,x[1]);return '<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+(x[3]||6)+' ECTS · '+kind+' · Impartición: '+imparticio+'.</p>'+guide+'<button class="filter" type="button" data-save-subject="'+x[2]+'" style="display:block;margin-top:10px">'+(savedSubjects.includes(x[2])?'★ Quitar de favoritas':'☆ Guardar asignatura')+'</button></article>'}).join(''):'<div class="empty">No hay asignaturas en este filtro. Guarda alguna como favorita para verla aquí.</div>';
+}
+document.getElementById('termFilters').innerHTML=['Tots','Favoritas','Otoño','Primavera','Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8'].map(t=>'<button class="filter" data-term="'+t+'">'+t+'</button>').join('');
+document.querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',()=>{activeTerm=b.dataset.term;document.querySelectorAll('[data-term]').forEach(x=>x.classList.toggle('active',x===b));renderSubjects()}));
+renderSubjects();
+document.getElementById('subjects').addEventListener('click',e=>{const b=e.target.closest('[data-save-subject]');if(b)toggleSubjectSaved(b.dataset.saveSubject)});
+
 const campusPlaces=[
 {building:'A',name:'Biblioteca EEBE',floor:'Planta S1',description:'Biblioteca del campus con préstamo, recursos de estudio, puestos individuales y salas de trabajo en grupo.',url:'https://bibliotecnica.upc.edu/eebe'},
 {building:'A',name:'Gestió Acadèmica',floor:'Planta 0',description:'Atención de matrícula, expediente, certificados y otros trámites académicos.',url:'https://eebe.upc.edu/ca/estudis/informacio-per-a-la-matricula'},
@@ -165,11 +382,74 @@ function selectCampusPlace(name){activeCampusPlace=name;const p=campusPlaces.fin
 document.querySelectorAll('.campus-building').forEach(b=>b.addEventListener('click',()=>{activeCampusBuilding=b.dataset.building;activeCampusPlace='';document.querySelectorAll('.campus-building').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('campusPlaceSearch').value='';renderCampusPlaces();}));
 document.getElementById('campusPlaceSearch').addEventListener('input',()=>{activeCampusPlace='';renderCampusPlaces();});
 renderCampusPlaces();
-const labData=[["Laboratorio de Física 1","A4.33","Física I: Fonaments de Mecànica","Prácticas de mecánica experimental, adquisición y tratamiento de datos, equilibrio, momento de inercia, péndulos y ondas mecánicas.","Carriles de choques, equipos para medir momento de inercia, péndulos balísticos, tubos de sonido, péndulo simple, muelles y dinamómetros.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/fisica"],["Laboratorio de Física 2","A4.34","Física II: Fonaments d’Electromagnetisme","Prácticas de electromagnetismo, circuitos de corriente continua y alterna, inducción y medición de campos magnéticos.","Instrumentación de electromagnetismo y osciloscopio digital TEKTRONIX TBS1052B-EDU.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/fisica"],["Laboratorio de Sistemas Eléctricos","A4.31","Sistemes Elèctrics; Circuits i Senyals","Montaje, medida, análisis, modelización y simulación de circuitos y dispositivos eléctricos. La EEBE indica 9 puestos y una ocupación máxima de 16 estudiantes.","La ficha pública describe 9 puestos de trabajo. No detalla una lista cerrada de material personal.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/electricitat"],["Laboratorio de Instalaciones Eléctricas","AS1.3","Instal·lacions Elèctriques de Baixa i Alta Tensió I y II","Prácticas sobre instalaciones de alta y baja tensión y sus sistemas de protección.","Paneles de distribución de baja tensión, automatismos y PLC, transformador de usuario, equipos de ensayo de protecciones, analizadores de red y material de seguridad descrito por la EEBE.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/electricitat"],["Laboratorio de Máquinas Eléctricas","AS1.4","Màquines Elèctriques I y II; Generació d’Energia Elèctrica","Prácticas de fundamentos, ensayo de máquinas eléctricas y accionamientos.","Bancadas de máquinas, alternadores, máquinas asíncronas y de corriente continua, analizadores de red, vatímetro, medidores de par y velocidad y variadores, entre otros equipos.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/electricitat"],["Laboratorio de Sistemas Electrónicos","A5.30","Sistemes Electrònics","Primer contacto práctico con componentes electrónicos, electrónica analógica y digital. La EEBE indica 10 puestos y una ocupación máxima de 16 estudiantes.","Fuentes de alimentación triples, generador de funciones, osciloscopio mixto y multímetro digital.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/electronica"],["Laboratorio de Química General","A4.6","Química","Experimentación química básica y uso de material e instrumentación de laboratorio para relacionar prácticas con los contenidos teóricos.","Agitadores magnéticos y térmicos, balanzas, cabina de flujo laminar, estufas, incubadora, neveras, pH-metros, placas calefactoras y microscopios ópticos.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/quimica"],["Laboratorio de Metalurgia y Propiedades Mecánicas","A6.4","Ciència i Tecnologia de Materials y otras asignaturas de materiales","Caracterización de propiedades mecánicas y microestructurales de materiales.","Máquinas de ensayo mecánico, péndulo Charpy, equipos de fatiga, durómetros, preparación de muestras, horno de alta temperatura, sierra de disco y pulidoras.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/materials"],["Laboratorio de Máquinas Térmicas","AS1.6","Mecànica de Fluids; Generació Termofluidodinàmica; Centrals Hidràuliques i Tèrmiques","Prácticas relacionadas con medidas de presión, caudal y temperatura y con sistemas térmicos.","Bombas, compresores, central térmica, bomba de calor, equipos de impacto de un chorro, intercambiador de flujo y multimanómetro de columna de agua.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/mecanica-fluids-termotecnia"],["Laboratorio de Mecánica de Fluidos","AS1.5","Generació Termofluidodinàmica; Centrals Hidràuliques i Tèrmiques; Enginyeria de Fluids","Prácticas de especialización en ingeniería de fluidos.","Ensayos de turbomáquinas hidráulicas, túnel de viento subsónico, banco de bombas, transitorios hidráulicos, turbinas Pelton y Francis y banco neumático.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/mecanica-fluids-termotecnia"],["Laboratorios de Control y Automatización","A5.4, A5.5, A5.6 y A5.7","Control Industrial i Automatització y asignaturas de especialidad","La EEBE identifica laboratorios de automatización y robótica industrial, informática industrial, control automático y control industrial. La ficha de directorio aporta sus ubicaciones.","La página general no publica en esta ficha un inventario detallado de material para cada sala. Consulta la guía de prácticas de la asignatura.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"]];
+
+const labData=[
+["Laboratorio de Control Industrial i Automatització","A5.7","Control Industrial i Automatització; Integració de Sistemes Automàtics","Laboratorio docente de control industrial y automatización.","La ficha general de la EEBE publica la ubicación, pero no un inventario detallado para esta sala.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"],
+["Laboratorio de Control Automático","A5.6","Regulació Automàtica; Tècniques de Control","Laboratorio dedicado a prácticas de control automático.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"],
+["Laboratorio de Informática Industrial","A5.5","Informàtica Industrial; Sistemes d’Informació i Comunicació Industrial","Espacio docente para prácticas de informática aplicada a entornos industriales.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"],
+["Laboratorio de Automatización y Robótica Industrial","A5.4","Robòtica Industrial i Visió per Computador; Control Industrial i Automatització","Laboratorio docente de automatización y robótica industrial.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"],
+["Laboratorio de Sistemas Electrónicos","A5.30","Sistemes Electrònics; Electrònica Analògica","Prácticas con componentes y sistemas electrónicos. La EEBE describe puestos e instrumentación de medida.","Fuentes de alimentación triples, generador de funciones, osciloscopio mixto y multímetro digital.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/electronica"],
+["Laboratorio de Electrónica 1","A5.43","Electrònica Digital; Tecnologia Electrònica; Instrumentació Electrònica","Laboratorio docente del área de electrónica.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/electronica"],
+["Laboratorio de Electrónica 2","A5.1","Electrònica Analògica; Electrònica de Potència; Equips Electrònics","Laboratorio docente del área de electrónica.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/electronica"],
+["Laboratorio de Sistemas Eléctricos","A4.31","Sistemes Elèctrics; Circuits i Senyals; Sistemes Elèctrics de Potència","Montaje, medida, análisis y simulación de circuitos y sistemas eléctricos. La EEBE indica 9 puestos y una ocupación máxima de 16 estudiantes.","Nueve puestos de trabajo. La ficha pública no detalla una lista cerrada de material personal.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/electricitat"],
+["Laboratorio de Instalaciones Eléctricas","AS1.3","Instal·lacions Elèctriques de Baixa i Alta Tensió I i II","Prácticas de instalaciones eléctricas y sistemas de protección.","Paneles de distribución de baja tensión, automatismos y PLC, transformador de usuario, equipos de ensayo de protecciones y analizadores de red.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/electricitat"],
+["Laboratorio de Máquinas Eléctricas","AS1.4","Màquines Elèctriques I i II; Accionaments Elèctrics; Generació d’Energia Elèctrica","Prácticas de ensayo de máquinas eléctricas y accionamientos.","Bancadas de máquinas, alternadores, máquinas asíncronas y de corriente continua, analizadores de red, vatímetro, medidores de par y velocidad y variadores.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/electricitat"],
+["Laboratorio de Fabricación","AS1.2","Fabricació; Tecnologia de Materials; Projectes d’Enginyeria","Espacio de prácticas de fabricación y procesos de transformación.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"],
+["Laboratorio de Sistemas Mecánicos y Automoción","AS1.2","Sistemes Mecànics; Dinàmica; Disseny de Màquines","Prácticas de sistemas mecánicos y tecnologías de automoción.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"],
+["Laboratorio de Mecánica Aplicada","A7.41","Dinàmica; Cinemàtica i Dinàmica de Màquines; Resistència de Materials","Laboratorio docente de mecánica aplicada.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"],
+["Laboratorio de Fabricación Flexible y Metrología","A7.8","Fabricació; Organització de la Producció; Tecnologia de Materials","Prácticas de fabricación flexible y metrología.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"],
+["Laboratorio de Energía","AS1.14","Recursos Energètics; Energies Renovables; Generació d’Energia Elèctrica; Tecnologia de Centrals","Laboratorio docente del ámbito de la energía.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"],
+["Laboratorio de Ingeniería Biomédica","A8.2","Biologia; Fisiologia; Biomecànica; Biomaterials; Enginyeria Clínica","Espacio docente del área de ingeniería biomédica.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"],
+["Laboratorio de Ingeniería Química","A4.4","Operacions Bàsiques I i II; Experimentació en Enginyeria Química I i II; Enginyeria de Processos Químics","Laboratorio docente de ingeniería química y experimentación de procesos.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/quimica"],
+["Laboratorio de Química General","A4.6","Química; Química en Dissolució Aquosa; Química Orgànica","Experimentación química básica y uso de instrumentación de laboratorio.","Agitadores magnéticos y térmicos, balanzas, cabina de flujo laminar, estufas, incubadora, neveras, pH-metros, placas calefactoras y microscopios ópticos.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/quimica"],
+["Laboratorio de Instrumentación Química","A4.7","Química Analítica; Experimentació Química; Fisicoquímica","Laboratorio docente de instrumentación y análisis químico.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/quimica"],
+["Laboratorio de Materiales Funcionales","A6.3","Ciència i Tecnologia de Materials; Materials Funcionals; Propietats Elèctriques i Magnètiques dels Materials","Caracterización y estudio de materiales funcionales.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/materials"],
+["Laboratorio de Metalurgia y Propiedades Mecánicas","A6.4","Materials Metàl·lics; Propietats Mecàniques dels Materials; Comportament Mecànic","Caracterización de propiedades mecánicas y microestructurales de materiales.","Máquinas de ensayo mecánico, péndulo Charpy, equipos de fatiga, durómetros, preparación de muestras, horno de alta temperatura, sierra de disco y pulidoras.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/materials"],
+["Laboratorio de Fabricación y Procesamiento de Materiales","A6.5","Tecnologia de Materials; Materials Ceràmics; Plàstics i Compòsits","Prácticas de fabricación y procesamiento de materiales.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/materials"],
+["Laboratorio de Polímeros y Biomateriales","A6.6","Fonaments de Polímers; Plàstics i Compòsits; Biomaterials","Estudio y caracterización de polímeros y biomateriales.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/materials"],
+["Laboratorio de Física 1","A4.33","Física I: Fonaments de Mecànica","Prácticas de mecánica experimental, adquisición y tratamiento de datos, equilibrio, momento de inercia, péndulos y ondas mecánicas.","Carriles de choques, equipos para medir momento de inercia, péndulos balísticos, tubos de sonido, péndulo simple, muelles y dinamómetros.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/fisica"],
+["Laboratorio de Física 2","A4.34","Física II: Fonaments d’Electromagnetisme","Prácticas de electromagnetismo, circuitos de corriente continua y alterna, inducción y medición de campos magnéticos.","Instrumentación de electromagnetismo y osciloscopio digital TEKTRONIX TBS1052B-EDU.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/fisica"],
+["Laboratorio de Cámara Oscura","A4.35","Física; prácticas de óptica y experimentación","Espacio docente identificado por la EEBE como laboratorio de cámara oscura.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/fisica"],
+["Laboratorio de Mecánica de Fluidos","AS1.5","Mecànica de Fluids; Enginyeria de Fluids; Transport i Distribució de Fluids Energètics","Prácticas de ingeniería de fluidos y ensayos hidráulicos.","Ensayos de turbomáquinas hidráulicas, túnel de viento subsónico, banco de bombas, transitorios hidráulicos, turbinas Pelton y Francis y banco neumático.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/mecanica-fluids-termotecnia"],
+["Laboratorio de Máquinas Térmicas","AS1.6","Termodinàmica; Generació Termofluídodinàmica; Centrals Hidràuliques i Tèrmiques","Prácticas de medidas de presión, caudal y temperatura y de sistemas térmicos.","Bombas, compresores, central térmica, bomba de calor, equipos de impacto de un chorro, intercambiador de flujo y multimanómetro de columna de agua.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/mecanica-fluids-termotecnia"],
+["Laboratorio de Termotecnia","A6.7","Termodinàmica i Transferència de Calor; Enginyeria Tèrmica; Tecnologia de Centrals","Laboratorio docente de termotecnia y transferencia de calor.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris-docents/mecanica-fluids-termotecnia"],
+["Laboratorio de Resistencia de Materiales","AS1.5","Resistència de Materials; Elasticitat; Comportament Mecànic","Prácticas de ensayos y comportamiento mecánico de materiales.","La ficha general de la EEBE indica la ubicación, pero no detalla el inventario de esta sala.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"],
+["Laboratorio de Estructuras","A7.1","Estructures i Construccions Industrials","Espacio docente del ámbito de estructuras y construcciones industriales.","Inventario específico no publicado en el directorio general.","https://eebe.upc.edu/ca/lescola/espais-i-equipaments/laboratoris"]
+];
+const labPrepInfo={
+ "A4.4":{
+  material:"Bata, guantes y gafas de protección obligatorios según las normas de seguridad de los laboratorios docentes del Departamento de Ingeniería Química.",
+  previous:"La ficha pública del laboratorio no concreta si cada asignatura exige informe previo. Comprueba la guía docente y el guion de tu grupo en ATENEA.",
+  links:[["Normas de seguridad","https://eq.upc.edu/es/laboratorios/laboratorios"]]
+ },
+ "A4.6":{
+  material:"Bata, guantes y gafas de protección obligatorios según las normas de seguridad de los laboratorios docentes del Departamento de Ingeniería Química.",
+  previous:"Química (820010): la guía docente 2026 establece tres prácticas. Debes entregar un informe previo antes de cada sesión y un informe final después de cada práctica.",
+  links:[["Guía docente de Química 820010","https://www.upc.edu/estudispdf/guia_docent.php?codi=820010&lang=ca"],["Normas de seguridad","https://eq.upc.edu/es/laboratorios/laboratorios"]]
+ },
+ "A4.7":{
+  material:"Bata, guantes y gafas de protección obligatorios según las normas de seguridad de los laboratorios docentes del Departamento de Ingeniería Química.",
+  previous:"La ficha pública del laboratorio no concreta si cada asignatura exige informe previo. Comprueba la guía docente y el guion de tu grupo en ATENEA.",
+  links:[["Normas de seguridad","https://eq.upc.edu/es/laboratorios/laboratorios"]]
+ },
+ "A6.4":{
+  material:"La guía docente pública de CTM (820011), actualizada en junio de 2026, no especifica material personal obligatorio. No presupongas que debes comprar o llevar herramientas.",
+  previous:"CTM incluye prácticas de laboratorio evaluables (15% de la nota). La guía docente pública no establece un informe previo obligatorio. Comprueba si el profesorado ha publicado un cuestionario, guion o entrega en ATENEA.",
+  links:[["Guía docente de CTM 820011","https://www.upc.edu/estudispdf/guia_docent.php?codi=820011&lang=ca"]]
+ }
+};
 function renderLabDirectory(){
  const q=(document.getElementById("labSearch").value||"").trim().toLowerCase();
  const found=labData.filter(x=>x.join(" ").toLowerCase().includes(q));
- document.getElementById("labDirectory").innerHTML=found.length?found.map(x=>'<article class="card"><span class="tag">'+x[1]+'</span><h3>'+x[0]+'</h3><p><strong>Asignaturas:</strong> '+x[2]+'</p><p style="margin-top:8px">'+x[3]+'</p><details style="margin-top:10px"><summary style="font-weight:750;color:var(--navy)">Equipamiento descrito por la EEBE</summary><p style="margin-top:8px">'+x[4]+'</p></details><a class="link" href="'+x[5]+'" target="_blank" rel="noopener">Ficha oficial del laboratorio ↗</a></article>').join(""):'<div class="empty">No se han encontrado laboratorios. Prueba otra búsqueda.</div>';
+ document.getElementById("labDirectory").innerHTML=found.length?found.map(x=>{
+  const info=labPrepInfo[x[1]]||{
+   material:"La documentación pública consultada no especifica material personal obligatorio para este laboratorio. Sigue el guion y las instrucciones del profesorado.",
+   previous:"La ficha pública del laboratorio no confirma si hay informe previo. Consulta la guía docente de la asignatura y las instrucciones de ATENEA.",
+   links:[]
+  };
+  const links=[...(info.links||[]),["Ficha del laboratorio",x[5]]];
+  return '<article class="card"><span class="tag">'+x[1]+'</span><h3>'+x[0]+'</h3><p><strong>Asignaturas:</strong> '+x[2]+'</p><div style="margin-top:12px;padding:12px;border-radius:12px;background:var(--surface-2)"><p><strong>Qué llevar:</strong> '+info.material+'</p><p style="margin-top:8px"><strong>Preparación e informes:</strong> '+info.previous+'</p></div><p style="margin-top:10px">'+links.map(a=>'<a class="link" style="margin-right:12px" href="'+a[1]+'" target="_blank" rel="noopener">'+a[0]+' ↗</a>').join("")+'</p></article>';
+ }).join(""):'<div class="empty">No se han encontrado laboratorios. Prueba otra búsqueda.</div>';
 }
 document.getElementById("labSearch").addEventListener("input",renderLabDirectory);
 renderLabDirectory();
@@ -198,12 +478,13 @@ function renderNotifications(){document.getElementById('notificationList').inner
 function renderHomeNotifications(){document.getElementById('homeNotifications').innerHTML=notificationItems.map((n,i)=>notificationCard(n,i)).join('')}
 function toggleRead(i){readNotifications=readNotifications.includes(i)?readNotifications.filter(x=>x!==i):[...readNotifications,i];try{localStorage.setItem('eebe-read-notifications',JSON.stringify(readNotifications))}catch(e){}renderNotifications();renderHomeNotifications()}
 document.getElementById('markAllRead').addEventListener('click',()=>{readNotifications=notificationItems.map((_,i)=>i);try{localStorage.setItem('eebe-read-notifications',JSON.stringify(readNotifications))}catch(e){}renderNotifications();renderHomeNotifications()});renderNotifications();renderHomeNotifications();
-function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const navToggle=document.getElementById('navToggle');const sideDrawer=document.getElementById('sideDrawer');const drawerBackdrop=document.getElementById('drawerBackdrop');const pageTitles={inicio:'Inicio',asignaturas:'Asignaturas',campus:'Campus',laboratorios:'Laboratorios',revisiones:'Revisión de exámenes',wifi:'Wi-Fi UPC','cuenta-upc':'Cuenta UPC',tramites:'Trámites',profesores:'Profesores',plataformas:'Plataformas',notificaciones:'Notificaciones',comunidad:'Comunidad',cuenta:'Mi cuenta',apuntes:'Mis apuntes',ajustes:'Ajustes'};function openDrawer(){sideDrawer.classList.add('open');drawerBackdrop.classList.add('open');sideDrawer.setAttribute('aria-hidden','false');navToggle.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}function closeNav(){sideDrawer.classList.remove('open');drawerBackdrop.classList.remove('open');sideDrawer.setAttribute('aria-hidden','true');navToggle.setAttribute('aria-expanded','false');document.body.style.overflow=''}navToggle.addEventListener('click',()=>sideDrawer.classList.contains('open')?closeNav():openDrawer());drawerBackdrop.addEventListener('click',closeNav);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});function showPage(id){const panel=document.getElementById(id);if(!panel)return;document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));panel.classList.add('active');document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const title=document.getElementById('currentPageTitle');if(title)title.textContent=pageTitles[id]||'EEBEinfo';closeNav();window.scrollTo(0,0)}
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function search(){const v=document.getElementById('q').value.trim();if(v)quick(v)}
-function quick(v){const found=data.filter(x=>x.join(' ').toLowerCase().includes(v.toLowerCase()));document.getElementById('queryLabel').textContent='Búsqueda: '+v;document.getElementById('results').innerHTML=found.length?found.map(x=>'<article class="card"><span class="tag">'+x[2]+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p><button class="link" onclick="showPage(\''+x[3]+'\')">Abrir sección</button></article>').join(''):'<div class="empty">No hay resultados. Prueba otra palabra.</div>';showPage('resultados')}
+function normalizeSearch(value){return String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()}
+function quick(v){const q=normalizeSearch(v);const entries=[...data.map(x=>({title:x[0],description:x[1],category:x[2],section:x[3]})),...campusPlaces.map(x=>({title:x.name,description:'Edificio '+x.building+' · '+x.floor+' · '+x.description,category:'Campus',section:'campus'})),...labData.map(x=>({title:x[0],description:x[1]+' · '+x[2]+' · '+x[3],category:'Laboratorio',section:'laboratorios'})),...electrical.map(x=>({title:x[1],description:x[0]+' · '+(x[3]||6)+' ECTS · Código '+x[2],category:'Asignatura',section:'asignaturas'})),...resources.map(x=>({title:x.title,description:x.subject+' · '+x.type+' · '+x.notes,category:'Recurso personal',section:'apuntes'}))];const found=entries.filter(x=>normalizeSearch([x.title,x.description,x.category].join(' ')).includes(q));document.getElementById('queryLabel').textContent='Búsqueda: '+v;document.getElementById('results').innerHTML=found.length?found.map(x=>'<article class="card"><span class="tag">'+esc(x.category)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.description)+'</p><button class="link" data-open-page="'+x.section+'">Abrir sección</button></article>').join(''):'<div class="empty">No hay resultados. Prueba otra palabra.</div>';showPage('resultados')}
+document.getElementById('results').addEventListener('click',e=>{const b=e.target.closest('[data-open-page]');if(b)showPage(b.dataset.openPage)});
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
-const themeToggle=document.getElementById('themeToggle');
 const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
 const themeDescription=document.getElementById('themeDescription');
 function isSystemDark(){try{if(window.AndroidTheme&&window.AndroidTheme.getSystemTheme)return window.AndroidTheme.getSystemTheme()==='dark'}catch(e){}return systemTheme.matches;}
@@ -212,9 +493,6 @@ try{themeMode=localStorage.getItem('eebe-theme-mode')||'system'}catch(e){}
 function applyTheme(){
   const activeTheme=themeMode==='system'?(isSystemDark()?'dark':'light'):themeMode;
   document.documentElement.dataset.theme=activeTheme;
-  const labels={system:'◐ Sistema',dark:'☀ Claro',light:'☾ Oscuro'};
-  themeToggle.textContent=labels[themeMode];
-  themeToggle.setAttribute('aria-label',themeMode==='system'?'Tema automático según el teléfono':themeMode==='dark'?'Tema oscuro. Cambiar tema':'Tema claro. Cambiar tema');
   if(themeDescription)themeDescription.textContent='Tema seleccionado: '+(themeMode==='system'?'Automático según el dispositivo':themeMode==='dark'?'Oscuro':'Claro');
   try{if(window.AndroidTheme&&window.AndroidTheme.setTheme)window.AndroidTheme.setTheme(activeTheme)}catch(e){}
 }
@@ -226,44 +504,485 @@ applyTheme();
 if(systemTheme.addEventListener)systemTheme.addEventListener('change',()=>{if(themeMode==='system')applyTheme()});
 else if(systemTheme.addListener)systemTheme.addListener(()=>{if(themeMode==='system')applyTheme()});
 function cycleTheme(){themeMode=themeMode==='system'?'light':themeMode==='light'?'dark':'system';saveThemeMode();}
-themeToggle.addEventListener('click',cycleTheme);
 document.getElementById('themeSettingsButton').addEventListener('click',cycleTheme);
-let posts=[];function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){document.getElementById('posts').innerHTML=posts.length?posts.map(p=>'<article class="card"><span class="tag">'+p.cat+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.body)+'</p></article>').join(''):'<div class="empty">Todavía no hay preguntas. Publica la primera.</div>'}
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();posts.unshift({title:document.getElementById('title').value,cat:document.getElementById('category').value,body:document.getElementById('body').value});e.target.reset();render()});render();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-// Acceso simulado local. Nunca autentica contra la UPC ni conserva la contraseña.
-const authGate=document.getElementById("authGate");
-const loginForm=document.getElementById("mockLoginForm");
-const userField=document.getElementById("mockUser");
-const passField=document.getElementById("mockPass");
-const accountName=document.getElementById("accountName");
-const accountPanelName=document.getElementById("accountPanelName");
-let demoUser="";
-try{demoUser=localStorage.getItem("eebe-demo-user")||""}catch(e){}
-function showAuthenticatedView(){
-  authGate.style.display="none";
-  accountName.textContent=demoUser?"Sesión: "+demoUser:"";
-  accountPanelName.textContent=demoUser||"Usuario de prueba";
+let resources=[];
+try{resources=JSON.parse(localStorage.getItem('eebe-personal-resources')||'[]');if(!Array.isArray(resources))resources=[]}catch(e){resources=[]}
+function saveResources(){try{localStorage.setItem('eebe-personal-resources',JSON.stringify(resources));if(typeof cloudSave==='function'&&firebaseUser)resources.forEach(x=>cloudSave('resources',x.id,x))}catch(e){alert('No hay espacio disponible para guardar más recursos.')}} 
+function renderResources(){
+ const q=normalizeSearch(document.getElementById('resourceSearch').value);
+ const found=resources.filter(r=>normalizeSearch([r.title,r.subject,r.type,r.notes].join(' ')).includes(q));
+ document.getElementById('resourceList').innerHTML=found.length?found.map(r=>{
+  const link=r.url?'<a class="link" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">Abrir recurso ↗</a>':'';
+  return '<article class="card"><span class="tag">'+esc(r.type)+'</span><h3>'+esc(r.title)+'</h3><p><strong>Asignatura:</strong> '+esc(r.subject)+'</p>'+(r.notes?'<p style="margin-top:8px;white-space:pre-wrap">'+esc(r.notes)+'</p>':'')+link+'<div><button class="filter" type="button" data-delete-resource="'+r.id+'" style="margin-top:10px">Eliminar</button></div></article>';
+ }).join(''):'<div class="empty">No hay recursos guardados con este filtro.</div>';
 }
-function logoutDemo(){
-  demoUser="";
-  try{localStorage.removeItem("eebe-demo-user")}catch(e){}
-  loginForm.reset();
-  authGate.style.display="grid";
-  showPage("inicio");
-}
-document.getElementById("logoutButton").addEventListener("click",logoutDemo);
-loginForm.addEventListener("submit",e=>{
-  e.preventDefault();
-  const username=userField.value.trim();
-  const password=passField.value;
-  if(!username||!password)return;
-  demoUser=username;
-  try{localStorage.setItem("eebe-demo-user",demoUser)}catch(e){}
-  passField.value="";
-  showAuthenticatedView();
+document.getElementById('resourceForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const title=document.getElementById('resourceTitle').value.trim();
+ const subject=document.getElementById('resourceSubject').value.trim();
+ const type=document.getElementById('resourceType').value;
+ const rawUrl=document.getElementById('resourceUrl').value.trim();
+ const notes=document.getElementById('resourceNotes').value.trim();
+ if(!title||!subject)return;
+ let url='';
+ if(rawUrl){try{const parsed=new URL(rawUrl);if(parsed.protocol!=='https:'&&parsed.protocol!=='http:')throw new Error();url=parsed.href}catch(e){alert('Introduce un enlace http o https válido.');return}}
+ resources.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,subject,type,url,notes});
+ resources=resources.slice(0,200);
+ saveResources();e.target.reset();renderResources();
 });
-if(demoUser)showAuthenticatedView();
-else authGate.style.display="grid";
+document.getElementById('resourceSearch').addEventListener('input',renderResources);
+document.getElementById('resourceList').addEventListener('click',e=>{
+ const b=e.target.closest('[data-delete-resource]');if(!b)return;
+ resources=resources.filter(r=>r.id!==b.dataset.deleteResource);saveResources();renderResources();
+});
+renderResources();
+
+let posts=[];try{posts=JSON.parse(localStorage.getItem('eebe-community-posts')||'[]');if(!Array.isArray(posts))posts=[]}catch(e){posts=[]}
+function savePosts(){try{localStorage.setItem('eebe-community-posts',JSON.stringify(posts));if(typeof cloudSave==='function'&&firebaseUser)posts.forEach(x=>{if(x.id)cloudSave('posts',x.id,x)})}catch(e){}}
+function render(){document.getElementById('posts').innerHTML=posts.length?posts.map((p,i)=>'<article class="card"><span class="tag">'+esc(p.cat)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.body)+'</p><button class="filter" type="button" data-delete-post="'+i+'" style="margin-top:10px">Eliminar publicación</button></article>').join(''):'<div class="empty">Todavía no hay preguntas guardadas. Publica la primera.</div>'}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const title=document.getElementById('title').value.trim();const body=document.getElementById('body').value.trim();const cat=document.getElementById('category').value;if(!title||!body)return;posts.unshift({id:'post-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,cat,body,createdAt:Date.now()});posts=posts.slice(0,100);savePosts();e.target.reset();render()});
+document.getElementById('posts').addEventListener('click',e=>{const button=e.target.closest('[data-delete-post]');if(!button)return;const index=Number(button.dataset.deletePost);if(Number.isInteger(index)&&index>=0&&index<posts.length){posts.splice(index,1);savePosts();render()}});render();
+
+window.EEBEFirebase={
+ pending:{},nextId:0,
+ call(method,...args){return new Promise((resolve,reject)=>{const id='fb'+(++this.nextId);this.pending[id]={resolve,reject};try{if(!window.AndroidFirebase||typeof window.AndroidFirebase[method]!=='function')throw new Error('Firebase no está disponible en esta versión de la app.');window.AndroidFirebase[method](...args,id)}catch(e){delete this.pending[id];reject(e)}})},
+ _resolve(id,ok,payload){const p=this.pending[id];if(!p)return;delete this.pending[id];let data={};try{data=JSON.parse(payload||'{}')}catch(e){}if(ok)p.resolve(data);else p.reject(new Error(data.message||'No se pudo completar la operación.'))}
+};
+let firebaseUser=null;
+const accountStatus=document.getElementById('accountStatus');
+const authForms=document.getElementById('authForms');
+const signedInPanel=document.getElementById('signedInPanel');
+function accountMessage(message,isError){accountStatus.innerHTML='<strong style="color:'+(isError?'#d65b5b':'var(--navy)')+'">'+esc(message)+'</strong>'}
+function updateAccountUI(){
+ const drawerEmail=document.getElementById('drawerUserEmail');
+ if(firebaseUser){const email=firebaseUser.email||firebaseUser.uid;accountMessage('Sesión iniciada',false);authForms.hidden=true;signedInPanel.hidden=false;document.getElementById('signedInEmail').textContent=email;drawerEmail.textContent=email;drawerEmail.hidden=false}
+ else{accountMessage('No has iniciado sesión. Tus datos actuales siguen guardados localmente.',false);authForms.hidden=false;signedInPanel.hidden=true;drawerEmail.textContent='';drawerEmail.hidden=true}
+}
+function cloudSave(collection,id,data){if(!firebaseUser)return Promise.resolve();return EEBEFirebase.call('saveDocument',collection,String(id),JSON.stringify(data)).catch(e=>console.warn('No se pudo sincronizar '+collection,e.message))}
+async function cloudLoad(collection){const result=await EEBEFirebase.call('loadDocuments',collection);return (result.documents||[]).map(x=>({...x.data,id:x.id}))}
+async function syncLocalData(){
+ if(!firebaseUser)return;
+ try{
+  const [remoteResources,remotePosts,remoteFavorites]=await Promise.all([cloudLoad('resources'),cloudLoad('posts'),cloudLoad('favorites')]);
+  const merge=(local,remote)=>{const map=new Map();[...remote,...local].forEach(x=>map.set(String(x.id),x));return Array.from(map.values())};
+  resources=merge(resources,remoteResources);saveResources();renderResources();
+  posts=merge(posts.map((p,i)=>({...p,id:p.id||('post-'+p.createdAt+'-'+i)})),remotePosts);savePosts();render();
+  const favCodes=new Set([...savedSubjects,...remoteFavorites.map(x=>x.code||x.id)]);savedSubjects=Array.from(favCodes);
+  try{localStorage.setItem('eebe-saved-subjects',JSON.stringify(savedSubjects))}catch(e){}
+  resources.forEach(x=>cloudSave('resources',x.id,x));
+  posts.forEach(x=>cloudSave('posts',x.id,x));
+  savedSubjects.forEach(code=>cloudSave('favorites',code,{code}));
+  renderSubjects();
+  accountMessage('Sesión iniciada. Tus datos se han sincronizado.',false);
+ }catch(e){accountMessage('Sesión iniciada, pero no se pudo completar la sincronización: '+e.message,true)}
+}
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const email=document.getElementById('loginEmail').value.trim();const password=document.getElementById('loginPassword').value;
+ accountMessage('Iniciando sesión...',false);
+ try{const result=await EEBEFirebase.call('signIn',email,password);firebaseUser=result.user;updateAccountUI();await syncLocalData();e.target.reset()}
+ catch(err){accountMessage(err.message,true)}
+});
+document.getElementById('registerForm').addEventListener('submit',async e=>{
+ e.preventDefault();const email=document.getElementById('registerEmail').value.trim();const password=document.getElementById('registerPassword').value;const confirm=document.getElementById('registerPasswordConfirm').value;
+ if(password!==confirm){accountMessage('Las contraseñas no coinciden.',true);return}
+ accountMessage('Creando cuenta...',false);
+ try{const result=await EEBEFirebase.call('signUp',email,password);firebaseUser=result.user;updateAccountUI();await syncLocalData();e.target.reset()}
+ catch(err){accountMessage(err.message,true)}
+});
+document.getElementById('resetPasswordButton').addEventListener('click',async()=>{
+ const email=document.getElementById('loginEmail').value.trim();if(!email){accountMessage('Escribe primero tu correo electrónico.',true);return}
+ try{await EEBEFirebase.call('sendPasswordReset',email);accountMessage('Hemos enviado un correo para restablecer tu contraseña.',false)}
+ catch(err){accountMessage(err.message,true)}
+});
+document.getElementById('signOutButton').addEventListener('click',async()=>{
+ try{await EEBEFirebase.call('signOut');firebaseUser=null;updateAccountUI()}
+ catch(err){accountMessage(err.message,true)}
+});
+EEBEFirebase.call('getAuthState').then(async result=>{firebaseUser=result.authenticated?result.user:null;updateAccountUI();if(firebaseUser)await syncLocalData()}).catch(()=>accountMessage('No se pudo comprobar la sesión. Comprueba tu conexión.',true));
+
+const languageSelect=document.getElementById('languageSelect');
+const languagePhrases={
+ca:{
+"Guía del estudiante":"Guia de l'estudiant","Apartados":"Apartats","Cerrar apartados":"Tanca els apartats","Inicio":"Inici","Asignaturas":"Assignatures","Campus":"Campus","Laboratorios":"Laboratoris","Revisión de exámenes":"Revisió d'exàmens","Revisión de exámenes y calificaciones":"Revisió d'exàmens i qualificacions","Wi-Fi UPC":"Wi-Fi UPC","Cuenta UPC":"Compte UPC","Trámites":"Tràmits","Profesores":"Professorat","Plataformas":"Plataformes","Notificaciones":"Notificacions","Comunidad":"Comunitat","Mis apuntes":"Els meus apunts","Ajustes":"Configuració","Buscar":"Cerca","Ver todas":"Veure-les totes","Matrícula":"Matrícula","Horarios":"Horaris","Explora por sección":"Explora per secció","Preguntas frecuentes":"Preguntes freqüents","Tu guía del campus, en un mismo lugar":"La guia del campus, en un sol lloc","Matrícula, asignaturas, laboratorios, trámites, plataformas y espacios del campus explicados sin rodeos.":"Matrícula, assignatures, laboratoris, tràmits, plataformes i espais del campus explicats clarament.","Asignaturas y planes de estudio":"Assignatures i plans d'estudis","Escoge tu titulación para ver las asignaturas de su plan de estudios oficial.":"Tria la titulació per veure les assignatures del seu pla d'estudis oficial.","Mi carrera":"La meva titulació","Pla oficial EEBE":"Pla oficial de l'EEBE","Las asignaturas y su distribución por cuadrimestre siguen el plan publicado por la EEBE. Consulta el enlace oficial para ver el detalle actualizado.":"Les assignatures i la seva distribució per quadrimestre segueixen el pla publicat per l'EEBE. Consulta l'enllaç oficial per veure'n els detalls actualitzats.","Mapa interactivo del Campus Diagonal-Besòs":"Mapa interactiu del Campus Diagonal-Besòs","Selecciona un edificio para consultar los servicios y espacios que la EEBE identifica en sus guías oficiales. El plano general procede de la web oficial del centro.":"Selecciona un edifici per consultar els serveis i espais que l'EEBE identifica a les seves guies oficials. El plànol general prové del web oficial del centre.","El plano oficial no está disponible sin conexión. Puedes seguir usando el buscador local de edificios y espacios.":"El plànol oficial no està disponible sense connexió. Pots continuar utilitzant el cercador local d'edificis i espais.","Plano general oficial. Necesita conexión para cargar la imagen. El buscador de edificios y espacios funciona con los datos incluidos en la app.":"Plànol general oficial. Cal connexió per carregar la imatge. El cercador d'edificis i espais funciona amb les dades incloses a l'aplicació.","Guía de acogida y servicios del campus ↗":"Guia d'acollida i serveis del campus ↗","Explora los edificios":"Explora els edificis","Docencia y servicios":"Docència i serveis","Investigación":"Recerca","Residencia universitaria":"Residència universitària","Buscar un espacio":"Cerca un espai","Edificio de docencia y servicios":"Edifici de docència i serveis","Alberga aulas, laboratorios docentes, salas de estudio y los principales servicios para el estudiantado.":"Acull aules, laboratoris docents, sales d'estudi i els principals serveis per a l'estudiantat.","El plano sirve para orientarte entre edificios. La EEBE no publica aquí un plano interior completo de cada planta, por lo que las ubicaciones interiores se muestran únicamente cuando aparecen en documentación oficial.":"El plànol serveix per orientar-te entre edificis. L'EEBE no hi publica un plànol interior complet de cada planta, per això les ubicacions interiors només es mostren quan consten en documentació oficial.","Servicios y espacios del campus":"Serveis i espais del campus","Conexión a Wi-Fi UPC (eduroam)":"Connexió a la Wi-Fi UPC (eduroam)","Instrucciones oficiales UPC":"Instruccions oficials de la UPC","La red eduroam permite conectarte en los espacios UPC. Configura el perfil siguiendo el procedimiento oficial correspondiente a tu dispositivo.":"La xarxa eduroam et permet connectar-te als espais UPC. Configura el perfil seguint el procediment oficial corresponent al teu dispositiu.","Android 11 o superior":"Android 11 o superior","iPhone y iPad":"iPhone i iPad","Windows, macOS y Linux":"Windows, macOS i Linux","Si la conexión falla":"Si la connexió falla","Importante sobre tus credenciales":"Important sobre les teves credencials","Crear y activar tu cuenta UPC":"Crear i activar el teu compte UPC","Información oficial UPC":"Informació oficial de la UPC","La cuenta UPC permite acceder a e-Secretaria, Atenea, correo institucional y otros servicios de la universidad.":"El compte UPC permet accedir a e-Secretaria, Atenea, al correu institucional i a altres serveis de la universitat.","Seguridad de la cuenta":"Seguretat del compte","Laboratorios docentes":"Laboratoris docents","Información oficial EEBE":"Informació oficial de l'EEBE","Resumen práctico de material personal y trabajo previo. Solo se marcan como obligatorios los requisitos confirmados en normas de seguridad o guías docentes oficiales. Revisa también las instrucciones de cada sesión en ATENEA.":"Resum pràctic del material personal i la preparació prèvia. Només s'indiquen com a obligatoris els requisits confirmats a les normes de seguretat o a les guies docents oficials. Revisa també les instruccions de cada sessió a ATENEA.","Antes de ir al laboratorio":"Abans d'anar al laboratori","Buscar por asignatura o laboratorio":"Cerca per assignatura o laboratori","Consultar el directorio oficial completo de laboratorios ↗":"Consulta el directori oficial complet de laboratoris ↗","Normativa EEBE 2026":"Normativa EEBE 2026","Trámites y matrícula":"Tràmits i matrícula","Consulta siempre los plazos, formularios y requisitos vigentes en los canales oficiales de la UPC.":"Consulta sempre els terminis, formularis i requisits vigents als canals oficials de la UPC.","Antes de hacer una gestión":"Abans de fer una gestió","Identificación digital":"Identificació digital","Documentación":"Documentació","Plazos":"Terminis","Profesores y tutorías":"Professorat i tutories","Directorio del profesorado UPC":"Directori del professorat UPC","Plataformas digitales":"Plataformes digitals","Para qué sirve cada plataforma":"Per a què serveix cada plataforma","Marcar todas como leídas":"Marca-les totes com a llegides","Accesos rápidos a páginas oficiales. Esta lista es estática y no recibe avisos en tiempo real.":"Accessos ràpids a pàgines oficials. Aquesta llista és estàtica i no rep avisos en temps real.","Mis apuntes y recursos":"Els meus apunts i recursos","Almacenamiento local":"Emmagatzematge local","Añadir un recurso":"Afegeix un recurs","Apuntes":"Apunts","Ejercicios":"Exercicis","Material de prácticas":"Material de pràctiques","Exámenes de otros cursos":"Exàmens d'altres cursos","Enlace útil":"Enllaç útil","Otros":"Altres","Guardar en este dispositivo":"Desa en aquest dispositiu","Biblioteca personal":"Biblioteca personal","Comunidad de estudiantes":"Comunitat d'estudiants","Publica una pregunta":"Publica una pregunta","Guardar pregunta":"Desa la pregunta","Preguntas guardadas":"Preguntes desades","Preferencias locales":"Preferències locals","Apariencia":"Aparença","Idioma":"Idioma","Elige el idioma de la interfaz. La preferencia se guarda en este dispositivo.":"Tria l'idioma de la interfície. La preferència es desa en aquest dispositiu.","Idioma de la aplicación":"Idioma de l'aplicació","Castellano":"Castellà","Tema actual: automático":"Tema actual: automàtic","Cambiar tema":"Canvia el tema","Datos guardados":"Dades desades","Resultados de búsqueda":"Resultats de la cerca","No es un canal oficial de la UPC. Verifica los trámites en los canales oficiales del centro.":"No és un canal oficial de la UPC. Verifica els tràmits als canals oficials del centre.","Guia docent ↗":"Guia docent ↗","Pla d’estudis oficial ↗":"Pla d'estudis oficial ↗","Obligatòria":"Obligatòria","Optativa":"Optativa","Optativa específica recomanada":"Optativa específica recomanada","Pràctiques curriculars":"Pràctiques curriculars","Projecte":"Projecte","No hay asignaturas en este filtro. Guarda alguna como favorita para verla aquí.":"No hi ha assignatures en aquest filtre. Desa'n alguna com a preferida per veure-la aquí.","Favoritas":"Preferides","Quitar de favoritas":"Treu de preferides","Guardar asignatura":"Desa l'assignatura","Buscar por asignatura o título":"Cerca per assignatura o títol","Título del recurso":"Títol del recurs","Asignatura":"Assignatura","Título de la pregunta (máx. 90 caracteres)":"Títol de la pregunta (màx. 90 caràcters)","Explica tu duda (máx. 1200 caracteres)":"Explica el teu dubte (màx. 1200 caràcters)","Eliminar":"Elimina","Eliminar publicación":"Elimina la publicació","Abrir recurso ↗":"Obre el recurs ↗","Acceder directamente ↗":"Accedeix-hi directament ↗","Consultar trámite oficial ↗":"Consulta el tràmit oficial ↗","Nueva":"Nova","Leída":"Llegida","Marcar como nueva":"Marca com a nova","Marcar como leída":"Marca com a llegida","Ver sección →":"Veure la secció →","Guía de matrícula y activación UPC ↗":"Guia de matrícula i activació UPC ↗","Activar cuenta o recuperar contraseña ↗":"Activa el compte o recupera la contrasenya ↗","Guía oficial de eduroam ↗":"Guia oficial d'eduroam ↗","Guía oficial para iOS ↗":"Guia oficial per a iOS ↗","Guía oficial para ordenadores ↗":"Guia oficial per a ordinadors ↗","Configuración manual Android ↗":"Configuració manual d'Android ↗","Problemas de conexión ↗":"Problemes de connexió ↗","Leer reglamento oficial ↗":"Llegeix el reglament oficial ↗","Consultar derechos UPC ↗":"Consulta els drets a la UPC ↗","Procedimiento EEBE ↗":"Procediment de l'EEBE ↗","Obrir directori UPC ↗":"Obre el directori UPC ↗","Veure coordinadors i correus ↗":"Consulta coordinadors i correus ↗","Contactes de suport docent ↗":"Contactes de suport a la docència ↗","Veure estructura del centre ↗":"Consulta l'estructura del centre ↗"
+},
+en:{
+"Guía del estudiante":"Student guide","Apartados":"Sections","Cerrar apartados":"Close sections","Inicio":"Home","Asignaturas":"Courses","Campus":"Campus","Laboratorios":"Laboratories","Revisión de exámenes":"Exam reviews","Revisión de exámenes y calificaciones":"Exam and grade reviews","Wi-Fi UPC":"UPC Wi-Fi","Cuenta UPC":"UPC account","Trámites":"Procedures","Profesores":"Teaching staff","Plataformas":"Platforms","Notificaciones":"Notifications","Comunidad":"Community","Mis apuntes":"My notes","Ajustes":"Settings","Buscar":"Search","Ver todas":"View all","Matrícula":"Enrolment","Horarios":"Timetables","Explora por sección":"Explore by section","Preguntas frecuentes":"Frequently asked questions","Tu guía del campus, en un mismo lugar":"Your campus guide, all in one place","Matrícula, asignaturas, laboratorios, trámites, plataformas y espacios del campus explicados sin rodeos.":"Clear information about enrolment, courses, laboratories, procedures, platforms and campus spaces.","Asignaturas y planes de estudio":"Courses and study plans","Escoge tu titulación para ver las asignaturas de su plan de estudios oficial.":"Choose your degree to view the courses in its official study plan.","Mi carrera":"My degree","Pla oficial EEBE":"Official EEBE plan","Las asignaturas y su distribución por cuadrimestre siguen el plan publicado por la EEBE. Consulta el enlace oficial para ver el detalle actualizado.":"Courses and semester distribution follow the plan published by EEBE. Use the official link for the latest details.","Mapa interactivo del Campus Diagonal-Besòs":"Interactive map of Campus Diagonal-Besòs","Selecciona un edificio para consultar los servicios y espacios que la EEBE identifica en sus guías oficiales. El plano general procede de la web oficial del centro.":"Select a building to view the services and spaces listed in EEBE's official guides. The general map comes from the school's official website.","El plano oficial no está disponible sin conexión. Puedes seguir usando el buscador local de edificios y espacios.":"The official map is unavailable offline. You can still use the local building and space directory.","Plano general oficial. Necesita conexión para cargar la imagen. El buscador de edificios y espacios funciona con los datos incluidos en la app.":"Official general map. An internet connection is required to load the image. The building and space search uses data stored in the app.","Guía de acogida y servicios del campus ↗":"Campus welcome and services guide ↗","Explora los edificios":"Explore the buildings","Docencia y servicios":"Teaching and services","Investigación":"Research","Residencia universitaria":"Student residence","Buscar un espacio":"Search for a space","Edificio de docencia y servicios":"Teaching and services building","Alberga aulas, laboratorios docentes, salas de estudio y los principales servicios para el estudiantado.":"It houses classrooms, teaching laboratories, study rooms and the main student services.","El plano sirve para orientarte entre edificios. La EEBE no publica aquí un plano interior completo de cada planta, por lo que las ubicaciones interiores se muestran únicamente cuando aparecen en documentación oficial.":"The map helps you find your way between buildings. EEBE does not provide complete floor plans here, so interior locations are shown only when confirmed by official documentation.","Servicios y espacios del campus":"Campus services and spaces","Conexión a Wi-Fi UPC (eduroam)":"Connect to UPC Wi-Fi (eduroam)","Instrucciones oficiales UPC":"Official UPC instructions","La red eduroam permite conectarte en los espacios UPC. Configura el perfil siguiendo el procedimiento oficial correspondiente a tu dispositivo.":"The eduroam network provides connectivity across UPC spaces. Set up the profile using the official procedure for your device.","Android 11 o superior":"Android 11 or later","iPhone y iPad":"iPhone and iPad","Windows, macOS y Linux":"Windows, macOS and Linux","Si la conexión falla":"If the connection fails","Importante sobre tus credenciales":"Important about your credentials","Crear y activar tu cuenta UPC":"Create and activate your UPC account","Información oficial UPC":"Official UPC information","La cuenta UPC permite acceder a e-Secretaria, Atenea, correo institucional y otros servicios de la universidad.":"Your UPC account provides access to e-Secretaria, Atenea, institutional email and other university services.","Seguridad de la cuenta":"Account security","Laboratorios docentes":"Teaching laboratories","Información oficial EEBE":"Official EEBE information","Resumen práctico de material personal y trabajo previo. Solo se marcan como obligatorios los requisitos confirmados en normas de seguridad o guías docentes oficiales. Revisa también las instrucciones de cada sesión en ATENEA.":"A practical summary of personal equipment and preparation. Only requirements confirmed by official safety rules or course guides are marked as mandatory. Also check the instructions for each session in ATENEA.","Antes de ir al laboratorio":"Before going to the laboratory","Buscar por asignatura o laboratorio":"Search by course or laboratory","Consultar el directorio oficial completo de laboratorios ↗":"View the full official laboratory directory ↗","Normativa EEBE 2026":"EEBE regulations 2026","Trámites y matrícula":"Procedures and enrolment","Consulta siempre los plazos, formularios y requisitos vigentes en los canales oficiales de la UPC.":"Always check current deadlines, forms and requirements through official UPC channels.","Antes de hacer una gestión":"Before starting a procedure","Identificación digital":"Digital identity","Documentación":"Documents","Plazos":"Deadlines","Profesores y tutorías":"Teaching staff and office hours","Directorio del profesorado UPC":"UPC staff directory","Plataformas digitales":"Digital platforms","Para qué sirve cada plataforma":"What each platform is for","Marcar todas como leídas":"Mark all as read","Accesos rápidos a páginas oficiales. Esta lista es estática y no recibe avisos en tiempo real.":"Quick links to official pages. This list is static and does not receive real-time alerts.","Mis apuntes y recursos":"My notes and resources","Almacenamiento local":"Local storage","Añadir un recurso":"Add a resource","Apuntes":"Notes","Ejercicios":"Exercises","Material de prácticas":"Lab materials","Exámenes de otros cursos":"Past exams","Enlace útil":"Useful link","Otros":"Other","Guardar en este dispositivo":"Save on this device","Biblioteca personal":"Personal library","Comunidad de estudiantes":"Student community","Publica una pregunta":"Post a question","Guardar pregunta":"Save question","Preguntas guardadas":"Saved questions","Preferencias locales":"Local preferences","Apariencia":"Appearance","Idioma":"Language","Elige el idioma de la interfaz. La preferencia se guarda en este dispositivo.":"Choose the interface language. Your preference is saved on this device.","Idioma de la aplicación":"App language","Castellano":"Spanish","Cambiar tema":"Change theme","Datos guardados":"Saved data","Resultados de búsqueda":"Search results","No es un canal oficial de la UPC. Verifica los trámites en los canales oficiales del centro.":"This is not an official UPC channel. Verify procedures through the school's official channels.","Guia docent ↗":"Course guide ↗","Pla d’estudis oficial ↗":"Official study plan ↗","Obligatòria":"Compulsory","Optativa":"Elective","Optativa específica recomanada":"Recommended degree elective","Pràctiques curriculars":"Curricular internship","Projecte":"Project","No hay asignaturas en este filtro. Guarda alguna como favorita para verla aquí.":"There are no courses in this filter. Save a course as a favourite to see it here.","Favoritas":"Favourites","Quitar de favoritas":"Remove from favourites","Guardar asignatura":"Save course","Buscar por asignatura o título":"Search by course or title","Título del recurso":"Resource title","Asignatura":"Course","Título de la pregunta (máx. 90 caracteres)":"Question title (max. 90 characters)","Explica tu duda (máx. 1200 caracteres)":"Describe your question (max. 1,200 characters)","Eliminar":"Delete","Eliminar publicación":"Delete post","Abrir recurso ↗":"Open resource ↗","Acceder directamente ↗":"Open directly ↗","Consultar trámite oficial ↗":"View official procedure ↗","Nueva":"New","Leída":"Read","Marcar como nueva":"Mark as new","Marcar como leída":"Mark as read","Ver sección →":"View section →","Guía de matrícula y activación UPC ↗":"UPC enrolment and account activation guide ↗","Activar cuenta o recuperar contraseña ↗":"Activate account or recover password ↗","Guía oficial de eduroam ↗":"Official eduroam guide ↗","Guía oficial para iOS ↗":"Official iOS guide ↗","Guía oficial para ordenadores ↗":"Official computer guide ↗","Configuración manual Android ↗":"Manual Android setup ↗","Problemas de conexión ↗":"Connection issues ↗","Leer reglamento oficial ↗":"Read official regulations ↗","Consultar derechos UPC ↗":"View UPC student rights ↗","Procedimiento EEBE ↗":"EEBE procedure ↗","Obrir directori UPC ↗":"Open UPC directory ↗","Veure coordinadors i correus ↗":"View degree coordinators and email ↗","Contactes de suport docent ↗":"Teaching support contacts ↗","Veure estructura del centre ↗":"View school structure ↗"
+}};
+const appLanguageKey='eebe-language';
+let appLanguage='es';
+try{appLanguage=localStorage.getItem(appLanguageKey)||'es'}catch(e){}
+if(!['es','ca','en'].includes(appLanguage))appLanguage='es';
+const originalTextNodes=new WeakMap();
+const originalAttributes=new WeakMap();
+const additionalTranslations=[
+["Materias, evaluación y recursos académicos.","Matèries, avaluació i recursos acadèmics.","Subjects, assessment and academic resources."],
+["Aulas, laboratorios, biblioteca y servicios.","Aules, laboratoris, biblioteca i serveis.","Classrooms, laboratories, library and services."],
+["Ubicación, asignaturas relacionadas y equipamiento oficial.","Ubicació, assignatures relacionades i equipament oficial.","Locations, related courses and official equipment."],
+["Cómo solicitar una revisión de calificación en la EEBE.","Com sol·licitar una revisió de qualificació a l'EEBE.","How to request a grade review at EEBE."],
+["Conecta tus dispositivos a eduroam con las instrucciones oficiales.","Connecta els teus dispositius a eduroam amb les instruccions oficials.","Connect your devices to eduroam using the official instructions."],
+["Activa y gestiona tus credenciales institucionales.","Activa i gestiona les teves credencials institucionals.","Activate and manage your institutional credentials."],
+["Matrícula, becas, certificados y gestiones.","Matrícula, beques, certificats i gestions.","Enrolment, scholarships, certificates and procedures."],
+["Departamentos, tutorías y contacto.","Departaments, tutories i contacte.","Departments, office hours and contact details."],
+["Atenea, e-Secretaria, Prisma y otras herramientas.","Atenea, e-Secretaria, Prisma i altres eines.","Atenea, e-Secretaria, Prisma and other tools."],
+["Avisos académicos y novedades oficiales.","Avisos acadèmics i novetats oficials.","Academic notices and official updates."],
+["Pregunta a estudiantes y comparte experiencias.","Pregunta a altres estudiants i comparteix experiències.","Ask students and share experiences."],
+["Conexión Wi-Fi UPC mediante eduroam.","Connexió Wi-Fi UPC mitjançant eduroam.","UPC Wi-Fi connection through eduroam."],
+["Activación y recuperación de credenciales institucionales.","Activació i recuperació de credencials institucionals.","Activation and recovery of institutional credentials."],
+["Prepara la matrícula y revisa plazos y documentación.","Prepara la matrícula i revisa els terminis i la documentació.","Prepare for enrolment and check deadlines and documents."],
+["Consulta convocatorias, requisitos y plazos oficiales.","Consulta convocatòries, requisits i terminis oficials.","Check official calls, requirements and deadlines."],
+["Información sobre solicitudes y documentación.","Informació sobre sol·licituds i documentació.","Information about applications and documentation."],
+["Entorno virtual para asignaturas, materiales y actividades.","Entorn virtual per a assignatures, materials i activitats.","Virtual environment for courses, materials and activities."],
+["Gestiones y datos del expediente académico.","Gestions i dades de l'expedient acadèmic.","Academic records and student administration."],
+["Préstamo de libros y portátiles, salas de trabajo en grupo, puestos individuales, ordenadores y recursos para el estudio y la investigación.","Préstec de llibres i portàtils, sales de treball en grup, punts individuals, ordinadors i recursos per a l'estudi i la recerca.","Book and laptop loans, group study rooms, individual desks, computers and study and research resources."],
+["El edificio A reúne laboratorios docentes y talleres. El acceso y las normas dependen de cada práctica y de las indicaciones del profesorado.","L'edifici A agrupa laboratoris docents i tallers. L'accés i les normes depenen de cada pràctica i de les indicacions del professorat.","Building A houses teaching laboratories and workshops. Access and rules depend on each practical session and teaching staff instructions."],
+["Revisa las guías docentes y criterios de evaluación.","Revisa les guies docents i els criteris d'avaluació.","Review course guides and assessment criteria."],
+["Consulta la coordinación de tu titulación y los canales de contacto del profesorado.","Consulta la coordinació de la teva titulació i els canals de contacte del professorat.","Check your degree coordinator and teaching staff contact channels."],
+["Hay nueve aulas informáticas: una en el sótano y ocho en la tercera planta del edificio A. Se usan para trabajos y prácticas universitarias.","Hi ha nou aules d'informàtica: una al soterrani i vuit a la tercera planta de l'edifici A. S'utilitzen per a treballs i pràctiques universitàries.","There are nine computer rooms: one in the basement and eight on the third floor of building A. They are used for university coursework and practical sessions."],
+["Gestió Acadèmica atiende trámites de expediente, matrícula, certificados, reconocimiento de créditos y títulos. Está en la planta 0 del edificio A.","Gestió Acadèmica atén tràmits d'expedient, matrícula, certificats, reconeixement de crèdits i títols. És a la planta 0 de l'edifici A.","Academic Services handles records, enrolment, certificates, credit recognition and degrees. It is on floor 0 of building A."],
+["¿Cómo funciona la matrícula?","Com funciona la matrícula?","How does enrolment work?"],
+["Consulta las instrucciones vigentes de la EEBE y revisa plazos, grupos y documentación.","Consulta les instruccions vigents de l'EEBE i revisa els terminis, grups i documentació.","Check EEBE's current instructions, deadlines, groups and required documents."],
+["¿Qué es Atenea?","Què és Atenea?","What is Atenea?"],
+["Atenea es el campus virtual de la UPC. Accede con tus credenciales universitarias.","Atenea és el campus virtual de la UPC. Accedeix-hi amb les teves credencials universitàries.","Atenea is UPC's virtual campus. Sign in with your university credentials."],
+["¿Dónde consulto mis notas?","On puc consultar les meves notes?","Where do I check my grades?"],
+["Revisa los canales académicos oficiales de la UPC.","Revisa els canals acadèmics oficials de la UPC.","Check UPC's official academic channels."],
+["Laboratorio docente de control industrial y automatización.","Laboratori docent de control industrial i automatització.","Teaching laboratory for industrial control and automation."],
+["Laboratorio dedicado a prácticas de control automático.","Laboratori dedicat a pràctiques de control automàtic.","Laboratory for automatic control practicals."],
+["Espacio docente para prácticas de informática aplicada a entornos industriales.","Espai docent per a pràctiques d'informàtica aplicada a entorns industrials.","Teaching space for computing practicals in industrial environments."],
+["Laboratorio docente de automatización y robótica industrial.","Laboratori docent d'automatització i robòtica industrial.","Teaching laboratory for industrial automation and robotics."],
+["Prácticas con componentes y sistemas electrónicos. La EEBE describe puestos e instrumentación de medida.","Pràctiques amb components i sistemes electrònics. L'EEBE descriu llocs de treball i instrumentació de mesura.","Practical work with electronic components and systems. EEBE lists workstations and measuring instruments."],
+["Laboratorio docente del área de electrónica.","Laboratori docent de l'àrea d'electrònica.","Teaching laboratory in the electronics area."],
+["Inventario específico no publicado en el directorio general.","L'inventari específic no està publicat al directori general.","A specific inventory is not published in the general directory."],
+["Matriculación","Matriculació","Enrolment"],
+["Consulta el calendario de matrícula, requisitos, potencial de matrícula, grupos y documentación para cada curso.","Consulta el calendari de matrícula, requisits, potencial de matrícula, grups i documentació de cada curs.","Check the enrolment calendar, requirements, enrolment capacity, groups and documents for each academic year."],
+["Becas y ayudas","Beques i ajuts","Scholarships and grants"],
+["La EEBE y la UPC publican ayudas al estudio, becas de aprendizaje, apoyo residencial y ayudas de iniciación a la investigación. Cada convocatoria fija sus requisitos y plazos.","L'EEBE i la UPC publiquen ajuts a l'estudi, beques d'aprenentatge, suport residencial i ajuts d'iniciació a la recerca. Cada convocatòria fixa els seus requisits i terminis.","EEBE and UPC publish study grants, learning scholarships, residential support and research starter grants. Each call sets its own requirements and deadlines."],
+["Ayudas de iniciación a la investigación","Ajuts d'iniciació a la recerca","Research starter grants"],
+["La EEBE convoca ayudas para participar en grupos de investigación y realizar TFG/TFM. Consulta la convocatoria vigente antes de solicitarla.","L'EEBE convoca ajuts per participar en grups de recerca i fer TFG/TFM. Consulta la convocatòria vigent abans de sol·licitar-los.","EEBE offers grants to join research groups and complete final degree or master's projects. Check the current call before applying."],
+["Certificados académicos","Certificats acadèmics","Academic certificates"],
+["El certificado académico personal se solicita desde e-Secretaria, en Certificats > Sol·licita certificat > Acadèmics. Debes indicar idioma y tipo de pago.","El certificat acadèmic personal se sol·licita des d'e-Secretaria, a Certificats > Sol·licita certificat > Acadèmics. Cal indicar l'idioma i el tipus de pagament.","Request a personal academic certificate through e-Secretaria under Certificates > Request certificate > Academic. Select the language and payment type."],
+["Calendario de trámites","Calendari de tràmits","Procedure calendar"],
+["Consulta fechas de cambios de grupo, modificaciones de matrícula, reconocimientos y otros procedimientos.","Consulta les dates de canvis de grup, modificacions de matrícula, reconeixements i altres procediments.","Check dates for group changes, enrolment changes, credit recognition and other procedures."],
+["Contacto de Gestión Académica","Contacte de Gestió Acadèmica","Academic Services contact"],
+["Para consultas de expediente y procedimientos, consulta los canales de atención y horarios publicados por la EEBE.","Per a consultes d'expedient i procediments, consulta els canals d'atenció i horaris publicats per l'EEBE.","For questions about records and procedures, check EEBE's published contact channels and opening hours."],
+["Campus virtual de la UPC per consultar les aules de les assignatures, materials, activitats i lliuraments.","Campus virtual de la UPC per consultar les aules de les assignatures, materials, activitats i lliuraments.","UPC virtual campus for course pages, materials, activities and submissions."],
+["Portal de gestió acadèmica per consultar expedient, matrícula, certificats i sol·licituds.","Portal de gestió acadèmica per consultar expedient, matrícula, certificats i sol·licituds.","Academic portal for records, enrolment, certificates and applications."],
+["Correu institucional i eines Google Workspace per a l’estudiantat.","Correu institucional i eines Google Workspace per a l'estudiantat.","Institutional email and Google Workspace tools for students."],
+["Catàleg, recursos electrònics, préstecs i serveis de les biblioteques UPC.","Catàleg, recursos electrònics, préstecs i serveis de les biblioteques UPC.","Catalogue, electronic resources, loans and UPC library services."],
+["Suport tècnic i informació de serveis digitals de l’EEBE.","Suport tècnic i informació dels serveis digitals de l'EEBE.","Technical support and information about EEBE digital services."],
+["Avisos de Gestión Académica","Avisos de Gestió Acadèmica","Academic Services notices"],
+["Consulta avisos, calendarios y cambios de atención de Gestión Académica.","Consulta avisos, calendaris i canvis d'atenció de Gestió Acadèmica.","Check notices, calendars and changes to Academic Services opening hours."],
+["Calendario de matrícula","Calendari de matrícula","Enrolment calendar"],
+["Revisa las fechas y procedimientos del periodo de matrícula vigente.","Revisa les dates i els procediments del període de matrícula vigent.","Check dates and procedures for the current enrolment period."],
+["Consulta nuevas convocatorias de apoyo al estudio y ayudas de investigación.","Consulta noves convocatòries de suport a l'estudi i ajuts de recerca.","Check new study support and research grant calls."],
+["Noticias y eventos EEBE","Notícies i esdeveniments EEBE","EEBE news and events"],
+["Consulta noticias, jornadas y actividades del Campus.","Consulta notícies, jornades i activitats del campus.","Check campus news, events and activities."],
+["Aula","Aula","Classroom"],
+["Planta","Planta","Floor"],
+["Edificio","Edifici","Building"],
+["Laboratorio de","Laboratori de","Laboratory of"],
+["laboratorio","laboratori","laboratory"],
+["asignatura","assignatura","course"],
+["asignaturas","assignatures","courses"],
+["Obligatòria","Obligatòria","Compulsory"],
+["Obligatoria","Obligatòria","Compulsory"],
+["Optativa específica recomendada","Optativa específica recomanada","Recommended degree elective"],
+["Optativa","Optativa","Elective"],
+["Projecte","Projecte","Project"],
+["Pràctiques curriculars","Pràctiques curriculars","Curricular internship"],
+["Planta 0","Planta 0","Floor 0"],
+["Planta S1","Planta S1","Floor S1"],
+["Vestíbulo, planta 0","Vestíbul, planta 0","Lobby, floor 0"],
+["Edificio A","Edifici A","Building A"],
+["Edificio C","Edifici C","Building C"],
+["Edificio I","Edifici I","Building I"],
+["Edificio H","Edifici H","Building H"],
+["El plano oficial no está disponible sin conexión.","El plànol oficial no està disponible sense connexió.","The official map is unavailable offline."],
+["No hay recursos guardados con este filtro.","No hi ha recursos desats amb aquest filtre.","No resources match this filter."],
+["Todavía no hay preguntas guardadas. Publica la primera.","Encara no hi ha preguntes desades. Publica la primera.","There are no saved questions yet. Post the first one."],
+["No hay publicaciones guardadas.","No hi ha publicacions desades.","There are no saved posts."],
+["Tema seleccionado: ","Tema seleccionat: ","Selected theme: "],
+["Automático según el dispositivo","Automàtic segons el dispositiu","Automatic (follow device)"],
+["Oscuro","Fosc","Dark"],
+["Claro","Clar","Light"],
+["Tema actual: automático","Tema actual: automàtic","Current theme: automatic"],
+["Busca matrícula, Atenea, laboratorios...","Cerca matrícula, Atenea, laboratoris...","Search enrolment, Atenea, laboratories..."],
+["Ej. biblioteca, secretaría, laboratorio","Ex. biblioteca, secretaria, laboratori","E.g. library, academic services, laboratory"],
+["Ej. Física II, máquinas eléctricas, química","Ex. Física II, màquines elèctriques, química","E.g. Physics II, electrical machines, chemistry"],
+["Título del recurso","Títol del recurs","Resource title"],
+["Enlace opcional (https://...)","Enllaç opcional (https://...)","Optional link (https://...)"],
+["Descripción, contenido o notas personales (máx. 5000 caracteres)","Descripció, contingut o notes personals (màx. 5000 caràcters)","Description, content or personal notes (max. 5,000 characters)"],
+["Filtrar por asignatura o título","Filtra per assignatura o títol","Filter by course or title"],
+["Título de la pregunta (máx. 90 caracteres)","Títol de la pregunta (màx. 90 caràcters)","Question title (max. 90 characters)"],
+["Explica tu duda (máx. 1200 caracteres)","Explica el teu dubte (màx. 1200 caràcters)","Describe your question (max. 1,200 characters)"]
+];
+for(const [source,ca,en] of additionalTranslations){languagePhrases.ca[source]=ca;languagePhrases.en[source]=en;}
+
+const extendedTranslations=[
+["Instala geteduroam. Cuando estés físicamente en la UPC, abre la aplicación, selecciona Universitat Politècnica de Catalunya e introduce tu identificador UPC y contraseña dentro de la aplicación oficial.","Instal·la geteduroam. Quan siguis físicament a la UPC, obre l'aplicació, selecciona Universitat Politècnica de Catalunya i introdueix el teu identificador UPC i la contrasenya dins de l'aplicació oficial.","Install geteduroam. Once you are on a UPC campus, open the app, select Universitat Politècnica de Catalunya and enter your UPC username and password in the official app."],
+["Mantén geteduroam instalada para conservar el perfil de conexión.","Mantén geteduroam instal·lada per conservar el perfil de connexió.","Keep geteduroam installed to retain the connection profile."],
+["Abre cat.eduroam.org desde Safari, selecciona Universitat Politècnica de Catalunya e instala el perfil de configuración. También puedes seguir el procedimiento oficial con geteduroam.","Obre cat.eduroam.org des de Safari, selecciona Universitat Politècnica de Catalunya i instal·la el perfil de configuració. També pots seguir el procediment oficial amb geteduroam.","Open cat.eduroam.org in Safari, select Universitat Politècnica de Catalunya and install the configuration profile. You can also follow the official geteduroam procedure."],
+["Entra en cat.eduroam.org, selecciona Universitat Politècnica de Catalunya y descarga el instalador para tu sistema operativo. Ejecuta el instalador y sigue sus indicaciones.","Entra a cat.eduroam.org, selecciona Universitat Politècnica de Catalunya i descarrega l'instal·lador per al teu sistema operatiu. Executa'l i segueix les indicacions.","Go to cat.eduroam.org, select Universitat Politècnica de Catalunya and download the installer for your operating system. Run the installer and follow its instructions."],
+["La UPC dispone de una guía para configurar Android manualmente y de una página de preguntas frecuentes. No cambies los parámetros de seguridad al azar.","La UPC disposa d'una guia per configurar Android manualment i d'una pàgina de preguntes freqüents. No canviïs els paràmetres de seguretat a l'atzar.","UPC provides a guide for manual Android setup and a frequently asked questions page. Do not change security settings at random."],
+["Usa tu identificador y contraseña UPC únicamente en el instalador o la aplicación oficial de eduroam. EEBEinfo nunca te pedirá la contraseña UPC ni la almacenará.","Utilitza el teu identificador i contrasenya UPC únicament a l'instal·lador o a l'aplicació oficial d'eduroam. EEBEinfo mai no et demanarà la contrasenya UPC ni la desarà.","Use your UPC username and password only in the official eduroam installer or app. EEBEinfo will never ask for or store your UPC password."],
+["1. Espera la comunicación de la UPC","1. Espera la comunicació de la UPC","1. Wait for the UPC notification"],
+["Si acabas de obtener una plaza, inicia la activación cuando recibas el mensaje de la universidad por correo electrónico o SMS. La UPC indica que el proceso no se inicia antes de recibir esa comunicación.","Si acabes d'obtenir una plaça, inicia l'activació quan rebis el missatge de la universitat per correu electrònic o SMS. La UPC indica que el procés no comença abans de rebre aquesta comunicació.","If you have just been offered a place, start activation after receiving the university's email or SMS. UPC states that the process must not start before this notification."],
+["2. Activa tus credenciales","2. Activa les teves credencials","2. Activate your credentials"],
+["En el portal oficial, introduce el documento de identidad o el correo personal registrado durante la preinscripción. Sigue el proceso que recibas por correo para obtener tu nombre de usuario y contraseña.","Al portal oficial, introdueix el document d'identitat o el correu personal registrat durant la preinscripció. Segueix el procés que rebis per correu per obtenir el nom d'usuari i la contrasenya.","On the official portal, enter the identity document number or personal email address registered during pre-enrolment. Follow the emailed process to obtain your username and password."],
+["3. Activa el doble factor","3. Activa el doble factor","3. Enable two-factor authentication"],
+["La UPC recomienda activar la autenticación de doble factor. Es necesaria para acceder a determinados servicios, como e-Secretaria y la cuenta institucional.","La UPC recomana activar l'autenticació de doble factor. És necessària per accedir a determinats serveis, com e-Secretaria i el compte institucional.","UPC recommends enabling two-factor authentication. It is required to access certain services, such as e-Secretaria and the institutional account."],
+["4. Accede al correo institucional","4. Accedeix al correu institucional","4. Access your institutional email"],
+["La cuenta UPC incluye una dirección de correo con el dominio @estudiantat.upc.edu. Accede con la dirección institucional y la contraseña de tu cuenta UPC.","El compte UPC inclou una adreça de correu amb el domini @estudiantat.upc.edu. Accedeix-hi amb l'adreça institucional i la contrasenya del compte UPC.","Your UPC account includes an email address under @estudiantat.upc.edu. Sign in with your institutional address and UPC account password."],
+["5. Si olvidas la contraseña","5. Si oblides la contrasenya","5. If you forget your password"],
+["Usa el portal de Identitat Digital para recuperar o cambiar la contraseña. Comprueba que tienes actualizado tu correo personal de recuperación.","Utilitza el portal d'Identitat Digital per recuperar o canviar la contrasenya. Comprova que tens actualitzat el correu personal de recuperació.","Use the Digital Identity portal to recover or change your password. Make sure your personal recovery email is up to date."],
+["No compartas tu contraseña ni códigos de doble factor. EEBEinfo es un proyecto independiente y no gestiona credenciales UPC.","No comparteixis la contrasenya ni els codis de doble factor. EEBEinfo és un projecte independent i no gestiona credencials UPC.","Do not share your password or two-factor codes. EEBEinfo is an independent project and does not manage UPC credentials."],
+["En los laboratorios docentes del Departamento de Ingeniería Química es obligatorio llevar bata, guantes y gafas de protección. Para las demás prácticas, lleva únicamente lo que indique el guion o el profesorado. La información pública no siempre detalla el material ni las entregas previas de cada grupo.","Als laboratoris docents del Departament d'Enginyeria Química és obligatori portar bata, guants i ulleres de protecció. Per a la resta de pràctiques, porta únicament el que indiqui el guió o el professorat. La informació pública no sempre detalla el material ni els lliuraments previs de cada grup.","In teaching laboratories run by the Department of Chemical Engineering, a lab coat, gloves and safety glasses are mandatory. For other practicals, bring only what the lab instructions or teaching staff specify. Public information does not always detail equipment or prior submissions for each group."],
+["La EEBE reconoce el derecho del estudiantado a conocer los criterios de corrección y solicitar la revisión de los actos de evaluación. Sigue este procedimiento.","L'EEBE reconeix el dret de l'estudiantat a conèixer els criteris de correcció i sol·licitar la revisió dels actes d'avaluació. Segueix aquest procediment.","EEBE recognises students' right to know the marking criteria and request a review of assessment activities. Follow this procedure."],
+["1 · Antes de salir del examen","1 · Abans de sortir de l'examen","1 · Before leaving the exam"],
+["Comprueba el procedimiento","Comprova el procediment","Check the procedure"],
+["El profesorado debe informar antes de finalizar la prueba de la fecha de publicación de las notas y del procedimiento de revisión. Anota las fechas, el canal y las indicaciones que se comuniquen.","El professorat ha d'informar abans d'acabar la prova de la data de publicació de les notes i del procediment de revisió. Anota les dates, el canal i les indicacions que es comuniquin.","Before the assessment ends, teaching staff must announce when grades will be published and how reviews work. Record the dates, channel and instructions."],
+["2 · Cuando se publiquen las notas","2 · Quan es publiquin les notes","2 · When grades are published"],
+["Solicita la revisión al profesorado","Sol·licita la revisió al professorat","Request a review from the teaching staff"],
+["La revisión en primera instancia se solicita al profesor o profesora responsable de la asignatura, siguiendo el horario, lugar o mecanismo anunciado. La revisión debe permitir consultar los criterios de corrección y, cuando corresponda, las soluciones.","La revisió en primera instància se sol·licita al professor o professora responsable de l'assignatura, seguint l'horari, el lloc o el mecanisme anunciat. La revisió ha de permetre consultar els criteris de correcció i, quan correspongui, les solucions.","First request a review from the course lecturer, following the announced time, place or method. The review should allow you to consult the marking criteria and, where applicable, the solutions."],
+["3 · Prepara la revisión","3 · Prepara la revisió","3 · Prepare for the review"],
+["Revisa con criterios concretos","Revisa amb criteris concrets","Review specific points"],
+["Compara tu respuesta con el enunciado, los criterios de evaluación y la corrección. Señala los apartados concretos que quieres aclarar y pide una explicación de la puntuación asignada.","Compara la teva resposta amb l'enunciat, els criteris d'avaluació i la correcció. Assenyala els apartats concrets que vols aclarir i demana una explicació de la puntuació assignada.","Compare your answer with the question, assessment criteria and marking. Identify the specific points you want clarified and ask how the score was assigned."],
+["4 · Si no estás de acuerdo","4 · Si no hi estàs d'acord","4 · If you disagree"],
+["Presenta una reclamación razonada","Presenta una reclamació raonada","Submit a reasoned appeal"],
+["Según la información general de la UPC, puedes presentar una solicitud razonada de revisión ante la dirección del centro en un plazo máximo de 7 días naturales desde la publicación de las calificaciones revisadas. Consulta el procedimiento vigente y el canal oficial antes de presentarla.","Segons la informació general de la UPC, pots presentar una sol·licitud raonada de revisió davant la direcció del centre en un termini màxim de 7 dies naturals des de la publicació de les qualificacions revisades. Consulta el procediment vigent i el canal oficial abans de presentar-la.","According to UPC's general information, you can submit a reasoned review request to the school's management within 7 calendar days of publication of the reviewed grades. Check the current procedure and official channel before submitting."],
+["5 · Resolución","5 · Resolució","5 · Decision"],
+["Consulta la respuesta","Consulta la resposta","Check the response"],
+["La UPC indica un plazo máximo de 15 días para conocer la resolución de las alegaciones presentadas contra la decisión del profesorado. Conserva el justificante de registro y revisa las notificaciones oficiales.","La UPC indica un termini màxim de 15 dies per conèixer la resolució de les al·legacions presentades contra la decisió del professorat. Conserva el justificant de registre i revisa les notificacions oficials.","UPC sets a maximum period of 15 days to issue a decision on appeals against the lecturer's decision. Keep the registration receipt and check official notifications."],
+["Aspectos importantes de la normativa EEBE","Aspectes importants de la normativa EEBE","Important points in EEBE regulations"],
+["Las calificaciones se publican en los entornos digitales oficiales de la UPC.","Les qualificacions es publiquen als entorns digitals oficials de la UPC.","Grades are published through UPC's official digital platforms."],
+["El centro debe facilitar un periodo de revisión suficiente.","El centre ha de facilitar un període de revisió suficient.","The school must provide an adequate review period."],
+["La normativa EEBE 2026 indica que la no asistencia injustificada a la revisión implica renunciar a solicitudes posteriores de revisión.","La normativa EEBE 2026 indica que la no-assistència injustificada a la revisió implica renunciar a sol·licituds posteriors de revisió.","EEBE's 2026 regulations state that unjustified absence from a review means giving up subsequent review requests."],
+["La UPC indica que el resultado de la revisión no debe reducir la calificación previa obtenida en el proceso de revisión.","La UPC indica que el resultat de la revisió no ha de reduir la qualificació prèvia obtinguda en el procés de revisió.","UPC states that the outcome of the review must not lower the grade previously obtained in the review process."],
+["Reglamento para la integridad y el correcto desarrollo de los procesos y actos de evaluación, aprobado el 27 de mayo de 2026.","Reglament per a la integritat i el desenvolupament correcte dels processos i actes d'avaluació, aprovat el 27 de maig de 2026.","Regulations for the integrity and proper conduct of assessment processes and activities, approved on 27 May 2026."],
+["Preguntas frecuentes oficiales sobre revisión de resultados, plazos y reclamaciones.","Preguntes freqüents oficials sobre revisió de resultats, terminis i reclamacions.","Official FAQs about result reviews, deadlines and appeals."],
+["Trámite distinto de la revisión de un examen o control. Se solicita mediante e-Secretaria después de la Comisión de Evaluación Curricular.","Tràmit diferent de la revisió d'un examen o control. Se sol·licita mitjançant e-Secretaria després de la Comissió d'Avaluació Curricular.","This is separate from an exam or test review. Request it through e-Secretaria after the Curriculum Assessment Committee."],
+["Ten a mano tus credenciales institucionales y revisa el acceso a los servicios.","Tingues a mà les credencials institucionals i revisa l'accés als serveis.","Keep your institutional credentials ready and check access to services."],
+["Prepara los documentos solicitados en el procedimiento oficial correspondiente.","Prepara els documents sol·licitats en el procediment oficial corresponent.","Prepare the documents required by the relevant official procedure."],
+["Comprueba las fechas límite en el calendario académico vigente.","Comprova les dates límit al calendari acadèmic vigent.","Check deadlines in the current academic calendar."],
+["Busca personal docente e investigador por nombre, apellidos o unidad. Comprueba los datos de contacto antes de escribir.","Cerca personal docent i investigador per nom, cognoms o unitat. Comprova les dades de contacte abans d'escriure.","Search teaching and research staff by name, surname or unit. Check contact details before writing."],
+["Cada grado tiene una persona coordinadora responsable de la titulación y de su comisión académica.","Cada grau té una persona coordinadora responsable de la titulació i de la seva comissió acadèmica.","Each degree has a coordinator responsible for the programme and its academic committee."],
+["Planificación docente, evaluación, horarios, guías docentes, TFE y prácticas externas. Consulta los contactos específicos publicados por la EEBE.","Planificació docent, avaluació, horaris, guies docents, TFE i pràctiques externes. Consulta els contactes específics publicats per l'EEBE.","Teaching planning, assessment, timetables, course guides, final projects and internships. Check the specific contacts published by EEBE."],
+["Consulta departamentos, órganos de gobierno, coordinaciones y unidades de gestión del Campus.","Consulta departaments, òrgans de govern, coordinacions i unitats de gestió del campus.","View departments, governing bodies, coordinators and campus administration units."],
+["Materiales docentes, actividades, entregas y comunicación de asignaturas.","Materials docents, activitats, lliuraments i comunicació de les assignatures.","Course materials, activities, submissions and course communication."],
+["Consulta de expediente, matrícula y gestiones académicas disponibles.","Consulta d'expedient, matrícula i gestions acadèmiques disponibles.","View academic records, enrolment and available academic procedures."],
+["Información académica y gestión de estudios según los servicios habilitados.","Informació acadèmica i gestió d'estudis segons els serveis habilitats.","Academic information and study administration, depending on enabled services."],
+["Canal institucional para comunicaciones del centro y del profesorado.","Canal institucional per a comunicacions del centre i del professorat.","Institutional channel for communications from the school and teaching staff."],
+["Organiza tus apuntes, enlaces y material de prácticas por asignatura. Los datos se guardan en este dispositivo y no se publican ni se sincronizan con otros estudiantes.","Organitza els teus apunts, enllaços i material de pràctiques per assignatura. Les dades es desen en aquest dispositiu i no es publiquen ni se sincronitzen amb altres estudiants.","Organise your notes, links and practical materials by course. Data is saved on this device and is not published or synced with other students."],
+["Las publicaciones se guardan únicamente en este dispositivo. No se comparten con otros estudiantes.","Les publicacions es desen únicament en aquest dispositiu. No es comparteixen amb altres estudiants.","Posts are stored only on this device. They are not shared with other students."],
+["Elige si EEBEinfo sigue el tema del dispositivo o mantiene un tema fijo.","Tria si EEBEinfo segueix el tema del dispositiu o manté un tema fix.","Choose whether EEBEinfo follows your device theme or uses a fixed theme."],
+["Las preguntas de comunidad, asignaturas favoritas y avisos leídos se guardan solo en este dispositivo. No se envían a ningún servidor.","Les preguntes de comunitat, assignatures preferides i avisos llegits es desen només en aquest dispositiu. No s'envien a cap servidor.","Community questions, favourite courses and read notices are stored only on this device. They are not sent to a server."],
+["La comunidad no está sincronizada entre móviles.","La comunitat no se sincronitza entre mòbils.","The community is not synced between devices."],
+["EEBEinfo · Proyecto informativo independiente para estudiantes de la EEBE, UPC.","EEBEinfo · Projecte informatiu independent per a estudiants de l'EEBE, UPC.","EEBEinfo · Independent information project for EEBE, UPC students."],
+["El código de un aula indica el edificio, la planta y el número de aula. Por ejemplo, A0.01 significa edificio A, planta 0 (planta baja), aula 01. A1.07 es edificio A, primera planta, aula 07.","El codi d'una aula indica l'edifici, la planta i el número d'aula. Per exemple, A0.01 vol dir edifici A, planta 0 (planta baixa), aula 01. A1.07 és l'edifici A, primera planta, aula 07.","A classroom code indicates the building, floor and room number. For example, A0.01 means building A, floor 0 (ground floor), room 01. A1.07 is building A, first floor, room 07."],
+["Está en la planta S1 del edificio A. Dispone de préstamo e información, salas de trabajo en grupo, puestos individuales, zona de descanso y ordenadores.","És a la planta S1 de l'edifici A. Disposa de préstec i informació, sales de treball en grup, punts individuals, zona de descans i ordinadors.","It is on floor S1 of building A. It offers loans and information, group study rooms, individual desks, a break area and computers."],
+["Está en la planta 0 del edificio A. Atiende matrícula, expediente, trámites académicos, certificados y títulos.","És a la planta 0 de l'edifici A. Atén matrícula, expedient, tràmits acadèmics, certificats i títols.","It is on floor 0 of building A. It handles enrolment, academic records, procedures, certificates and degrees."],
+["El edificio A acoge laboratorios docentes y el Servei de Tallers i Laboratoris. El uso se organiza mediante las prácticas y las indicaciones del personal docente.","L'edifici A acull laboratoris docents i el Servei de Tallers i Laboratoris. L'ús s'organitza mitjançant les pràctiques i les indicacions del personal docent.","Building A houses teaching laboratories and the Workshop and Laboratory Service. Use is organised through practical sessions and teaching staff instructions."],
+["Atención a incidencias de aulas y servicios digitales del Campus. Correo: serveistic.cdb@upc.edu. Teléfono: 93 413 74 60.","Atenció a incidències d'aules i serveis digitals del campus. Correu: serveistic.cdb@upc.edu. Telèfon: 93 413 74 60.","Support for classroom issues and campus digital services. Email: serveistic.cdb@upc.edu. Phone: 93 413 74 60."],
+["El edificio C acoge grupos de investigación de Energía, Materiales y Nanotecnología.","L'edifici C acull grups de recerca d'Energia, Materials i Nanotecnologia.","Building C houses research groups in Energy, Materials and Nanotechnology."],
+["La EEBE identifica en el edificio C el Laboratorio de Hidrógeno y una planta piloto de producción de hidrógeno verde. No es un espacio de libre acceso.","L'EEBE identifica a l'edifici C el Laboratori d'Hidrogen i una planta pilot de producció d'hidrogen verd. No és un espai d'accés lliure.","EEBE identifies the Hydrogen Laboratory and a green hydrogen pilot plant in building C. These are not open-access spaces."],
+["Residencia universitaria del Campus Diagonal-Besòs. Consulta directamente sus servicios y condiciones de acceso.","Residència universitària del Campus Diagonal-Besòs. Consulta directament els seus serveis i condicions d'accés.","Student residence at Campus Diagonal-Besòs. Check its services and access conditions directly."],
+["Acceso rápido","Accés ràpid","Quick access"],
+["Material personal:","Material personal:","Personal equipment:"],
+["Trabajo previo:","Preparació prèvia:","Preparation:"],
+["Ubicación:","Ubicació:","Location:"],
+["Asignaturas relacionadas:","Assignatures relacionades:","Related courses:"],
+["No hay resultados para esta búsqueda.","No hi ha resultats per a aquesta cerca.","No results for this search."],
+["Añadir","Afegeix","Add"],
+["Guardar","Desa","Save"],
+["Cancelar","Cancel·la","Cancel"],
+["Ver más","Veure'n més","See more"],
+["Abrir","Obre","Open"],
+["Campus EEBE","Campus EEBE","EEBE campus"],
+["Laboratorio","Laboratori","Laboratory"],
+["Edificio","Edifici","Building"],
+["Obligatorio","Obligatori","Mandatory"],
+["Optativa específica recomendada","Optativa específica recomanada","Recommended degree elective"]
+];
+for(const [source,ca,en] of extendedTranslations){languagePhrases.ca[source]=ca;languagePhrases.en[source]=en;}
+
+const finalTranslations=[
+["No hay espacio disponible para guardar más recursos.","No hi ha espai disponible per desar més recursos.","There is not enough space to save more resources."],
+["Introduce un enlace http o https válido.","Introdueix un enllaç http o https vàlid.","Enter a valid http or https link."],
+["No hay recursos guardados con este filtro.","No hi ha recursos desats amb aquest filtre.","No resources match this filter."],
+["Todavía no hay preguntas guardadas. Publica la primera.","Encara no hi ha preguntes desades. Publica la primera.","There are no saved questions yet. Post the first one."],
+["No hay publicaciones guardadas.","No hi ha publicacions desades.","There are no saved posts."],
+["La ficha general de la EEBE publica la ubicación, pero no un inventario detallado para esta sala.","La fitxa general de l'EEBE publica la ubicació, però no un inventari detallat d'aquesta sala.","EEBE's general listing provides the location but no detailed inventory for this room."],
+["El edificio A dispone de salas de estudio. Consulta disponibilidad y normas de uso en los canales de la EEBE.","L'edifici A disposa de sales d'estudi. Consulta la disponibilitat i les normes d'ús als canals de l'EEBE.","Building A has study rooms. Check availability and usage rules through EEBE channels."],
+["El informe de seguimiento EEBE 2023-2024 contabiliza 3 salas de estudio y 18 salas de trabajo en grupo. Son espacios diferentes. La web pública no identifica los códigos individuales de las tres salas de estudio. Consulta disponibilidad y condiciones con Espais EEBE.","L'informe de seguiment EEBE 2023-2024 comptabilitza 3 sales d'estudi i 18 sales de treball en grup. Són espais diferents. El web públic no identifica els codis individuals de les tres sales d'estudi. Consulta la disponibilitat i les condicions amb Espais EEBE.","The EEBE 2023-2024 monitoring report lists 3 study rooms and 18 group work rooms. These are different spaces. The public website does not identify the individual codes of the three study rooms. Check availability and conditions with Espais EEBE."],
+["Punto de atención del edificio A. La guía de acogida indica que Conserjería gestiona la apertura de aulas docentes.","Punt d'atenció de l'edifici A. La guia d'acollida indica que Consergeria gestiona l'obertura de les aules docents.","Information point in building A. The welcome guide states that reception manages access to teaching rooms."],
+["El edificio A reúne instalaciones para docencia, aulas y laboratorios. Consulta el aula concreta en el horario y las indicaciones de la asignatura.","L'edifici A reuneix instal·lacions per a docència, aules i laboratoris. Consulta l'aula concreta a l'horari i a les indicacions de l'assignatura.","Building A contains teaching facilities, classrooms and laboratories. Check your timetable and course instructions for the specific room."],
+["Servicio de talleres y laboratorios de la EEBE. El acceso a espacios específicos está sujeto a autorización y normas de cada práctica.","Servei de tallers i laboratoris de l'EEBE. L'accés als espais específics està subjecte a autorització i a les normes de cada pràctica.","EEBE's workshop and laboratory service. Access to specific spaces requires authorisation and compliance with each practical session's rules."],
+["El edificio C acoge grupos de investigación de Energía, Materiales y Nanotecnología.","L'edifici C acull grups de recerca d'Energia, Materials i Nanotecnologia.","Building C houses research groups in Energy, Materials and Nanotechnology."],
+["La EEBE identifica en el edificio C el Laboratorio de Hidrógeno y una planta piloto de producción de hidrógeno verde. No es un espacio de libre acceso.","L'EEBE identifica a l'edifici C el Laboratori d'Hidrogen i una planta pilot de producció d'hidrogen verd. No és un espai d'accés lliure.","EEBE identifies the Hydrogen Laboratory and a green hydrogen pilot plant in building C. These are not open-access spaces."],
+["El edificio I alberga grupos de investigación de Ingeniería de Materiales e Ingeniería Química.","L'edifici I acull grups de recerca d'Enginyeria de Materials i Enginyeria Química.","Building I houses research groups in Materials Engineering and Chemical Engineering."],
+["El acceso y las normas dependen de cada práctica y de las indicaciones del profesorado.","L'accés i les normes depenen de cada pràctica i de les indicacions del professorat.","Access and rules depend on each practical session and teaching staff instructions."],
+["La información pública no siempre detalla el material ni las entregas previas de cada grupo.","La informació pública no sempre detalla el material ni els lliuraments previs de cada grup.","Public information does not always specify equipment or prior submissions for each group."],
+["Consulta siempre los plazos, formularios y requisitos vigentes en los canales oficiales de la UPC.","Consulta sempre els terminis, formularis i requisits vigents als canals oficials de la UPC.","Always check current deadlines, forms and requirements through official UPC channels."],
+["La comunidad no está sincronizada entre móviles.","La comunitat no se sincronitza entre mòbils.","The community is not synced between devices."],
+["Elige si EEBEinfo sigue el tema del dispositivo o mantiene un tema fijo.","Tria si EEBEinfo segueix el tema del dispositiu o manté un tema fix.","Choose whether EEBEinfo follows your device theme or uses a fixed theme."],
+["Tema seleccionado: ","Tema seleccionat: ","Selected theme: "],
+["Automático según el dispositivo","Automàtic segons el dispositiu","Automatic (follow device)"],
+["Oscuro","Fosc","Dark"],
+["Claro","Clar","Light"],
+["Buscar por asignatura o título","Cerca per assignatura o títol","Search by course or title"],
+["Añadir un recurso","Afegeix un recurs","Add a resource"],
+["Guardar en este dispositivo","Desa en aquest dispositiu","Save on this device"],
+["Guardar pregunta","Desa la pregunta","Save question"],
+["Título del recurso","Títol del recurs","Resource title"],
+["Asignatura","Assignatura","Course"],
+["Enlace opcional (https://...)","Enllaç opcional (https://...)","Optional link (https://...)"],
+["Descripción, contenido o notas personales (máx. 5000 caracteres)","Descripció, contingut o notes personals (màx. 5000 caràcters)","Description, content or personal notes (max. 5,000 characters)"],
+["Filtrar por asignatura o título","Filtra per assignatura o títol","Filter by course or title"],
+["Título de la pregunta (máx. 90 caracteres)","Títol de la pregunta (màx. 90 caràcters)","Question title (max. 90 characters)"],
+["Explica tu duda (máx. 1200 caracteres)","Explica el teu dubte (màx. 1200 caràcters)","Describe your question (max. 1,200 characters)"],
+["Buscar por asignatura o laboratorio","Cerca per assignatura o laboratori","Search by course or laboratory"],
+["Laboratorios docentes","Laboratoris docents","Teaching laboratories"],
+["Laboratorio docente","Laboratori docent","Teaching laboratory"],
+["Laboratorio de","Laboratori de","Laboratory of"],
+["Piso","Planta","Floor"],
+["Sala de estudio","Sala d'estudi","Study room"],
+["Edificio A","Edifici A","Building A"],
+["Edificio C","Edifici C","Building C"],
+["Edificio I","Edifici I","Building I"],
+["Edificio H","Edifici H","Building H"],
+["No hay asignaturas en este filtro. Guarda alguna como favorita para verla aquí.","No hi ha assignatures en aquest filtre. Desa'n alguna com a preferida per veure-la aquí.","There are no courses in this filter. Save a course as a favourite to see it here."],
+["No hay resultados para esta búsqueda.","No hi ha resultats per a aquesta cerca.","No results for this search."],
+["Obligatòria","Obligatòria","Compulsory"],
+["Optativa específica recomanada","Optativa específica recomanada","Recommended degree elective"],
+["Pràctiques curriculars","Pràctiques curriculars","Curricular internship"],
+["Projecte","Projecte","Project"],
+["Obligatoria","Obligatòria","Compulsory"],
+["Optativa","Optativa","Elective"],
+["Campus","Campus","Campus"],
+["Laboratorio","Laboratori","Laboratory"]
+];
+for(const [source,ca,en] of finalTranslations){languagePhrases.ca[source]=ca;languagePhrases.en[source]=en;}
+
+
+
+languagePhrases.es={
+"Guia docent ↗":"Guía docente ↗",
+"Pla d’estudis oficial ↗":"Plan de estudios oficial ↗",
+"Obligatòria":"Obligatoria",
+"Optativa específica recomanada":"Optativa específica recomendada",
+"Pràctiques curriculars":"Prácticas curriculares",
+"Projecte":"Proyecto",
+"Tots":"Todos",
+"Preferides":"Favoritas",
+"Enginyeria Biomèdica":"Ingeniería Biomédica",
+"Enginyeria de l’Energia":"Ingeniería de la Energía",
+"Enginyeria de Materials":"Ingeniería de Materiales",
+"Enginyeria Elèctrica":"Ingeniería Eléctrica",
+"Enginyeria Electrònica Industrial i Automàtica":"Ingeniería Electrónica Industrial y Automática",
+"Enginyeria Mecànica":"Ingeniería Mecánica",
+"Enginyeria Química":"Ingeniería Química",
+"Biomedicina, electromedicina, senyals biològics i dispositius mèdics.":"Biomedicina, electromedicina, señales biológicas y dispositivos médicos.",
+"Generació, transformació, gestió i emmagatzematge d’energia.":"Generación, transformación, gestión y almacenamiento de energía.",
+"Estructura, propietats, processament i degradació dels materials.":"Estructura, propiedades, procesamiento y degradación de materiales.",
+"Sistemes elèctrics, màquines, potència i instal·lacions.":"Sistemas eléctricos, máquinas, potencia e instalaciones.",
+"Electrònica, automatització, control, robòtica i informàtica industrial.":"Electrónica, automatización, control, robótica e informática industrial.",
+"Disseny mecànic, fabricació, estructures, fluids i termotècnia.":"Diseño mecánico, fabricación, estructuras, fluidos y termotecnia.",
+"Química, operacions, processos i experimentació industrial.":"Química, operaciones, procesos y experimentación industrial.",
+"Información oficial del correo y servicios ↗":"Información oficial del correo y los servicios ↗",
+"Portal de Identitat Digital UPC ↗":"Portal de Identidad Digital UPC ↗",
+"Reglamento EEBE":"Reglamento EEBE",
+"Derechos de evaluación UPC":"Derechos de evaluación UPC",
+"Revisión de evaluación curricular":"Revisión de la evaluación curricular",
+"Coordinació de titulacions":"Coordinación de titulaciones",
+"Suport acadèmic a la docència":"Apoyo académico a la docencia",
+"Estructura de l'EEBE":"Estructura de la EEBE",
+"Obrir directori UPC ↗":"Abrir directorio UPC ↗",
+"Veure coordinadors i correus ↗":"Ver coordinadores y correos ↗",
+"Contactes de suport docent ↗":"Contactos de apoyo docente ↗",
+"Veure estructura del centre ↗":"Ver estructura del centro ↗",
+"Correu UPC":"Correo UPC",
+"Bibliotècnica":"Biblioteca técnica UPC",
+"Serveis TIC del Campus":"Servicios TIC del Campus"
+};
+Object.assign(languagePhrases.ca,{
+"Otoño":"Tardor","Otoño y primavera":"Tardor i primavera",
+"Información oficial del correo y servicios ↗":"Informació oficial del correu i els serveis ↗",
+"Portal de Identitat Digital UPC ↗":"Portal d'Identitat Digital UPC ↗",
+"Reglamento EEBE":"Reglament EEBE",
+"Derechos de evaluación UPC":"Drets d'avaluació UPC",
+"Revisión de evaluación curricular":"Revisió de l'avaluació curricular",
+"EEBE · UNIVERSITAT POLITÈCNICA DE CATALUNYA":"EEBE · UNIVERSITAT POLITÈCNICA DE CATALUNYA",
+"Coordinació de titulacions":"Coordinació de titulacions",
+"Suport acadèmic a la docència":"Suport acadèmic a la docència",
+"Estructura de l'EEBE":"Estructura de l'EEBE",
+"Correu UPC":"Correu UPC",
+"Bibliotècnica":"Bibliotècnica",
+"Serveis TIC del Campus":"Serveis TIC del Campus",
+"Enginyeria Biomèdica":"Enginyeria Biomèdica",
+"Enginyeria de l’Energia":"Enginyeria de l’Energia",
+"Enginyeria de Materials":"Enginyeria de Materials",
+"Enginyeria Elèctrica":"Enginyeria Elèctrica",
+"Enginyeria Electrònica Industrial i Automàtica":"Enginyeria Electrònica Industrial i Automàtica",
+"Enginyeria Mecànica":"Enginyeria Mecànica",
+"Enginyeria Química":"Enginyeria Química"
+});
+Object.assign(languagePhrases.en,{
+"Otoño":"Autumn","Primavera":"Spring","Otoño y primavera":"Autumn and spring",
+"Información oficial del correo y servicios ↗":"Official email and services information ↗",
+"Portal de Identitat Digital UPC ↗":"UPC Digital Identity portal ↗",
+"Reglamento EEBE":"EEBE regulations",
+"Derechos de evaluación UPC":"UPC assessment rights",
+"Revisión de evaluación curricular":"Curriculum assessment review",
+"Coordinació de titulacions":"Degree coordination",
+"Suport acadèmic a la docència":"Academic teaching support",
+"Estructura de l'EEBE":"EEBE structure",
+"Enginyeria Biomèdica":"Biomedical Engineering",
+"Enginyeria de l’Energia":"Energy Engineering",
+"Enginyeria de Materials":"Materials Engineering",
+"Enginyeria Elèctrica":"Electrical Engineering",
+"Enginyeria Electrònica Industrial i Automàtica":"Industrial Electronics and Automatic Control Engineering",
+"Enginyeria Mecànica":"Mechanical Engineering",
+"Enginyeria Química":"Chemical Engineering",
+"Biomedicina, electromedicina, senyals biològics i dispositius mèdics.":"Biomedicine, electromedicine, biological signals and medical devices.",
+"Generació, transformació, gestió i emmagatzematge d’energia.":"Energy generation, conversion, management and storage.",
+"Estructura, propietats, processament i degradació dels materials.":"Materials structure, properties, processing and degradation.",
+"Sistemes elèctrics, màquines, potència i instal·lacions.":"Electrical systems, machines, power and installations.",
+"Electrònica, automatització, control, robòtica i informàtica industrial.":"Electronics, automation, control, robotics and industrial computing.",
+"Disseny mecànic, fabricació, estructures, fluids i termotècnia.":"Mechanical design, manufacturing, structures, fluid mechanics and thermal engineering.",
+"Química, operacions, processos i experimentació industrial.":"Chemistry, operations, processes and industrial experimentation.",
+"Correu UPC":"UPC email",
+"Correo UPC":"UPC email",
+"Bibliotècnica":"UPC technical library",
+"Serveis TIC del Campus":"Campus IT services"
+});
+
+function translateText(value){
+ const dict=languagePhrases[appLanguage];if(!dict||!value)return value;
+ if(dict[value])return dict[value];
+ let out=value;
+ const keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
+ for(const key of keys){if(out.includes(key))out=out.split(key).join(dict[key]);}
+ return out;
+}
+function translateNode(node){
+ if(!node)return;
+ if(node.nodeType===3){const parent=node.parentElement;if(parent&&/^(SCRIPT|STYLE|TEXTAREA)$/i.test(parent.tagName))return;if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);const source=originalTextNodes.get(node);const translated=translateText(source);if(translated!==node.nodeValue)node.nodeValue=translated;return;}
+ if(node.nodeType!==1)return;
+ let attrStore=originalAttributes.get(node);if(!attrStore){attrStore={};originalAttributes.set(node,attrStore);}
+ const attrs=node.matches('input,textarea')?['placeholder','aria-label','title']:['aria-label','title'];
+ for(const attr of attrs)if(node.hasAttribute(attr)){if(!(attr in attrStore))attrStore[attr]=node.getAttribute(attr);const translated=translateText(attrStore[attr]);if(translated!==node.getAttribute(attr))node.setAttribute(attr,translated);}
+ for(const child of node.childNodes)translateNode(child);
+}
+function applyLanguage(){
+ document.documentElement.lang=appLanguage;
+ document.title=appLanguage==='ca'?'EEBEinfo · Guia de l’estudiant':appLanguage==='en'?'EEBEinfo · Student guide':'EEBEinfo · Guía del estudiante';
+ if(languageSelect)languageSelect.value=appLanguage;
+ translateNode(document.body);
+ try{localStorage.setItem(appLanguageKey,appLanguage)}catch(e){}
+}
+if(languageSelect)languageSelect.addEventListener('change',()=>{appLanguage=languageSelect.value;applyLanguage()});
+applyLanguage();
+const languageObserver=new MutationObserver(records=>{for(const record of records){if(record.type==='characterData')translateNode(record.target);for(const node of record.addedNodes||[])translateNode(node);}});
+languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
 </script></body></html>
