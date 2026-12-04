@@ -254,7 +254,7 @@ function updateDegree(){
  renderSubjects();
 }
 degreeSelect.addEventListener('change',updateDegree);
-function toggleSubjectSaved(code){savedSubjects=savedSubjects.includes(code)?savedSubjects.filter(x=>x!==code):[...savedSubjects,code];try{localStorage.setItem('eebe-saved-subjects',JSON.stringify(savedSubjects))}catch(e){}renderSubjects()}
+function toggleSubjectSaved(code){savedSubjects=savedSubjects.includes(code)?savedSubjects.filter(x=>x!==code):[...savedSubjects,code];try{localStorage.setItem('eebe-saved-subjects',JSON.stringify(savedSubjects));if(firebaseUser){if(savedSubjects.includes(code))cloudSave('favorites',code,{code});else EEBEFirebase.call('deleteDocument','favorites',code).catch(()=>{})}}catch(e){}renderSubjects()}
 
 const commonGuideCodes={
  "CÀLCUL":"820007",
@@ -509,7 +509,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 
 let resources=[];
 try{resources=JSON.parse(localStorage.getItem('eebe-personal-resources')||'[]');if(!Array.isArray(resources))resources=[]}catch(e){resources=[]}
-function saveResources(){try{localStorage.setItem('eebe-personal-resources',JSON.stringify(resources))}catch(e){alert('No hay espacio disponible para guardar más recursos.')}} 
+function saveResources(){try{localStorage.setItem('eebe-personal-resources',JSON.stringify(resources));if(typeof cloudSave==='function'&&firebaseUser)resources.forEach(x=>cloudSave('resources',x.id,x))}catch(e){alert('No hay espacio disponible para guardar más recursos.')}} 
 function renderResources(){
  const q=normalizeSearch(document.getElementById('resourceSearch').value);
  const found=resources.filter(r=>normalizeSearch([r.title,r.subject,r.type,r.notes].join(' ')).includes(q));
@@ -540,9 +540,9 @@ document.getElementById('resourceList').addEventListener('click',e=>{
 renderResources();
 
 let posts=[];try{posts=JSON.parse(localStorage.getItem('eebe-community-posts')||'[]');if(!Array.isArray(posts))posts=[]}catch(e){posts=[]}
-function savePosts(){try{localStorage.setItem('eebe-community-posts',JSON.stringify(posts))}catch(e){}}
+function savePosts(){try{localStorage.setItem('eebe-community-posts',JSON.stringify(posts));if(typeof cloudSave==='function'&&firebaseUser)posts.forEach(x=>{if(x.id)cloudSave('posts',x.id,x)})}catch(e){}}
 function render(){document.getElementById('posts').innerHTML=posts.length?posts.map((p,i)=>'<article class="card"><span class="tag">'+esc(p.cat)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.body)+'</p><button class="filter" type="button" data-delete-post="'+i+'" style="margin-top:10px">Eliminar publicación</button></article>').join(''):'<div class="empty">Todavía no hay preguntas guardadas. Publica la primera.</div>'}
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const title=document.getElementById('title').value.trim();const body=document.getElementById('body').value.trim();const cat=document.getElementById('category').value;if(!title||!body)return;posts.unshift({title,cat,body,createdAt:Date.now()});posts=posts.slice(0,100);savePosts();e.target.reset();render()});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const title=document.getElementById('title').value.trim();const body=document.getElementById('body').value.trim();const cat=document.getElementById('category').value;if(!title||!body)return;posts.unshift({id:'post-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,cat,body,createdAt:Date.now()});posts=posts.slice(0,100);savePosts();e.target.reset();render()});
 document.getElementById('posts').addEventListener('click',e=>{const button=e.target.closest('[data-delete-post]');if(!button)return;const index=Number(button.dataset.deletePost);if(Number.isInteger(index)&&index>=0&&index<posts.length){posts.splice(index,1);savePosts();render()}});render();
 
 window.EEBEFirebase={
