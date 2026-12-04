@@ -25,7 +25,7 @@ footer{margin-top:40px;background:var(--surface);border-top:1px solid var(--line
 <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
 <div class="drawer-brand"><img src="logo.png" alt="EEBEinfo"><div><strong>EEBEinfo</strong><span>Guía del estudiante</span></div></div>
 <nav id="nav" aria-label="Navegación principal">
-<div class="drawer-group"><div class="drawer-group-title">El teu espai</div><button class="active" data-page="inicio"><span>⌂</span>Inicio</button><button data-page="asignaturas"><span>▤</span>Asignaturas y planes</button><button data-page="apuntes"><span>▧</span>Mis apuntes</button><button data-page="comunidad"><span>♧</span>Comunidad</button></div>
+<div class="drawer-group"><div class="drawer-group-title">El teu espai</div><button class="active" data-page="inicio"><span>⌂</span>Inicio</button><button data-page="asignaturas"><span>▤</span>Asignaturas y planes</button><button data-page="apuntes"><span>▧</span>Mis apuntes</button><button data-page="comunidad"><span>♧</span>Comunidad</button><button data-page="cuenta"><span>♙</span>Mi cuenta</button></div>
 <div class="drawer-group"><div class="drawer-group-title">Campus y servicios</div><button data-page="campus"><span>⌖</span>Campus</button><button data-page="laboratorios"><span>▦</span>Laboratorios</button><button data-page="wifi"><span>◉</span>Wi-Fi UPC</button><button data-page="cuenta-upc"><span>▣</span>Cuenta UPC</button></div>
 <div class="drawer-group"><div class="drawer-group-title">Soporte al estudiante</div><button data-page="revisiones"><span>✎</span>Revisión de exámenes</button><button data-page="tramites"><span>☷</span>Trámites</button><button data-page="profesores"><span>♙</span>Profesores</button><button data-page="plataformas"><span>▥</span>Plataformas</button><button data-page="notificaciones"><span>ⓘ</span>Notificaciones</button></div>
 <div class="drawer-group"><div class="drawer-group-title">Personalización</div><button data-page="ajustes"><span>⚙</span>Ajustes</button></div>
@@ -96,6 +96,27 @@ footer{margin-top:40px;background:var(--surface);border-top:1px solid var(--line
 <div class="list" id="resourceList"></div>
 </section>
 <section id="comunidad" class="panel"><div class="section-head"><h2>Comunidad de estudiantes</h2><p class="muted">Las publicaciones se guardan únicamente en este dispositivo. No se comparten con otros estudiantes.</p></div><div class="card"><h3>Publica una pregunta</h3><form class="formbox" id="form"><input id="title" maxlength="90" placeholder="Título de la pregunta (máx. 90 caracteres)" required><select id="category"><option>Asignaturas</option><option>Campus</option><option>Trámites</option><option>Plataformas</option><option>Otros</option></select><textarea id="body" maxlength="1200" placeholder="Explica tu duda (máx. 1200 caracteres)" required></textarea><button class="primary">Guardar pregunta</button></form></div><div class="section-head"><h2>Preguntas guardadas</h2></div><div class="list" id="posts"></div></section>
+<section id="cuenta" class="panel">
+<div class="section-head"><h2>Mi cuenta EEBEinfo</h2><span class="tag">Firebase</span></div>
+<p>Regístrate o inicia sesión para sincronizar tus apuntes y asignaturas favoritas entre dispositivos.</p>
+<div class="card" id="accountStatus" aria-live="polite"><strong>Comprobando sesión...</strong></div>
+<div class="grid" id="authForms">
+<article class="card"><h3>Iniciar sesión</h3><form class="formbox" id="loginForm">
+<input id="loginEmail" type="email" autocomplete="email" placeholder="Correo electrónico" required>
+<input id="loginPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Contraseña" required>
+<button class="primary" type="submit">Entrar</button>
+<button class="link" id="resetPasswordButton" type="button">He olvidado mi contraseña</button>
+</form></article>
+<article class="card"><h3>Crear cuenta</h3><form class="formbox" id="registerForm">
+<input id="registerEmail" type="email" autocomplete="email" placeholder="Correo electrónico" required>
+<input id="registerPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Contraseña (mínimo 6 caracteres)" required>
+<input id="registerPasswordConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="Repite la contraseña" required>
+<button class="primary" type="submit">Crear cuenta</button>
+</form></article>
+</div>
+<div class="card" id="signedInPanel" hidden><p id="signedInEmail"></p><button class="filter" id="signOutButton" type="button">Cerrar sesión</button></div>
+<p class="muted">Tus apuntes y favoritos se guardan en tu cuenta. Las publicaciones de comunidad seguirán separadas hasta que configuremos su espacio compartido.</p>
+</section>
 <section id="ajustes" class="panel"><div class="section-head"><h2>Ajustes</h2><span class="tag">Preferencias locales</span></div><div class="grid"><article class="card"><div class="icon">◐</div><h3>Apariencia</h3><p>Elige si EEBEinfo sigue el tema del dispositivo o mantiene un tema fijo.</p><p id="themeDescription" style="margin-top:10px;font-weight:700;color:var(--navy)">Tema actual: automático</p><button class="primary" id="themeSettingsButton" type="button" style="margin-top:12px">Cambiar tema</button></article><article class="card"><div class="icon">文</div><h3>Idioma</h3><p>Elige el idioma de la interfaz. La preferencia se guarda en este dispositivo.</p><label for="languageSelect">Idioma de la aplicación</label><select id="languageSelect" class="formbox"><option value="es">Castellano</option><option value="ca">Català</option><option value="en">English</option></select></article><article class="card"><div class="icon">▣</div><h3>Datos guardados</h3><p>Las preguntas de comunidad, asignaturas favoritas y avisos leídos se guardan solo en este dispositivo. No se envían a ningún servidor.</p><p style="margin-top:8px;color:var(--muted)">La comunidad no está sincronizada entre móviles.</p></article></div></section><section id="resultados" class="panel"><div class="section-head"><h2>Resultados de búsqueda</h2><p id="queryLabel"></p></div><div class="grid" id="results"></div></section>
 </main><footer>EEBEinfo · Proyecto informativo independiente para estudiantes de la EEBE, UPC.<br>No es un canal oficial de la UPC. Verifica los trámites en los canales oficiales del centro.</footer>
 <script>
@@ -457,7 +478,7 @@ function renderNotifications(){document.getElementById('notificationList').inner
 function renderHomeNotifications(){document.getElementById('homeNotifications').innerHTML=notificationItems.map((n,i)=>notificationCard(n,i)).join('')}
 function toggleRead(i){readNotifications=readNotifications.includes(i)?readNotifications.filter(x=>x!==i):[...readNotifications,i];try{localStorage.setItem('eebe-read-notifications',JSON.stringify(readNotifications))}catch(e){}renderNotifications();renderHomeNotifications()}
 document.getElementById('markAllRead').addEventListener('click',()=>{readNotifications=notificationItems.map((_,i)=>i);try{localStorage.setItem('eebe-read-notifications',JSON.stringify(readNotifications))}catch(e){}renderNotifications();renderHomeNotifications()});renderNotifications();renderHomeNotifications();
-const navToggle=document.getElementById('navToggle');const sideDrawer=document.getElementById('sideDrawer');const drawerBackdrop=document.getElementById('drawerBackdrop');const pageTitles={inicio:'Inicio',asignaturas:'Asignaturas',campus:'Campus',laboratorios:'Laboratorios',revisiones:'Revisión de exámenes',wifi:'Wi-Fi UPC','cuenta-upc':'Cuenta UPC',tramites:'Trámites',profesores:'Profesores',plataformas:'Plataformas',notificaciones:'Notificaciones',comunidad:'Comunidad',apuntes:'Mis apuntes',ajustes:'Ajustes'};function openDrawer(){sideDrawer.classList.add('open');drawerBackdrop.classList.add('open');sideDrawer.setAttribute('aria-hidden','false');navToggle.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}function closeNav(){sideDrawer.classList.remove('open');drawerBackdrop.classList.remove('open');sideDrawer.setAttribute('aria-hidden','true');navToggle.setAttribute('aria-expanded','false');document.body.style.overflow=''}navToggle.addEventListener('click',()=>sideDrawer.classList.contains('open')?closeNav():openDrawer());drawerBackdrop.addEventListener('click',closeNav);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});function showPage(id){const panel=document.getElementById(id);if(!panel)return;document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));panel.classList.add('active');document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const title=document.getElementById('currentPageTitle');if(title)title.textContent=pageTitles[id]||'EEBEinfo';closeNav();window.scrollTo(0,0)}
+const navToggle=document.getElementById('navToggle');const sideDrawer=document.getElementById('sideDrawer');const drawerBackdrop=document.getElementById('drawerBackdrop');const pageTitles={inicio:'Inicio',asignaturas:'Asignaturas',campus:'Campus',laboratorios:'Laboratorios',revisiones:'Revisión de exámenes',wifi:'Wi-Fi UPC','cuenta-upc':'Cuenta UPC',tramites:'Trámites',profesores:'Profesores',plataformas:'Plataformas',notificaciones:'Notificaciones',comunidad:'Comunidad',cuenta:'Mi cuenta',apuntes:'Mis apuntes',ajustes:'Ajustes'};function openDrawer(){sideDrawer.classList.add('open');drawerBackdrop.classList.add('open');sideDrawer.setAttribute('aria-hidden','false');navToggle.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}function closeNav(){sideDrawer.classList.remove('open');drawerBackdrop.classList.remove('open');sideDrawer.setAttribute('aria-hidden','true');navToggle.setAttribute('aria-expanded','false');document.body.style.overflow=''}navToggle.addEventListener('click',()=>sideDrawer.classList.contains('open')?closeNav():openDrawer());drawerBackdrop.addEventListener('click',closeNav);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});function showPage(id){const panel=document.getElementById(id);if(!panel)return;document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));panel.classList.add('active');document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const title=document.getElementById('currentPageTitle');if(title)title.textContent=pageTitles[id]||'EEBEinfo';closeNav();window.scrollTo(0,0)}
 document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function search(){const v=document.getElementById('q').value.trim();if(v)quick(v)}
 function normalizeSearch(value){return String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()}
@@ -523,6 +544,62 @@ function savePosts(){try{localStorage.setItem('eebe-community-posts',JSON.string
 function render(){document.getElementById('posts').innerHTML=posts.length?posts.map((p,i)=>'<article class="card"><span class="tag">'+esc(p.cat)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.body)+'</p><button class="filter" type="button" data-delete-post="'+i+'" style="margin-top:10px">Eliminar publicación</button></article>').join(''):'<div class="empty">Todavía no hay preguntas guardadas. Publica la primera.</div>'}
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const title=document.getElementById('title').value.trim();const body=document.getElementById('body').value.trim();const cat=document.getElementById('category').value;if(!title||!body)return;posts.unshift({title,cat,body,createdAt:Date.now()});posts=posts.slice(0,100);savePosts();e.target.reset();render()});
 document.getElementById('posts').addEventListener('click',e=>{const button=e.target.closest('[data-delete-post]');if(!button)return;const index=Number(button.dataset.deletePost);if(Number.isInteger(index)&&index>=0&&index<posts.length){posts.splice(index,1);savePosts();render()}});render();
+
+window.EEBEFirebase={
+ pending:{},nextId:0,
+ call(method,...args){return new Promise((resolve,reject)=>{const id='fb'+(++this.nextId);this.pending[id]={resolve,reject};try{if(!window.AndroidFirebase||typeof window.AndroidFirebase[method]!=='function')throw new Error('Firebase no está disponible en esta versión de la app.');window.AndroidFirebase[method](...args,id)}catch(e){delete this.pending[id];reject(e)}})},
+ _resolve(id,ok,payload){const p=this.pending[id];if(!p)return;delete this.pending[id];let data={};try{data=JSON.parse(payload||'{}')}catch(e){}if(ok)p.resolve(data);else p.reject(new Error(data.message||'No se pudo completar la operación.'))}
+};
+let firebaseUser=null;
+const accountStatus=document.getElementById('accountStatus');
+const authForms=document.getElementById('authForms');
+const signedInPanel=document.getElementById('signedInPanel');
+function accountMessage(message,isError){accountStatus.innerHTML='<strong style="color:'+(isError?'#d65b5b':'var(--navy)')+'">'+esc(message)+'</strong>'}
+function updateAccountUI(){
+ if(firebaseUser){accountMessage('Sesión iniciada',false);authForms.hidden=true;signedInPanel.hidden=false;document.getElementById('signedInEmail').textContent=firebaseUser.email||firebaseUser.uid}
+ else{accountMessage('No has iniciado sesión. Tus datos actuales siguen guardados localmente.',false);authForms.hidden=false;signedInPanel.hidden=true}
+}
+function cloudSave(collection,id,data){if(!firebaseUser)return Promise.resolve();return EEBEFirebase.call('saveDocument',collection,String(id),JSON.stringify(data)).catch(e=>console.warn('No se pudo sincronizar '+collection,e.message))}
+async function cloudLoad(collection){const result=await EEBEFirebase.call('loadDocuments',collection);return (result.documents||[]).map(x=>({...x.data,id:x.id}))}
+async function syncLocalData(){
+ if(!firebaseUser)return;
+ try{
+  const [remoteResources,remotePosts,remoteFavorites]=await Promise.all([cloudLoad('resources'),cloudLoad('posts'),cloudLoad('favorites')]);
+  const merge=(local,remote)=>{const map=new Map();[...remote,...local].forEach(x=>map.set(String(x.id),x));return Array.from(map.values())};
+  resources=merge(resources,remoteResources);saveResources();renderResources();
+  posts=merge(posts.map((p,i)=>({...p,id:p.id||('post-'+p.createdAt+'-'+i)})),remotePosts);savePosts();render();
+  const favCodes=new Set([...savedSubjects,...remoteFavorites.map(x=>x.code||x.id)]);savedSubjects=Array.from(favCodes);
+  try{localStorage.setItem('eebe-saved-subjects',JSON.stringify(savedSubjects))}catch(e){}
+  resources.forEach(x=>cloudSave('resources',x.id,x));
+  posts.forEach(x=>cloudSave('posts',x.id,x));
+  savedSubjects.forEach(code=>cloudSave('favorites',code,{code}));
+  renderSubjects();
+  accountMessage('Sesión iniciada. Tus datos se han sincronizado.',false);
+ }catch(e){accountMessage('Sesión iniciada, pero no se pudo completar la sincronización: '+e.message,true)}
+}
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const email=document.getElementById('loginEmail').value.trim();const password=document.getElementById('loginPassword').value;
+ accountMessage('Iniciando sesión...',false);
+ try{const result=await EEBEFirebase.call('signIn',email,password);firebaseUser=result.user;updateAccountUI();await syncLocalData();e.target.reset()}
+ catch(err){accountMessage(err.message,true)}
+});
+document.getElementById('registerForm').addEventListener('submit',async e=>{
+ e.preventDefault();const email=document.getElementById('registerEmail').value.trim();const password=document.getElementById('registerPassword').value;const confirm=document.getElementById('registerPasswordConfirm').value;
+ if(password!==confirm){accountMessage('Las contraseñas no coinciden.',true);return}
+ accountMessage('Creando cuenta...',false);
+ try{const result=await EEBEFirebase.call('signUp',email,password);firebaseUser=result.user;updateAccountUI();await syncLocalData();e.target.reset()}
+ catch(err){accountMessage(err.message,true)}
+});
+document.getElementById('resetPasswordButton').addEventListener('click',async()=>{
+ const email=document.getElementById('loginEmail').value.trim();if(!email){accountMessage('Escribe primero tu correo electrónico.',true);return}
+ try{await EEBEFirebase.call('sendPasswordReset',email);accountMessage('Hemos enviado un correo para restablecer tu contraseña.',false)}
+ catch(err){accountMessage(err.message,true)}
+});
+document.getElementById('signOutButton').addEventListener('click',async()=>{
+ try{await EEBEFirebase.call('signOut');firebaseUser=null;updateAccountUI()}
+ catch(err){accountMessage(err.message,true)}
+});
+EEBEFirebase.call('getAuthState').then(async result=>{firebaseUser=result.authenticated?result.user:null;updateAccountUI();if(firebaseUser)await syncLocalData()}).catch(()=>accountMessage('No se pudo comprobar la sesión. Comprueba tu conexión.',true));
 
 const languageSelect=document.getElementById('languageSelect');
 const languagePhrases={
