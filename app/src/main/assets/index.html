@@ -109,6 +109,7 @@ const degrees=[
 ];
 const degreeSelect=document.getElementById('degreeSelect');
 degreeSelect.innerHTML=degrees.map(d=>'<option value="'+d[0]+'">'+d[1]+'</option>').join('');
+degreeSelect.value='electrica';
 const degreePlanLink=document.getElementById('degreePlanLink');
 const degreeTitle=document.getElementById('degreeTitle');
 const degreeDescriptions=Object.fromEntries(degrees.map(d=>[d[0],d]));
