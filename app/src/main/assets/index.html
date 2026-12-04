@@ -207,7 +207,7 @@ const degreeOffering={
 };
 function offeringLabel(degree,name){
  const value=(degreeOffering[degree]||{})[name]||'T/P';
- return value==='T'?'Tardor':value==='P'?'Primavera':'Tardor i primavera';
+ return value==='T'?'Otoño':value==='P'?'Primavera':'Otoño y primavera';
 }
 const degreeSubjects={
  electrica:electrical,
@@ -319,10 +319,10 @@ const degreeGuideCodes={
  }
 };
 function renderSubjects(){
- const visible=electrical.filter(x=>activeTerm==='Tots'||(activeTerm==='Favoritas'?savedSubjects.includes(x[2]):activeTerm==='Tardor'?offeringLabel(selectedDegree,x[1])!=='Primavera':activeTerm==='Primavera'?offeringLabel(selectedDegree,x[1])!=='Tardor':x[0]===activeTerm));
+ const visible=electrical.filter(x=>activeTerm==='Tots'||(activeTerm==='Favoritas'?savedSubjects.includes(x[2]):activeTerm==='Otoño'?offeringLabel(selectedDegree,x[1])!=='Primavera':activeTerm==='Primavera'?offeringLabel(selectedDegree,x[1])!=='Tardor':x[0]===activeTerm));
  document.getElementById('subjects').innerHTML=visible.length?visible.map(x=>{const code=(degreeGuideCodes[selectedDegree]||{})[x[1]]||commonGuideCodes[x[1]];const guide=code?'<a class="link" style="display:inline-block;margin-top:8px" href="https://www.upc.edu/estudispdf/guia_docent.php?codi='+code+'&lang=ca" target="_blank" rel="noopener">Guia docent ↗</a>':'';const kind=x[4]||'Obligatòria';const imparticio=offeringLabel(selectedDegree,x[1]);return '<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+(x[3]||6)+' ECTS · '+kind+' · Impartición: '+imparticio+'.</p>'+guide+'<button class="filter" type="button" data-save-subject="'+x[2]+'" style="display:block;margin-top:10px">'+(savedSubjects.includes(x[2])?'★ Quitar de favoritas':'☆ Guardar asignatura')+'</button></article>'}).join(''):'<div class="empty">No hay asignaturas en este filtro. Guarda alguna como favorita para verla aquí.</div>';
 }
-document.getElementById('termFilters').innerHTML=['Tots','Favoritas','Tardor','Primavera','Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8'].map(t=>'<button class="filter" data-term="'+t+'">'+t+'</button>').join('');
+document.getElementById('termFilters').innerHTML=['Tots','Favoritas','Otoño','Primavera','Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8'].map(t=>'<button class="filter" data-term="'+t+'">'+t+'</button>').join('');
 document.querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',()=>{activeTerm=b.dataset.term;document.querySelectorAll('[data-term]').forEach(x=>x.classList.toggle('active',x===b));renderSubjects()}));
 renderSubjects();
 document.getElementById('subjects').addEventListener('click',e=>{const b=e.target.closest('[data-save-subject]');if(b)toggleSubjectSaved(b.dataset.saveSubject)});
@@ -828,6 +828,7 @@ languagePhrases.es={
 "Serveis TIC del Campus":"Servicios TIC del Campus"
 };
 Object.assign(languagePhrases.ca,{
+"Otoño":"Tardor","Otoño y primavera":"Tardor i primavera",
 "Información oficial del correo y servicios ↗":"Informació oficial del correu i els serveis ↗",
 "Portal de Identitat Digital UPC ↗":"Portal d'Identitat Digital UPC ↗",
 "Reglamento EEBE":"Reglament EEBE",
@@ -849,6 +850,7 @@ Object.assign(languagePhrases.ca,{
 "Enginyeria Química":"Enginyeria Química"
 });
 Object.assign(languagePhrases.en,{
+"Otoño":"Autumn","Primavera":"Spring","Otoño y primavera":"Autumn and spring",
 "Información oficial del correo y servicios ↗":"Official email and services information ↗",
 "Portal de Identitat Digital UPC ↗":"UPC Digital Identity portal ↗",
 "Reglamento EEBE":"EEBE regulations",
