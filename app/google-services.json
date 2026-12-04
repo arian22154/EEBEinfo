@@ -1,0 +1,17 @@
+{
+  "project_info": {
+    "project_number": "749667647185",
+    "project_id": "eebeinfo",
+    "storage_bucket": "eebeinfo.firebasestorage.app"
+  },
+  "client": [{
+    "client_info": {
+      "mobilesdk_app_id": "1:749667647185:android:4f6abc78254dbfc42b0ff0",
+      "android_client_info": {"package_name": "com.eebeinfo.app"}
+    },
+    "oauth_client": [],
+    "api_key": [{"current_key": "AIzaSyDhHVtTra2g_TUIkvXOlxiRwUbl94YdGt4"}],
+    "services": {"appinvite_service": {"other_platform_oauth_client": []}}
+  }],
+  "configuration_version": "1"
+}
