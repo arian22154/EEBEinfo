@@ -128,6 +128,10 @@ function renderCampusPlaces(){
  document.querySelectorAll('.campus-place-option').forEach(b=>b.addEventListener('click',()=>selectCampusPlace(b.dataset.place)));
  const selected=campusPlaces.find(p=>p.name===activeCampusPlace);
  if(selected)showCampusPlace(selected);
+ else {
+  const summaries={A:'Alberga aulas, laboratorios docentes, salas de estudio y los principales servicios para el estudiantado.',C:'Acoge grupos de investigación de Energía, Materiales y Nanotecnología, además del Laboratorio de Hidrógeno y su planta piloto.',I:'Alberga grupos de investigación de Ingeniería de Materiales e Ingeniería Química.',H:'Edificio destinado a la residencia universitaria del Campus Diagonal-Besòs.'};
+  document.getElementById('campusPlaceDetail').innerHTML='<span class="tag">Edificio '+activeCampusBuilding+'</span><h3>Edificio '+activeCampusBuilding+'</h3><p>'+summaries[activeCampusBuilding]+'</p>';
+ }
 }
 function showCampusPlace(p){
  document.getElementById('campusPlaceDetail').innerHTML='<span class="tag">Edificio '+p.building+' · '+p.floor+'</span><h3>'+p.name+'</h3><p>'+p.description+'</p><a class="link" href="'+p.url+'" target="_blank" rel="noopener">Consultar información oficial ↗</a>';
