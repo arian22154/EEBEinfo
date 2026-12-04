@@ -15,6 +15,10 @@ import org.json.JSONObject;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Iterator;
+import java.util.ArrayList;
 import java.util.Set;
 
 public class FirebaseBridge {
@@ -55,6 +59,28 @@ public class FirebaseBridge {
         data.put("email", user.getEmail() == null ? "" : user.getEmail());
         data.put("displayName", user.getDisplayName() == null ? "" : user.getDisplayName());
         return data;
+    }
+
+    private Map<String, Object> jsonToMap(JSONObject object) throws JSONException {
+        Map<String, Object> map = new HashMap<>();
+        Iterator<String> keys = object.keys();
+        while (keys.hasNext()) {
+            String key = keys.next();
+            Object value = object.get(key);
+            if (value instanceof JSONObject) value = jsonToMap((JSONObject) value);
+            else if (value instanceof JSONArray) {
+                JSONArray array = (JSONArray) value;
+                ArrayList<Object> list = new ArrayList<>();
+                for (int i = 0; i < array.length(); i++) {
+                    Object item = array.get(i);
+                    if (item instanceof JSONObject) item = jsonToMap((JSONObject) item);
+                    list.add(item);
+                }
+                value = list;
+            } else if (value == JSONObject.NULL) value = null;
+            map.put(key, value);
+        }
+        return map;
     }
 
     private boolean validCollection(String collection) {
@@ -99,7 +125,7 @@ public class FirebaseBridge {
                     profile.put("email", user.getEmail());
                     profile.put("createdAt", System.currentTimeMillis());
                 } catch (JSONException ignored) { }
-                db.collection("users").document(user.getUid()).set(profile.toMap())
+                db.collection("users").document(user.getUid()).set(jsonToMap(profile))
                     .addOnSuccessListener(v -> {
                         try {
                             JSONObject data = new JSONObject();
@@ -150,7 +176,7 @@ public class FirebaseBridge {
         try {
             JSONObject data = new JSONObject(json == null ? "{}" : json);
             db.collection("users").document(user.getUid())
-                .collection(collection).document(documentId).set(data.toMap())
+                .collection(collection).document(documentId).set(jsonToMap(data))
                 .addOnSuccessListener(v -> resolve(requestId, true, new JSONObject()))
                 .addOnFailureListener(e -> fail(requestId, e));
         } catch (JSONException e) { fail(requestId, e); }
