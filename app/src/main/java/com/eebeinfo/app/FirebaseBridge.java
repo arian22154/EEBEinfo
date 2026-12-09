@@ -225,4 +225,80 @@ public class FirebaseBridge {
             .addOnSuccessListener(v -> resolve(requestId, true, new JSONObject()))
             .addOnFailureListener(e -> fail(requestId, e));
     }
+
+    @JavascriptInterface
+    public void savePartnerListing(String documentId, String json, String requestId) {
+        FirebaseUser user = requireUser(requestId);
+        if (user == null) return;
+        if (documentId == null || !documentId.matches("[A-Za-z0-9_-]{1,100}")) {
+            fail(requestId, new Exception("Identificador de anuncio no válido."));
+            return;
+        }
+        try {
+            JSONObject input = new JSONObject(json == null ? "{}" : json);
+            String alias = input.optString("alias", "").trim();
+            String degree = input.optString("degree", "").trim();
+            String course = input.optString("course", "").trim();
+            String lab = input.optString("lab", "").trim();
+            String group = input.optString("group", "").trim();
+            String schedule = input.optString("schedule", "").trim();
+            if (alias.isEmpty() || degree.isEmpty() || course.isEmpty() || lab.isEmpty()
+                    || alias.length() > 24 || degree.length() > 70 || course.length() > 90
+                    || lab.length() > 90 || group.length() > 40 || schedule.length() > 100) {
+                fail(requestId, new Exception("Revisa los campos obligatorios y sus longitudes."));
+                return;
+            }
+            Map<String, Object> data = new HashMap<>();
+            data.put("uid", user.getUid());
+            data.put("alias", alias);
+            data.put("degree", degree);
+            data.put("course", course);
+            data.put("lab", lab);
+            data.put("group", group);
+            data.put("schedule", schedule);
+            data.put("createdAt", System.currentTimeMillis());
+            db.collection("labPartnerPosts").document(documentId).set(data)
+                .addOnSuccessListener(v -> resolve(requestId, true, new JSONObject()))
+                .addOnFailureListener(e -> fail(requestId, e));
+        } catch (JSONException e) {
+            fail(requestId, e);
+        }
+    }
+
+    @JavascriptInterface
+    public void loadPartnerListings(String requestId) {
+        FirebaseUser user = requireUser(requestId);
+        if (user == null) return;
+        db.collection("labPartnerPosts").get()
+            .addOnSuccessListener(snapshot -> {
+                JSONArray rows = new JSONArray();
+                for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                    JSONObject row = new JSONObject();
+                    try {
+                        row.put("id", doc.getId());
+                        row.put("data", new JSONObject(doc.getData() == null
+                                ? new java.util.HashMap<>() : doc.getData()));
+                        rows.put(row);
+                    } catch (JSONException ignored) { }
+                }
+                JSONObject result = new JSONObject();
+                try { result.put("documents", rows); } catch (JSONException ignored) { }
+                resolve(requestId, true, result);
+            })
+            .addOnFailureListener(e -> fail(requestId, e));
+    }
+
+    @JavascriptInterface
+    public void deletePartnerListing(String documentId, String requestId) {
+        FirebaseUser user = requireUser(requestId);
+        if (user == null) return;
+        if (documentId == null || !documentId.matches("[A-Za-z0-9_-]{1,100}")) {
+            fail(requestId, new Exception("Identificador de anuncio no válido."));
+            return;
+        }
+        db.collection("labPartnerPosts").document(documentId).delete()
+            .addOnSuccessListener(v -> resolve(requestId, true, new JSONObject()))
+            .addOnFailureListener(e -> fail(requestId, e));
+    }
+
 }
